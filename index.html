@@ -9,7 +9,7 @@
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="MikolRadar">
 <meta name="description" content="Pociągi na żywo: mapa zgłoszeń pociągów od użytkowników, ogłoszenia kolejowe i galeria zdjęć.">
-<title>MikolRadar</title>
+<title>Pociągi na żywo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)">
@@ -249,6 +249,23 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
 .gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#3c4043;font:600 .95rem system-ui,sans-serif;cursor:pointer;margin-bottom:12px}
 .or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;margin:2px 0 12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
 @media (prefers-color-scheme: dark){.gbtn{background:#35363a;color:#e8eaed;border-color:#44474a}}
+
+.dsec{font:700 .78rem system-ui,sans-serif;color:var(--muted);margin:16px 0 6px;text-transform:uppercase;letter-spacing:.05em}
+.pact{display:flex;gap:8px;margin-top:10px}
+.pact button{flex:1;border:1.5px solid var(--line);background:transparent;color:inherit;border-radius:10px;padding:8px;font:600 .78rem system-ui,sans-serif;cursor:pointer}
+.pact button[data-flag]{color:#d93025;border-color:#f1b0aa}
+.mrow{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid var(--line)}
+.mrow>div{flex:1;min-width:0}.mrow b{display:block;font-size:.9rem;word-break:break-word}.mrow small{color:var(--muted);font-size:.74rem}
+.mrow .del,.mrow .btn{margin:0;padding:6px 9px;font-size:.7rem;flex:none}
+select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#f8f9fa;color:var(--text);font:1rem system-ui,sans-serif;margin-bottom:10px}
+#watchBox input{margin-bottom:10px}#watchBox .go{margin-top:0;margin-bottom:10px}
+#wTypes{margin-bottom:10px;flex-wrap:wrap}
+@media (prefers-color-scheme: dark){select{background:#35363a;color:#e8eaed;border-color:#44474a}.pact button[data-flag]{color:#f28b82;border-color:#5c3b38}}
+
+#nav{grid-template-columns:repeat(5,1fr)}#nav button{font-size:.62rem}
+.pact a{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:600 .78rem system-ui,sans-serif;color:inherit;text-decoration:none}
+.spimg{width:100%;max-width:240px;border-radius:10px;display:block;margin-bottom:8px;cursor:zoom-in}
+.noth{width:68px;height:50px;border-radius:6px;background:#f9731622;color:#f97316;display:flex;align-items:center;justify-content:center;font-size:24px}
 </style>
 </head>
 <body>
@@ -263,7 +280,7 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
 <aside id="side">
 <div class="gripbar" id="grip"><i></i></div>
 <header><h1 id="ttl">Pociągi <em>live</em></h1><span class="dot" id="st"></span><span id="clock">--:--:--</span></header>
-<nav class="tabs"><button data-tab="board" data-m="live" class="on">Tablica <span id="cnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button></nav>
+<nav class="tabs"><button data-tab="board" data-m="live" class="on">Tablica <span id="cnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button><button data-tab="sp" data-m="spots" style="display:none">Miejscówki <span id="spcnt"></span></button><button data-tab="spadd" data-m="spots" style="display:none">+ Dodaj</button></nav>
 
 <div class="body" id="tBoard">
 <div class="sub" id="sub">ŁĄCZENIE…</div>
@@ -313,11 +330,24 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
 <button class="go" id="gSend" disabled>Dodaj do galerii</button>
 <div class="note">Zdjęcia zostają w galerii na stałe. Usunąć je może tylko administrator.</div>
 </div>
+<div class="body" id="tSp" style="display:none"><div class="sub">MIEJSCA, Z KTÓRYCH DOBRZE FOTOGRAFUJE SIĘ POCIĄGI</div><div id="spList"></div></div>
+<div class="body" id="tSpAdd" style="display:none">
+<div class="loc" id="sloc"><i data-i="pin"></i><span>Dotknij mapy, aby wskazać miejsce</span><button type="button" id="bGps3"><i data-i="loc"></i>GPS</button></div>
+<label class="l" for="spN">Nazwa miejscówki</label><input type="text" id="spN" maxlength="80" placeholder="np. Wiadukt koło Leszna" autocomplete="off">
+<label class="l" for="spD">Opis</label><textarea id="spD" maxlength="1000" rows="3" placeholder="Co widać, jakie pociągi jeżdżą"></textarea>
+<label class="l" for="spT">Najlepsza pora · opcjonalnie</label><input type="text" id="spT" maxlength="150" placeholder="np. rano, światło z lewej strony" autocomplete="off">
+<label class="l" for="spA">Dojazd i uwagi · opcjonalnie</label><textarea id="spA" maxlength="400" rows="2" placeholder="Gdzie zaparkować, jak dojść, na co uważać"></textarea>
+<label class="l">Zdjęcie · opcjonalnie</label>
+<div class="photo"><label class="pbtn" for="spF"><i data-i="cam"></i>WYBIERZ ZDJĘCIE</label><img id="spPv" alt="" style="width:50px;height:50px;object-fit:cover;border-radius:8px;display:none"><input type="file" id="spF" accept="image/*" hidden></div>
+<button class="go" id="spSend" disabled>Dodaj miejscówkę</button>
+<div class="note">Miejscówki dodaje tylko administrator.</div>
+</div>
 </aside>
 <nav id="nav">
 <button data-mode="live" class="on"><i data-i="pas"></i>Na żywo</button>
 <button data-mode="news"><i data-i="news"></i>Ogłoszenia</button>
 <button data-mode="gal"><i data-i="img"></i>Galeria</button>
+<button data-mode="spots"><i data-i="spot"></i>Miejscówki</button>
 <button data-mode="acc"><i data-i="user"></i>Konto</button>
 </nav>
 <section id="news"><div class="wrapn">
@@ -338,12 +368,31 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
 <button class="go" id="aGo" style="margin-top:4px">Zaloguj</button>
 <button class="btn" id="aReset" style="margin-top:10px;width:100%">Nie pamiętam hasła</button>
 <div class="amsg" id="aMsg"></div>
-<div class="note">Konto jest opcjonalne. Zgłaszać pociągi i dodawać zdjęcia możesz bez niego, ale tylko zalogowani widzą swoje statystyki.</div>
+<div class="note">Konto jest opcjonalne. Zgłaszać pociągi i dodawać zdjęcia możesz bez niego, ale tylko zalogowani widzą swoje statystyki. Konto administratora loguje się tutaj tak samo.</div>
 </div>
 <div id="accMe" hidden>
 <div class="card" style="padding:16px;cursor:default"><div style="display:flex;align-items:center;gap:12px"><div class="uav"><i data-i="user"></i></div><div><h3 id="meName" style="margin:0;padding:0;display:block;font:800 1.05rem var(--mono)"></h3><small id="meMail" style="color:var(--muted)"></small><span class="badge" id="meAdm" hidden>ADMIN</span></div></div></div>
 <div class="stats"><div><b id="stR">0</b><span>zgłoszonych pociągów</span></div><div><b id="stP">0</b><span>dodanych zdjęć</span></div></div>
-<button class="btn" id="aOut" style="width:100%">Wyloguj</button>
+<div id="modBox" hidden>
+<div class="dsec">Panel moderacji <button class="btn" id="modRef" style="float:right;padding:4px 9px;margin-top:-4px">Odśwież</button></div>
+<div class="card" style="padding:12px;cursor:default"><b>Zgłoszone nadużycia</b><div id="modFlags"></div></div>
+<div class="card" style="padding:12px;cursor:default;margin-top:12px"><b>Zgłoszenia na żywo</b><div id="modRep"></div></div>
+<div class="card" style="padding:12px;cursor:default;margin-top:12px"><b>Galeria</b><div id="modGal"></div></div>
+<div class="card" style="padding:12px;cursor:default;margin-top:12px"><b>Miejscówki</b><div id="modSp"></div></div>
+</div>
+<button class="btn" id="aOut" style="width:100%;margin-top:14px">Wyloguj</button>
+</div>
+<div class="card" id="watchBox" style="padding:14px;cursor:default;margin-top:14px">
+<div class="dsec" style="margin-top:0">Powiadomienia na trasie</div>
+<div class="note" id="wInfo" style="margin:0 0 10px">Dodaj obszar, a strona zaalarmuje Cię, gdy ktoś zgłosi tam pociąg. Alerty działają, gdy strona jest otwarta.</div>
+<input type="text" id="wName" maxlength="30" placeholder="Nazwa obszaru (np. Leszno)">
+<select id="wR"><option value="5">Promień 5 km</option><option value="10" selected>Promień 10 km</option><option value="25">Promień 25 km</option><option value="50">Promień 50 km</option></select>
+<div class="frow" id="wTypes"></div>
+<input type="text" id="wQ" maxlength="40" placeholder="Opcjonalnie: model lub kierunek (np. EU07, Poznań)">
+<button class="go" id="wAdd">Dodaj obszar ze środka mapy</button>
+<button class="btn" id="wGps" style="width:100%;margin-bottom:10px">Dodaj obszar z mojej lokalizacji</button>
+<button class="btn" id="wNotif" style="width:100%">Włącz powiadomienia przeglądarki</button>
+<div id="wList" style="margin-top:8px"></div>
 </div>
 </div></section>
 
@@ -353,9 +402,9 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
    Adres bazy Firebase Realtime Database (bez / na końcu), np.
    https://moj-projekt-default-rtdb.europe-west1.firebasedatabase.app
    Puste = tryb lokalny (widzisz tylko swoje zgłoszenia). */
-const DB_URL = "https://mikolradar-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_URL = "";
 /* Klucz API z Firebase (Ustawienia projektu → Ogólne → Web API Key). Potrzebny do logowania admina. */
-const API_KEY = "AIzaSyAgYDJse0WtXzE3nQRmBDwmOSpk_1DgAiQ";
+const API_KEY = "";
 /* Opcjonalnie: domena logowania Firebase, np. "nazwa-projektu.firebaseapp.com". Puste = zgadnie z adresu bazy. */
 const AUTH_DOMAIN = "";
 
@@ -374,6 +423,7 @@ const P = {
  news:'<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
+ spot:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><path d="m12 5.5 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3L7.7 8.6l3-.4z"/>',
  loc:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
  cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
@@ -452,7 +502,7 @@ let reports = {}, markers = {}, photoCache = {}, popTimer = null;
 function popup(id,r){
   const img = r.p && photoCache[id+r.ts] ? `<img src="${photoCache[id+r.ts]}" alt="Zdjęcie" data-zoom>` : (r.p ? `<small>ładowanie zdjęcia…</small>` : "");
   return `<div class="pp"><span class="t" style="background:${COL[r.t]}">${ICN(CODE[r.t])}${esc(r.t)}</span><b>${esc(r.m)}${r.n?" · "+esc(r.n):""}</b>
-  <div class="ago">ZGŁOSZONE ${ago(r).toUpperCase()}</div><small>o ${clock(r)} · znika za ${left(r)} min</small>${r.d?`<div class="dir">${ARR(90)}Kierunek: ${esc(String(r.d))}</div>`:""}${img}</div>`;
+  <div class="ago">ZGŁOSZONE ${ago(r).toUpperCase()}</div><small>o ${clock(r)} · znika za ${left(r)} min</small>${r.d?`<div class="dir">${ARR(90)}Kierunek: ${esc(String(r.d))}</div>`:""}${img}<div class="pact"><button data-share="r:${esc(id)}">Udostępnij</button><button data-flag="r:${esc(id)}">Zgłoś</button></div></div>`;
 }
 function onOpen(id){
   const upd = () => { const r = reports[id], mk = markers[id]; if(r&&mk) mk.m.getPopup().setContent(popup(id,r)); };
@@ -501,7 +551,7 @@ $("lb").onclick = () => $("lb").style.display = "none";
 async function sync(){
   try { reports = await pull(); $("st").className = "dot " + (DB_URL?"on":""); }
   catch(e){ $("st").className = "dot off"; $("sub").textContent = "BRAK POŁĄCZENIA"; return; }
-  render();
+  render(); checkWatches(); if (!hashDone) { hashDone = true; openHash(); }
   for (const id in reports) if (Date.now()-reports[id].ts >= TTL) drop(id);
 }
 setInterval(sync, POLL);
@@ -512,8 +562,8 @@ const side = $("side"); let curTab = "board";
 function tab(n){
   curTab = n;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab===n));
-  [["board","tBoard"],["rep","tRep"],["gal","tGal"],["add","tAdd"]].forEach(([k,id]) => $(id).style.display = n===k ? "" : "none");
-  side.classList.remove("min"); if (n!=="rep" && n!=="add") clearPick();
+  [["board","tBoard"],["rep","tRep"],["gal","tGal"],["add","tAdd"],["sp","tSp"],["spadd","tSpAdd"]].forEach(([k,id]) => $(id).style.display = n===k ? "" : "none");
+  side.classList.remove("min"); if (n!=="rep" && n!=="add" && n!=="spadd") clearPick();
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("grip").onclick = () => side.classList.toggle("min");
@@ -522,7 +572,7 @@ $("side").querySelector("header").onclick = () => { if(innerWidth<900) side.clas
 let pick = null, pm = null;
 const curType = () => document.querySelector("input[name=t]:checked").value;
 const locText = t => document.querySelectorAll(".loc span").forEach(x => x.textContent = t);
-const prevIcon = () => curTab==="add" ? gIcon("nowe") : pinIcon(curType(),false,"nowe");
+const prevIcon = () => curTab==="spadd" ? spIcon("nowa") : curTab==="add" ? gIcon("nowe") : pinIcon(curType(),false,"nowe");
 function setPick(ll){
   pick = {lat:ll.lat, lng:ll.lng};
   if (!pm) {
@@ -537,10 +587,10 @@ function clearPick(){
   document.querySelectorAll(".loc").forEach(x => x.classList.remove("ok")); locText("Dotknij mapy, aby wskazać miejsce");
   validate();
 }
-map.on("click", e => { if (curTab==="rep" || curTab==="add") setPick(e.latlng); });
+map.on("click", e => { if (curTab==="rep" || curTab==="add" || curTab==="spadd") setPick(e.latlng); });
 document.querySelectorAll("input[name=t]").forEach(i => i.onchange = () => { if(pm) pm.setIcon(prevIcon()); });
 let photo = null, checking = false, gPhoto = null, gChecking = false;
-const validate = () => { $("send").disabled = !(pick && $("m").value.trim() && $("dirIn").value.trim()) || checking; gValidate(); };
+const validate = () => { $("send").disabled = !(pick && $("m").value.trim() && $("dirIn").value.trim()) || checking; gValidate(); spValidate(); };
 function gValidate(){ $("gSend").disabled = !(pick && gPhoto && $("gM").value.trim() && $("gA").value.trim()) || gChecking; }
 $("m").oninput = validate; $("dirIn").oninput = validate;
 ["gM","gA"].forEach(i => $(i).oninput = validate);
@@ -550,7 +600,7 @@ function locate(cb){
   navigator.geolocation.getCurrentPosition(p => cb({lat:p.coords.latitude,lng:p.coords.longitude}),
     () => toast("Nie udało się pobrać lokalizacji"), {enableHighAccuracy:true,timeout:10000});
 }
-$("bGps").onclick = $("bGps2").onclick = () => locate(ll => { map.setView(ll,15); setPick(ll); });
+$("bGps").onclick = $("bGps2").onclick = $("bGps3").onclick = () => locate(ll => { map.setView(ll,15); setPick(ll); });
 $("bLoc").onclick = () => locate(ll => map.setView(ll,14));
 
 let tt; function toast(t){ const e=$("toast"); e.textContent=t; e.classList.add("show"); clearTimeout(tt); tt=setTimeout(()=>e.classList.remove("show"),3200); }
@@ -598,7 +648,7 @@ $("send").onclick = async () => {
   d.d = $("dirIn").value.trim();
   $("send").disabled = true;
   try {
-    await push(id,d,photo); reports[id] = d; if (me) { bump("reports"); if (photo) bump("photos"); }
+    await push(id,d,photo); reports[id] = d; seen[id+"|"+d.ts] = 1; if (me) { bump("reports"); if (photo) bump("photos"); }
     toast(existed ? "Ten pociąg był już zgłoszony – odświeżono wpis" : "Zgłoszenie dodane. Dzięki!");
     $("m").value = ""; $("n").value = ""; resetPhoto(); $("dirIn").value = ""; tab("board"); render(); map.flyTo([d.lat,d.lng],Math.max(map.getZoom(),12));
   } catch(e){ toast("Nie udało się zapisać. Spróbuj ponownie."); validate(); }
@@ -645,11 +695,12 @@ async function checkAdmin(){
 let regMode = false;
 const AERR = {EMAIL_EXISTS:"Ten e-mail ma już konto.",INVALID_EMAIL:"Niepoprawny adres e-mail.",EMAIL_NOT_FOUND:"Błędny e-mail lub hasło.",INVALID_PASSWORD:"Błędny e-mail lub hasło.",INVALID_LOGIN_CREDENTIALS:"Błędny e-mail lub hasło.",MISSING_PASSWORD:"Wpisz hasło.",TOO_MANY_ATTEMPTS_TRY_LATER:"Za dużo prób, spróbuj później."};
 const aerr = e => { const k = String(e).split(" ")[0]; return AERR[k] || (k.indexOf("WEAK_PASSWORD")===0 ? "Hasło za słabe (min. 6 znaków)." : "Nie udało się. Spróbuj ponownie."); };
-function adminUI(){ $("aForm").hidden = !isAdmin; accUI(); }
+function adminUI(){ $("aForm").hidden = !isAdmin; accUI(); spUI(); if (isAdmin && me && $("acc").style.display==="block") modLoad(); }
 function accUI(){
   const ok = !!(DB_URL && API_KEY);
   $("accOff").hidden = ok; $("accIn").hidden = !ok || !!me; $("accMe").hidden = !ok || !me;
   if (me) { $("meName").textContent = me.name || me.email; $("meMail").textContent = me.email; $("meAdm").hidden = !isAdmin; $("stR").textContent = me.reports; $("stP").textContent = me.photos; }
+  $("modBox").hidden = !(me && isAdmin);
 }
 async function loadMe(){
   if (!auth) { me = null; return; }
@@ -735,7 +786,7 @@ async function newsPhotos(id){
 function renderNews(){
   const rows = Object.entries(news).sort((a,b) => b[1].ts-a[1].ts);
   $("nlist").innerHTML = rows.length ? rows.map(([id,a]) =>
-    `<div class="card" data-id="${esc(id)}"><div class="hd">${a.c?`<img class="cv" src="${a.c}" alt="">`:""}<h3>${esc(a.t)}<i class="chev"></i></h3></div><div class="more"><div class="dt">${fmtDate(a.ts)}</div><p>${esc(a.b)}</p><div class="ph"></div>${isAdmin?`<button class="del" data-ndel="${esc(id)}">Usuń</button>`:""}</div></div>`).join("")
+    `<div class="card" data-id="${esc(id)}"><div class="hd">${a.c?`<img class="cv" src="${a.c}" alt="">`:""}<h3>${esc(a.t)}<i class="chev"></i></h3></div><div class="more"><div class="dt">${fmtDate(a.ts)}</div><p>${esc(a.b)}</p><div class="ph"></div><div class="pact"><button data-share="n:${esc(id)}">Udostępnij</button></div>${isAdmin?`<button class="del" data-ndel="${esc(id)}">Usuń</button>`:""}</div></div>`).join("")
     : `<div class="empty">Brak ogłoszeń.</div>`;
 }
 $("nlist").onclick = async e => {
@@ -772,7 +823,7 @@ async function gFull(id){
   if (!DB_URL) return lsGet("pociagi-gfull")[id] || null;
   const r = await fetch(api("/galleryphotos/"+id)); return r.ok ? await r.json() : null;
 }
-const gPopup = (id,g) => `<div class="pp"><img src="${g.c}" data-gfull="${esc(id)}" alt="Zdjęcie"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b>${g.d?`<div style="margin:4px 0">${esc(g.d)}</div>`:""}<small>Autor: ${esc(g.a)} · ${fmtDate(g.ts)}</small>${isAdmin?`<br><button class="del" data-gdel="${esc(id)}">Usuń zdjęcie</button>`:""}</div>`;
+const gPopup = (id,g) => `<div class="pp"><img src="${g.c}" data-gfull="${esc(id)}" alt="Zdjęcie"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b>${g.d?`<div style="margin:4px 0">${esc(g.d)}</div>`:""}<small>Autor: ${esc(g.a)} · ${fmtDate(g.ts)}</small>${isAdmin?`<br><button class="del" data-gdel="${esc(id)}">Usuń zdjęcie</button>`:""}<div class="pact"><button data-share="g:${esc(id)}">Udostępnij</button><button data-flag="g:${esc(id)}">Zgłoś</button></div></div>`;
 function renderGallery(){
   LG.clearLayers(); gm = {};
   const rows = Object.entries(gallery).sort((a,b) => b[1].ts-a[1].ts);
@@ -862,13 +913,228 @@ function setMode(m){
   $("map").style.visibility = showMap ? "visible" : "hidden";
   side.style.display = showMap ? "" : "none"; $("mc").style.display = showMap ? "" : "none";
   document.querySelectorAll(".tabs button").forEach(b => b.style.display = b.dataset.m===m ? "" : "none");
-  if (m==="live") { map.removeLayer(LG); LR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab("board"); }
-  else if (m==="gal") { map.removeLayer(LR); LG.addTo(map); $("ttl").innerHTML = "Galeria <em>zdjęć</em>"; tab("gal"); loadGallery(); }
-  else { clearPick(); adminUI(); if (m==="news") newsLoad(); else accUI(); }
+  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab("board"); }
+  else if (m==="gal") { map.removeLayer(LR); map.removeLayer(LSP); LG.addTo(map); $("ttl").innerHTML = "Galeria <em>zdjęć</em>"; tab("gal"); loadGallery(); }
+  else if (m==="spots") { map.removeLayer(LR); map.removeLayer(LG); LSP.addTo(map); $("ttl").innerHTML = "Miejscówki <em>foto</em>"; spUI(); tab("sp"); loadSpots(); }
+  else { clearPick(); adminUI(); if (m==="news") newsLoad(); else { accUI(); modLoad(); renderWatches(); } }
   setTimeout(() => map.invalidateSize(), 60);
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
 adminUI();
+
+/* ---- udostępnianie (linki #r= #g= #n=) ---- */
+let hashDone = false;
+const shareUrl = (k,id) => location.origin + location.pathname + "#" + k + "=" + encodeURIComponent(id);
+async function doShare(k,id,title){
+  const url = shareUrl(k,id);
+  try { if (navigator.share) { await navigator.share({title, text:title, url}); return; } } catch(e){ if (e && e.name==="AbortError") return; }
+  try { await navigator.clipboard.writeText(url); toast("Link skopiowany"); }
+  catch(e){ const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast("Link skopiowany"); } catch(x){ toast(url); } t.remove(); }
+}
+async function openHash(){
+  const m = location.hash.match(/^#([rgns])=(.+)$/); if (!m) return;
+  const k = m[1], id = decodeURIComponent(m[2]);
+  if (k==="r") {
+    setMode("live"); const r = reports[id];
+    if (!r || Date.now()-r.ts >= TTL) { toast("To zgłoszenie już wygasło"); return; }
+    map.flyTo([r.lat,r.lng],14); setTimeout(() => markers[id] && markers[id].m.openPopup(), 900);
+  } else if (k==="g") {
+    setMode("gal"); await loadGallery(); const g = gallery[id];
+    if (!g) { toast("Nie znaleziono zdjęcia"); return; }
+    map.flyTo([g.lat,g.lng],15); setTimeout(() => gm[id] && gm[id].openPopup(), 900);
+  } else if (k==="s") {
+    setMode("spots"); await loadSpots(); const p = spots[id];
+    if (!p) { toast("Nie znaleziono miejscówki"); return; }
+    map.flyTo([p.lat,p.lng],15); setTimeout(() => spm[id] && spm[id].openPopup(), 900);
+  } else {
+    setMode("news"); await newsLoad();
+    const c = [...document.querySelectorAll("#nlist .card")].find(x => x.dataset.id===id);
+    if (c) { c.querySelector(".hd").click(); c.scrollIntoView({behavior:"smooth"}); } else toast("Nie znaleziono ogłoszenia");
+  }
+}
+window.addEventListener("hashchange", openHash);
+
+/* ---- zgłaszanie nadużyć ---- */
+async function flagIt(k,id){
+  if (!DB_URL) { toast("Zgłaszanie nadużyć działa po podłączeniu bazy."); return; }
+  try {
+    const r = await fetch(api("/flags/"+k+"_"+id),{method:"PUT",body:JSON.stringify({k,ref:id,ts:Date.now()})});
+    toast(r.ok ? "Dziękujemy. Zgłoszenie trafiło do moderatora." : "To już zostało zgłoszone.");
+  } catch(e){ toast("Nie udało się wysłać zgłoszenia."); }
+}
+document.addEventListener("click", e => {
+  const sh = e.target.closest("[data-share]");
+  if (sh) {
+    const [k,id] = sh.dataset.share.split(":");
+    const t = k==="r" ? (reports[id]&&reports[id].m) : k==="g" ? (gallery[id]&&gallery[id].m) : k==="s" ? (spots[id]&&spots[id].n) : (news[id]&&news[id].t);
+    doShare(k,id,t || "MikolRadar"); return;
+  }
+  const fl = e.target.closest("[data-flag]");
+  if (fl && armed(fl)) { const [k,id] = fl.dataset.flag.split(":"); flagIt(k,id); }
+});
+
+/* ---- panel moderacji (tylko admin) ---- */
+let modFlags = {};
+const KN = {r:"zgłoszenie na żywo", g:"zdjęcie z galerii", n:"ogłoszenie"};
+const modTitle = (k,id) => k==="r" ? (reports[id] ? reports[id].m+" → "+(reports[id].d||"?") : null)
+  : k==="g" ? (gallery[id] ? gallery[id].m+" · © "+gallery[id].a : null) : (news[id] ? news[id].t : null);
+async function modLoad(){
+  if (!isAdmin || !DB_URL || !me) return;
+  try { modFlags = (await (await authed("/flags","GET")).json()) || {}; } catch(e){ modFlags = {}; }
+  try { reports = await pull(); } catch(e){}
+  try { gallery = (await (await fetch(api("/gallery"))).json()) || {}; } catch(e){}
+  try { news = (await (await fetch(api("/news"))).json()) || {}; } catch(e){}
+  try { spots = (await (await fetch(api("/spots"))).json()) || {}; } catch(e){}
+  modDraw();
+}
+function modDraw(){ drawModSp();
+  const fl = Object.entries(modFlags).sort((a,b) => b[1].ts-a[1].ts);
+  $("modFlags").innerHTML = fl.length ? fl.map(([fid,f]) => { const t = modTitle(f.k,f.ref);
+    return `<div class="mrow"><div><b>${t?esc(t):"(już usunięte)"}</b><small>${KN[f.k]} · zgłoszono ${fmtDate(f.ts)}</small></div>${t?`<button class="del" data-mod="del:${f.k}:${esc(f.ref)}">Usuń treść</button>`:""}<button class="btn" data-mod="dismiss:${esc(fid)}">Odrzuć</button></div>`; }).join("")
+    : `<div class="empty" style="padding:10px">Brak zgłoszonych nadużyć.</div>`;
+  const rl = Object.entries(reports).filter(([,r]) => r && Date.now()-r.ts < TTL).sort((a,b) => b[1].ts-a[1].ts);
+  $("modRep").innerHTML = rl.length ? rl.map(([id,r]) => `<div class="mrow"><div><b>${esc(r.m)}${r.n?" · "+esc(r.n):""}</b><small>→ ${esc(String(r.d||"?"))} · ${ago(r)}</small></div><button class="del" data-mod="del:r:${esc(id)}">Usuń</button></div>`).join("")
+    : `<div class="empty" style="padding:10px">Brak aktywnych zgłoszeń.</div>`;
+  const gl = Object.entries(gallery).sort((a,b) => b[1].ts-a[1].ts);
+  $("modGal").innerHTML = gl.length ? gl.map(([id,g]) => `<div class="mrow"><img src="${g.c}" alt="" style="width:46px;height:34px;object-fit:cover;border-radius:5px"><div><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b><small>© ${esc(g.a)} · ${fmtDate(g.ts)}</small></div><button class="del" data-mod="del:g:${esc(id)}">Usuń</button></div>`).join("")
+    : `<div class="empty" style="padding:10px">Brak zdjęć.</div>`;
+}
+async function modDelete(k,id){
+  if (k==="r") { const had = reports[id] && reports[id].p; await authed("/reports/"+id,"DELETE"); if (had) authed("/photos/"+id,"DELETE").catch(()=>{}); delete reports[id]; render(); }
+  else if (k==="g") { await authed("/gallery/"+id,"DELETE"); authed("/galleryphotos/"+id,"DELETE").catch(()=>{}); delete gallery[id]; renderGallery(); }
+  else if (k==="s") { await authed("/spots/"+id,"DELETE"); delete spots[id]; renderSpots(); }
+  else { await authed("/news/"+id,"DELETE"); authed("/newsphotos/"+id,"DELETE").catch(()=>{}); delete news[id]; renderNews(); }
+}
+$("modRef").onclick = modLoad;
+$("modBox").onclick = async e => {
+  const b = e.target.closest("[data-mod]"); if (!b || !armed(b)) return;
+  const [act,a,c] = b.dataset.mod.split(":");
+  try {
+    if (act==="del") { await modDelete(a,c); authed("/flags/"+a+"_"+c,"DELETE").catch(()=>{}); delete modFlags[a+"_"+c]; }
+    else { await authed("/flags/"+a,"DELETE"); delete modFlags[a]; }
+    modDraw(); toast("Gotowe");
+  } catch(err){ toast("Nie udało się wykonać operacji."); }
+};
+
+/* ---- powiadomienia na trasie (alerty, gdy strona jest otwarta) ---- */
+const WK = "pociagi-watch", seen = {}; let seenInit = false;
+const wGet = () => { try { return JSON.parse(localStorage.getItem(WK)) || []; } catch(e){ return []; } };
+const wSet = a => { try { localStorage.setItem(WK,JSON.stringify(a)); } catch(e){} };
+const distKm = (a,b,c,d) => { const t = x => x*Math.PI/180, dl = t(c-a), dn = t(d-b); const h = Math.sin(dl/2)**2 + Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2; return 12742*Math.asin(Math.sqrt(h)); };
+const wTypes = new Set(["pasażerski","towarowy","manewrowy","specjalny"]);
+$("wTypes").innerHTML = ["pasażerski","towarowy","manewrowy","specjalny"].map(t => `<button type="button" class="chip on" data-wt="${t}" style="--c:${COL[t]}" title="${t}">${ICN(CODE[t])}</button>`).join("");
+$("wTypes").onclick = e => { const b = e.target.closest("[data-wt]"); if (!b) return; const t = b.dataset.wt; wTypes.has(t) ? wTypes.delete(t) : wTypes.add(t); b.classList.toggle("on", wTypes.has(t)); };
+function addWatch(ll){
+  if (!wTypes.size) { toast("Wybierz przynajmniej jeden typ pociągu"); return; }
+  const a = wGet();
+  a.push({id:Date.now().toString(36), name:$("wName").value.trim() || "Mój obszar", lat:+ll.lat.toFixed(4), lng:+ll.lng.toFixed(4), r:+$("wR").value, types:[...wTypes], q:$("wQ").value.trim().toLowerCase()});
+  wSet(a); $("wName").value = ""; $("wQ").value = ""; renderWatches(); toast("Dodano obserwowany obszar");
+}
+$("wAdd").onclick = () => addWatch(map.getCenter());
+$("wGps").onclick = () => locate(addWatch);
+function renderWatches(){
+  const a = wGet();
+  $("wList").innerHTML = a.length ? a.map(w => `<div class="mrow"><div><b>${esc(w.name)}</b><small>${w.r} km · ${w.types.map(t => esc(t)).join(", ")}${w.q?" · „"+esc(w.q)+"”":""}</small></div><button class="del" data-wdel="${esc(w.id)}">Usuń</button></div>`).join("") : "";
+}
+$("wList").onclick = e => { const b = e.target.closest("[data-wdel]"); if (!b) return; wSet(wGet().filter(w => w.id !== b.dataset.wdel)); renderWatches(); };
+$("wNotif").onclick = async () => {
+  const m = $("wInfo");
+  if (!("Notification" in window)) { m.textContent = "Ta przeglądarka nie obsługuje powiadomień. Na iPhonie działają tylko po dodaniu strony do ekranu początkowego (iOS 16.4 lub nowszy). Alerty w otwartej stronie działają mimo to."; return; }
+  const p = await Notification.requestPermission();
+  m.textContent = p==="granted" ? "Powiadomienia przeglądarki włączone. Pojawią się, gdy strona jest otwarta w tle." : "Powiadomienia są zablokowane w ustawieniach przeglądarki.";
+};
+function notifyWatch(r,w,km){
+  const msg = `${r.m}${r.d?" → "+r.d:""} · ${km.toFixed(1)} km od „${w.name}”`;
+  toast("Nowe zgłoszenie: "+msg);
+  try { if (navigator.vibrate) navigator.vibrate([200,100,200]); } catch(e){}
+  if (document.hidden && "Notification" in window && Notification.permission==="granted") {
+    try { const n = new Notification("Nowy pociąg na trasie",{body:msg,icon:"icon-192.png",tag:"p-"+r.ts}); n.onclick = () => { window.focus(); n.close(); }; } catch(e){}
+  }
+}
+function checkWatches(){
+  const W = wGet();
+  for (const [id,r] of Object.entries(reports)) {
+    if (!r || Date.now()-r.ts >= TTL) continue;
+    const key = id+"|"+r.ts; if (seen[key]) continue; seen[key] = 1;
+    if (!seenInit || !W.length) continue;
+    for (const w of W) {
+      if (w.types.indexOf(r.t) < 0) continue;
+      const km = distKm(w.lat,w.lng,r.lat,r.lng); if (km > w.r) continue;
+      if (w.q && (r.m+" "+(r.n||"")+" "+(r.d||"")).toLowerCase().indexOf(w.q) < 0) continue;
+      notifyWatch(r,w,km); break;
+    }
+  }
+  seenInit = true;
+}
+renderWatches();
+
+/* ---- miejscówki fotograficzne (dodaje tylko admin) ---- */
+const LSP = L.layerGroup();
+let spots = {}, spm = {}, spPhoto = null;
+const spIcon = l => L.divIcon({className:"",iconSize:[0,0],popupAnchor:[0,-40],html:`<div class="mk" style="--c:#f97316"><b>${ICN("spot")}</b><span>${esc(l)}</span></div>`});
+const navUrl = p => /iPhone|iPad|Macintosh/.test(navigator.userAgent) ? `https://maps.apple.com/?daddr=${p.lat},${p.lng}` : `https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lng}`;
+function spUI(){
+  try { const x = document.querySelector('[data-tab="spadd"]'); if (mode==="spots") x.style.display = isAdmin ? "" : "none"; } catch(e){}
+  spValidate();
+}
+function spValidate(){ $("spSend").disabled = !(isAdmin && pick && $("spN").value.trim()); }
+$("spN").oninput = spValidate;
+async function loadSpots(){
+  try { spots = DB_URL ? ((await (await fetch(api("/spots"))).json()) || {}) : lsGet("pociagi-spots"); } catch(e){}
+  renderSpots();
+}
+const spPopup = (id,p) => `<div class="pp">${p.c?`<img class="spimg" src="${p.c}" data-zoom alt="">`:""}<b>${esc(p.n)}</b>${p.d?`<div style="margin:4px 0;white-space:pre-wrap">${esc(p.d)}</div>`:""}${p.t?`<small>Najlepsza pora: ${esc(p.t)}</small><br>`:""}${p.a?`<small style="white-space:pre-wrap">Dojazd: ${esc(p.a)}</small>`:""}<div class="pact"><button data-share="s:${esc(id)}">Udostępnij</button><a href="${navUrl(p)}" target="_blank" rel="noopener">Nawiguj</a></div>${isAdmin?`<button class="del" data-spdel="${esc(id)}">Usuń miejscówkę</button>`:""}</div>`;
+function renderSpots(){
+  LSP.clearLayers(); spm = {};
+  const rows = Object.entries(spots).sort((a,b) => b[1].ts-a[1].ts);
+  rows.forEach(([id,p]) => { spm[id] = L.marker([p.lat,p.lng],{icon:spIcon(p.n)}).addTo(LSP).bindPopup(() => spPopup(id,p)); });
+  $("spcnt").textContent = rows.length ? `(${rows.length})` : "";
+  $("spList").innerHTML = rows.length ? rows.map(([id,p]) =>
+    `<div class="row grow" data-id="${esc(id)}">${p.c?`<img class="th" src="${p.c}" alt="">`:`<div class="noth">${ICN("spot")}</div>`}<div class="nm"><b>${esc(p.n)}</b><small>${esc((p.d||"").slice(0,70))}</small></div></div>`).join("")
+    : `<div class="empty">Brak miejscówek.${isAdmin?"<br>Dodaj pierwszą w zakładce „+ Dodaj”.":""}</div>`;
+}
+$("spList").onclick = e => {
+  const it = e.target.closest(".row"); if (!it) return;
+  const p = spots[it.dataset.id]; if (!p) return;
+  if (innerWidth < 900) side.classList.add("min");
+  map.flyTo([p.lat,p.lng], Math.max(map.getZoom(),14));
+  setTimeout(() => spm[it.dataset.id] && spm[it.dataset.id].openPopup(), 700);
+};
+$("spF").onchange = async e => {
+  const f = e.target.files[0];
+  if (!f) { spPhoto = null; $("spPv").style.display = "none"; return; }
+  try { const img = await imgFromFile(f); spPhoto = jpeg(toCanvas(img,900),120000); $("spPv").src = spPhoto; $("spPv").style.display = "block"; }
+  catch(err){ toast("Nie udało się wczytać zdjęcia."); }
+};
+$("spSend").onclick = async () => {
+  if (!isAdmin || !pick || !$("spN").value.trim()) return;
+  const o = {n:$("spN").value.trim(), lat:+pick.lat.toFixed(5), lng:+pick.lng.toFixed(5), ts:Date.now()};
+  const d = $("spD").value.trim(), t = $("spT").value.trim(), a = $("spA").value.trim();
+  if (d) o.d = d; if (t) o.t = t; if (a) o.a = a; if (spPhoto) o.c = spPhoto;
+  const id = Date.now().toString(36);
+  $("spSend").disabled = true;
+  try {
+    if (!DB_URL) { const all = lsGet("pociagi-spots"); all[id] = o; lsSet("pociagi-spots",all); }
+    else await authed("/spots/"+id,"PUT",o);
+    spots[id] = o; ["spN","spD","spT","spA"].forEach(i => $(i).value = ""); $("spF").value = ""; spPhoto = null; $("spPv").style.display = "none";
+    tab("sp"); renderSpots(); map.flyTo([o.lat,o.lng],Math.max(map.getZoom(),13)); toast("Miejscówka dodana");
+  } catch(e){ toast("Nie udało się zapisać (zalogowany admin? opublikowane reguły?)."); spValidate(); }
+};
+function drawModSp(){
+  const rows = Object.entries(spots).sort((a,b) => b[1].ts-a[1].ts);
+  $("modSp").innerHTML = rows.length ? rows.map(([id,p]) => `<div class="mrow"><div><b>${esc(p.n)}</b><small>${fmtDate(p.ts)}</small></div><button class="del" data-mod="del:s:${esc(id)}">Usuń</button></div>`).join("")
+    : `<div class="empty" style="padding:10px">Brak miejscówek.</div>`;
+}
+document.addEventListener("click", async e => {
+  const b = e.target.closest("[data-spdel]");
+  if (!b || !armed(b)) return;
+  const id = b.dataset.spdel;
+  try {
+    if (!DB_URL) { const all = lsGet("pociagi-spots"); delete all[id]; lsSet("pociagi-spots",all); }
+    else await authed("/spots/"+id,"DELETE");
+    delete spots[id]; map.closePopup(); renderSpots(); toast("Usunięto miejscówkę");
+  } catch(err){ toast("Nie udało się usunąć."); }
+});
 
 if (!DB_URL) setTimeout(()=>toast("Tryb lokalny – ustaw DB_URL, aby zgłoszenia widzieli wszyscy"), 1200);
 sync();
