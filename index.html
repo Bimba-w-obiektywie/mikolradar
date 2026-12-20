@@ -126,7 +126,7 @@ textarea{resize:vertical;font-size:.95rem}
 
 #nav{grid-template-columns:repeat(4,1fr)}
 #acc{position:fixed;z-index:1100;left:0;right:0;top:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:var(--bg);overflow:auto;display:none}
-#accIn input{margin-bottom:10px}#accIn .tabs{margin:-14px -14px 14px}
+#accIn input{margin-bottom:10px}#accIn .tabs{margin:0 -14px 14px}
 .stats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:14px 0}
 .stats div{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:16px;text-align:center}
 .stats b{display:block;font:800 2.2rem var(--mono);color:var(--amber)}.stats span{font-size:.78rem;color:var(--muted)}
@@ -238,6 +238,10 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
 .leaflet-bar a{background:#292a2d;color:#e8eaed;border-color:#44474a}
 .leaflet-control-attribution{background:rgba(32,33,36,.8)!important;color:#9aa0a6}.leaflet-control-attribution a{color:#8ab4f8}
 }
+
+.gbtn{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:#fff;color:#3c4043;font:600 .95rem system-ui,sans-serif;cursor:pointer;margin-bottom:12px}
+.or{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:.78rem;margin:2px 0 12px}.or:before,.or:after{content:"";flex:1;height:1px;background:var(--line)}
+@media (prefers-color-scheme: dark){.gbtn{background:#35363a;color:#e8eaed;border-color:#44474a}}
 </style>
 </head>
 <body>
@@ -318,6 +322,8 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
 <div class="nhead"><h2>Moje <em>konto</em></h2></div>
 <div class="card" id="accOff" style="padding:14px;cursor:default;color:var(--muted)">Konta działają po podłączeniu bazy Firebase (ustaw DB_URL i API_KEY w pliku).</div>
 <div class="card" id="accIn" style="padding:14px;cursor:default">
+<button class="gbtn" id="aGoogle" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="aGText">Zaloguj się przez Google</span></button>
+<div class="or"><span>lub e-mailem</span></div>
 <div class="tabs"><button id="mLog" class="on">Logowanie</button><button id="mReg">Rejestracja</button></div>
 <input type="text" id="aNick" maxlength="30" placeholder="Nick (podpis pod Twoimi zdjęciami)" hidden>
 <input type="text" id="aMail" placeholder="e-mail" autocomplete="username">
@@ -340,9 +346,11 @@ input[type=text]:focus,input[type=password]:focus,textarea:focus{background:#292
    Adres bazy Firebase Realtime Database (bez / na końcu), np.
    https://moj-projekt-default-rtdb.europe-west1.firebasedatabase.app
    Puste = tryb lokalny (widzisz tylko swoje zgłoszenia). */
-const DB_URL = "https://mikolradar-default-rtdb.europe-west1.firebasedatabase.app/";
+const DB_URL = "";
 /* Klucz API z Firebase (Ustawienia projektu → Ogólne → Web API Key). Potrzebny do logowania admina. */
-const API_KEY = "AIzaSyAgYDJse0WtXzE3nQRmBDwmOSpk_1DgAiQ";
+const API_KEY = "";
+/* Opcjonalnie: domena logowania Firebase, np. "nazwa-projektu.firebaseapp.com". Puste = zgadnie z adresu bazy. */
+const AUTH_DOMAIN = "";
 
 const TTL = 30*60*1000, POLL = 6000;
 const TRAIN_MIN = 0.15; // minimalne "prawdopodobieństwo pociągu" ze zdjęcia (0–1)
@@ -649,9 +657,33 @@ async function bump(field){
 }
 function setReg(v){
   regMode = v; $("mLog").classList.toggle("on",!v); $("mReg").classList.toggle("on",v);
-  $("aNick").hidden = !v; $("aGo").textContent = v ? "Załóż konto" : "Zaloguj"; $("aMsg").textContent = "";
+  $("aNick").hidden = !v; $("aGText").textContent = v ? "Zarejestruj się przez Google" : "Zaloguj się przez Google"; $("aGo").textContent = v ? "Załóż konto" : "Zaloguj"; $("aMsg").textContent = "";
   $("aPass").autocomplete = v ? "new-password" : "current-password";
 }
+/* ---- logowanie / rejestracja przez Google (Firebase Auth SDK, okienko popup) ---- */
+let fbP = null;
+const loadFB = () => fbP || (fbP = (async () => {
+  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-app-compat.js");
+  await loadScript("https://www.gstatic.com/firebasejs/10.12.2/firebase-auth-compat.js");
+  const pid = DB_URL.replace(/^https:\/\/([^.]+)\..*$/,"$1").replace(/-default-rtdb$/,"");
+  firebase.initializeApp({apiKey:API_KEY, authDomain:AUTH_DOMAIN || (pid+".firebaseapp.com")});
+  return firebase.auth();
+})().catch(e => { fbP = null; throw e; }));
+const GERR = {"auth/popup-closed-by-user":"Zamknięto okno logowania.","auth/cancelled-popup-request":"Zamknięto okno logowania.","auth/popup-blocked":"Przeglądarka zablokowała okno. Zezwól na wyskakujące okna i spróbuj ponownie.","auth/unauthorized-domain":"Ta domena nie jest dodana w Firebase (Authentication → Settings → Authorized domains).","auth/operation-not-allowed":"Logowanie przez Google nie jest włączone w Firebase.","auth/network-request-failed":"Brak połączenia z internetem."};
+$("aGoogle").onclick = async () => {
+  const m = $("aMsg");
+  if (!DB_URL || !API_KEY) { m.textContent = "Ustaw DB_URL i API_KEY w pliku."; return; }
+  m.textContent = "Otwieram okno Google…";
+  try {
+    const au = await loadFB();
+    const res = await au.signInWithPopup(new firebase.auth.GoogleAuthProvider()), u = res.user;
+    setAuth({idToken:await u.getIdToken(), refreshToken:u.refreshToken, localId:u.uid, expiresIn:3600, email:u.email});
+    try { localStorage.setItem("pociagi-email",u.email||""); } catch(e){}
+    await loadMe();
+    if (me && !me.name && u.displayName) { const nm = u.displayName.slice(0,30); await authed("/users/"+me.uid+"/name","PUT",nm).catch(()=>{}); me.name = nm; if (!$("gA").value) $("gA").value = nm; }
+    isAdmin = await checkAdmin(); m.textContent = ""; adminUI(); renderNews(); toast("Zalogowano przez Google");
+  } catch(e){ m.textContent = GERR[e && e.code] || "Nie udało się zalogować przez Google."; }
+};
 $("mLog").onclick = () => setReg(false); $("mReg").onclick = () => setReg(true);
 $("aGo").onclick = async () => {
   const m = $("aMsg"), email = $("aMail").value.trim(), pw = $("aPass").value;
@@ -676,6 +708,7 @@ $("aReset").onclick = async () => {
   } catch(e){ m.textContent = "Nie udało się wysłać linku."; }
 };
 $("aOut").onclick = () => {
+  if (fbP) fbP.then(a => a.signOut()).catch(()=>{});
   auth = null; me = null; isAdmin = !DB_URL; try { localStorage.removeItem("pociagi-rt"); } catch(e){}
   adminUI(); renderNews(); toast("Wylogowano");
 };
