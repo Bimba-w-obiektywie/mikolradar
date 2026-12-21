@@ -266,6 +266,8 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 .pact a{flex:1;text-align:center;border:1.5px solid var(--line);border-radius:10px;padding:8px;font:600 .78rem system-ui,sans-serif;color:inherit;text-decoration:none}
 .spimg{width:100%;max-width:240px;border-radius:10px;display:block;margin-bottom:8px;cursor:zoom-in}
 .noth{width:68px;height:50px;border-radius:6px;background:#f9731622;color:#f97316;display:flex;align-items:center;justify-content:center;font-size:24px}
+#gQ{width:100%;border:0;background:transparent;color:var(--text);font:.85rem system-ui,sans-serif;padding:9px 0;outline:0}.chip small{opacity:.7;margin-left:2px}
+#offb{position:fixed;z-index:1250;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));background:#d93025;color:#fff;padding:7px 14px;border-radius:999px;font:700 .76rem system-ui,sans-serif;display:none;max-width:92vw;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.3)}
 </style>
 </head>
 <body>
@@ -317,7 +319,10 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 <button class="go" id="send" disabled>Zgłoś pociąg</button>
 <div class="note">Ten sam typ, model i numer = ten sam pociąg. Wpis zostanie odświeżony zamiast zdublowany. Znika po 30 minutach.</div>
 </div>
-<div class="body" id="tGal" style="display:none"><div class="sub">ZDJĘCIA DODANE NA STAŁE · DOTKNIJ, ABY ZOBACZYĆ NA MAPIE</div><div id="glist"></div></div>
+<div class="body" id="tGal" style="display:none"><div class="sub">ZDJĘCIA DODANE NA STAŁE · DOTKNIJ, ABY ZOBACZYĆ NA MAPIE</div>
+<div class="frow" id="gChips"></div>
+<label class="sf" style="width:100%;margin-bottom:10px"><i data-i="search"></i><input id="gQ" type="search" placeholder="Szukaj: model, numer, autor"></label>
+<div id="glist"></div></div>
 <div class="body" id="tAdd" style="display:none">
 <div class="loc" id="gloc"><i data-i="pin"></i><span>Dotknij mapy, aby wskazać miejsce zdjęcia</span><button type="button" id="bGps2"><i data-i="loc"></i>GPS</button></div>
 <label class="l">Zdjęcie · tylko pociągi</label>
@@ -382,18 +387,6 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 </div>
 <button class="btn" id="aOut" style="width:100%;margin-top:14px">Wyloguj</button>
 </div>
-<div class="card" id="watchBox" style="padding:14px;cursor:default;margin-top:14px">
-<div class="dsec" style="margin-top:0">Powiadomienia na trasie</div>
-<div class="note" id="wInfo" style="margin:0 0 10px">Dodaj obszar, a strona zaalarmuje Cię, gdy ktoś zgłosi tam pociąg. Alerty działają, gdy strona jest otwarta.</div>
-<input type="text" id="wName" maxlength="30" placeholder="Nazwa obszaru (np. Leszno)">
-<select id="wR"><option value="5">Promień 5 km</option><option value="10" selected>Promień 10 km</option><option value="25">Promień 25 km</option><option value="50">Promień 50 km</option></select>
-<div class="frow" id="wTypes"></div>
-<input type="text" id="wQ" maxlength="40" placeholder="Opcjonalnie: model lub kierunek (np. EU07, Poznań)">
-<button class="go" id="wAdd">Dodaj obszar ze środka mapy</button>
-<button class="btn" id="wGps" style="width:100%;margin-bottom:10px">Dodaj obszar z mojej lokalizacji</button>
-<button class="btn" id="wNotif" style="width:100%">Włącz powiadomienia przeglądarki</button>
-<div id="wList" style="margin-top:8px"></div>
-</div>
 </div></section>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
@@ -402,9 +395,9 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
    Adres bazy Firebase Realtime Database (bez / na końcu), np.
    https://moj-projekt-default-rtdb.europe-west1.firebasedatabase.app
    Puste = tryb lokalny (widzisz tylko swoje zgłoszenia). */
-const DB_URL = "https://mikolradar-default-rtdb.europe-west1.firebasedatabase.app/";
+const DB_URL = "";
 /* Klucz API z Firebase (Ustawienia projektu → Ogólne → Web API Key). Potrzebny do logowania admina. */
-const API_KEY = "AIzaSyAgYDJse0WtXzE3nQRmBDwmOSpk_1DgAiQ";
+const API_KEY = "";
 /* Opcjonalnie: domena logowania Firebase, np. "nazwa-projektu.firebaseapp.com". Puste = zgadnie z adresu bazy. */
 const AUTH_DOMAIN = "";
 
@@ -551,7 +544,7 @@ $("lb").onclick = () => $("lb").style.display = "none";
 async function sync(){
   try { reports = await pull(); $("st").className = "dot " + (DB_URL?"on":""); }
   catch(e){ $("st").className = "dot off"; $("sub").textContent = "BRAK POŁĄCZENIA"; return; }
-  render(); checkWatches(); if (!hashDone) { hashDone = true; openHash(); }
+  render(); if (!hashDone) { hashDone = true; openHash(); }
   for (const id in reports) if (Date.now()-reports[id].ts >= TTL) drop(id);
 }
 setInterval(sync, POLL);
@@ -648,7 +641,7 @@ $("send").onclick = async () => {
   d.d = $("dirIn").value.trim();
   $("send").disabled = true;
   try {
-    await push(id,d,photo); reports[id] = d; seen[id+"|"+d.ts] = 1; if (me) { bump("reports"); if (photo) bump("photos"); }
+    await push(id,d,photo); reports[id] = d; if (me) { bump("reports"); if (photo) bump("photos"); }
     toast(existed ? "Ten pociąg był już zgłoszony – odświeżono wpis" : "Zgłoszenie dodane. Dzięki!");
     $("m").value = ""; $("n").value = ""; resetPhoto(); $("dirIn").value = ""; tab("board"); render(); map.flyTo([d.lat,d.lng],Math.max(map.getZoom(),12));
   } catch(e){ toast("Nie udało się zapisać. Spróbuj ponownie."); validate(); }
@@ -826,12 +819,13 @@ async function gFull(id){
 const gPopup = (id,g) => `<div class="pp"><img src="${g.c}" data-gfull="${esc(id)}" alt="Zdjęcie"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b>${g.d?`<div style="margin:4px 0">${esc(g.d)}</div>`:""}<small>Autor: ${esc(g.a)} · ${fmtDate(g.ts)}</small>${isAdmin?`<br><button class="del" data-gdel="${esc(id)}">Usuń zdjęcie</button>`:""}<div class="pact"><button data-share="g:${esc(id)}">Udostępnij</button><button data-flag="g:${esc(id)}">Zgłoś</button></div></div>`;
 function renderGallery(){
   LG.clearLayers(); gm = {};
-  const rows = Object.entries(gallery).sort((a,b) => b[1].ts-a[1].ts);
+  drawGChips();
+  const all = Object.entries(gallery).sort((a,b) => b[1].ts-a[1].ts), rows = all.filter(([,g]) => gPass(g));
   rows.forEach(([id,g]) => { gm[id] = L.marker([g.lat,g.lng],{icon:gIcon(g.m)}).addTo(LG).bindPopup(() => gPopup(id,g)); });
-  $("gcnt").textContent = rows.length ? `(${rows.length})` : "";
+  $("gcnt").textContent = all.length ? (rows.length===all.length ? `(${all.length})` : `(${rows.length}/${all.length})`) : "";
   $("glist").innerHTML = rows.length ? rows.map(([id,g]) =>
     `<div class="row grow" data-id="${esc(id)}"><img class="th" src="${g.c}" alt=""><div class="nm"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b><small>© ${esc(g.a)} · ${fmtDate(g.ts)}</small></div></div>`).join("")
-    : `<div class="empty">Brak zdjęć.<br>Dodaj pierwsze!</div>`;
+    : `<div class="empty">${all.length?"Brak zdjęć dla tego filtra.":"Brak zdjęć.<br>Dodaj pierwsze!"}</div>`;
 }
 $("glist").onclick = e => {
   const it = e.target.closest(".row"); if(!it) return;
@@ -916,7 +910,7 @@ function setMode(m){
   if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab("board"); }
   else if (m==="gal") { map.removeLayer(LR); map.removeLayer(LSP); LG.addTo(map); $("ttl").innerHTML = "Galeria <em>zdjęć</em>"; tab("gal"); loadGallery(); }
   else if (m==="spots") { map.removeLayer(LR); map.removeLayer(LG); LSP.addTo(map); $("ttl").innerHTML = "Miejscówki <em>foto</em>"; spUI(); tab("sp"); loadSpots(); }
-  else { clearPick(); adminUI(); if (m==="news") newsLoad(); else { accUI(); modLoad(); renderWatches(); } }
+  else { clearPick(); adminUI(); if (m==="news") newsLoad(); else { accUI(); modLoad(); } }
   setTimeout(() => map.invalidateSize(), 60);
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
@@ -1016,57 +1010,6 @@ $("modBox").onclick = async e => {
   } catch(err){ toast("Nie udało się wykonać operacji."); }
 };
 
-/* ---- powiadomienia na trasie (alerty, gdy strona jest otwarta) ---- */
-const WK = "pociagi-watch", seen = {}; let seenInit = false;
-const wGet = () => { try { return JSON.parse(localStorage.getItem(WK)) || []; } catch(e){ return []; } };
-const wSet = a => { try { localStorage.setItem(WK,JSON.stringify(a)); } catch(e){} };
-const distKm = (a,b,c,d) => { const t = x => x*Math.PI/180, dl = t(c-a), dn = t(d-b); const h = Math.sin(dl/2)**2 + Math.cos(t(a))*Math.cos(t(c))*Math.sin(dn/2)**2; return 12742*Math.asin(Math.sqrt(h)); };
-const wTypes = new Set(["pasażerski","towarowy","manewrowy","specjalny"]);
-$("wTypes").innerHTML = ["pasażerski","towarowy","manewrowy","specjalny"].map(t => `<button type="button" class="chip on" data-wt="${t}" style="--c:${COL[t]}" title="${t}">${ICN(CODE[t])}</button>`).join("");
-$("wTypes").onclick = e => { const b = e.target.closest("[data-wt]"); if (!b) return; const t = b.dataset.wt; wTypes.has(t) ? wTypes.delete(t) : wTypes.add(t); b.classList.toggle("on", wTypes.has(t)); };
-function addWatch(ll){
-  if (!wTypes.size) { toast("Wybierz przynajmniej jeden typ pociągu"); return; }
-  const a = wGet();
-  a.push({id:Date.now().toString(36), name:$("wName").value.trim() || "Mój obszar", lat:+ll.lat.toFixed(4), lng:+ll.lng.toFixed(4), r:+$("wR").value, types:[...wTypes], q:$("wQ").value.trim().toLowerCase()});
-  wSet(a); $("wName").value = ""; $("wQ").value = ""; renderWatches(); toast("Dodano obserwowany obszar");
-}
-$("wAdd").onclick = () => addWatch(map.getCenter());
-$("wGps").onclick = () => locate(addWatch);
-function renderWatches(){
-  const a = wGet();
-  $("wList").innerHTML = a.length ? a.map(w => `<div class="mrow"><div><b>${esc(w.name)}</b><small>${w.r} km · ${w.types.map(t => esc(t)).join(", ")}${w.q?" · „"+esc(w.q)+"”":""}</small></div><button class="del" data-wdel="${esc(w.id)}">Usuń</button></div>`).join("") : "";
-}
-$("wList").onclick = e => { const b = e.target.closest("[data-wdel]"); if (!b) return; wSet(wGet().filter(w => w.id !== b.dataset.wdel)); renderWatches(); };
-$("wNotif").onclick = async () => {
-  const m = $("wInfo");
-  if (!("Notification" in window)) { m.textContent = "Ta przeglądarka nie obsługuje powiadomień. Na iPhonie działają tylko po dodaniu strony do ekranu początkowego (iOS 16.4 lub nowszy). Alerty w otwartej stronie działają mimo to."; return; }
-  const p = await Notification.requestPermission();
-  m.textContent = p==="granted" ? "Powiadomienia przeglądarki włączone. Pojawią się, gdy strona jest otwarta w tle." : "Powiadomienia są zablokowane w ustawieniach przeglądarki.";
-};
-function notifyWatch(r,w,km){
-  const msg = `${r.m}${r.d?" → "+r.d:""} · ${km.toFixed(1)} km od „${w.name}”`;
-  toast("Nowe zgłoszenie: "+msg);
-  try { if (navigator.vibrate) navigator.vibrate([200,100,200]); } catch(e){}
-  if (document.hidden && "Notification" in window && Notification.permission==="granted") {
-    try { const n = new Notification("Nowy pociąg na trasie",{body:msg,icon:"icon-192.png",tag:"p-"+r.ts}); n.onclick = () => { window.focus(); n.close(); }; } catch(e){}
-  }
-}
-function checkWatches(){
-  const W = wGet();
-  for (const [id,r] of Object.entries(reports)) {
-    if (!r || Date.now()-r.ts >= TTL) continue;
-    const key = id+"|"+r.ts; if (seen[key]) continue; seen[key] = 1;
-    if (!seenInit || !W.length) continue;
-    for (const w of W) {
-      if (w.types.indexOf(r.t) < 0) continue;
-      const km = distKm(w.lat,w.lng,r.lat,r.lng); if (km > w.r) continue;
-      if (w.q && (r.m+" "+(r.n||"")+" "+(r.d||"")).toLowerCase().indexOf(w.q) < 0) continue;
-      notifyWatch(r,w,km); break;
-    }
-  }
-  seenInit = true;
-}
-renderWatches();
 
 /* ---- miejscówki fotograficzne (dodaje tylko admin) ---- */
 const LSP = L.layerGroup();
@@ -1135,6 +1078,22 @@ document.addEventListener("click", async e => {
     delete spots[id]; map.closePopup(); renderSpots(); toast("Usunięto miejscówkę");
   } catch(err){ toast("Nie udało się usunąć."); }
 });
+
+/* ---- filtr galerii po modelu ---- */
+const gF = {model:"", q:""};
+const gPass = g => (!gF.model || norm(g.m)===gF.model) && (!gF.q || (g.m+" "+(g.n||"")+" "+(g.a||"")).toLowerCase().indexOf(gF.q) >= 0);
+function drawGChips(){
+  const cnt = {};
+  Object.values(gallery).forEach(g => { const k = norm(g.m); if (!k) return; (cnt[k] = cnt[k] || {n:0,label:g.m}).n++; });
+  const ks = Object.entries(cnt).sort((a,b) => b[1].n-a[1].n).slice(0,30);
+  $("gChips").innerHTML = `<button class="chip ${gF.model?"":"on"}" data-gm="">Wszystkie</button>` + ks.map(([k,v]) => `<button class="chip ${gF.model===k?"on":""}" data-gm="${esc(k)}">${esc(v.label)} <small>${v.n}</small></button>`).join("");
+}
+$("gChips").onclick = e => { const b = e.target.closest("[data-gm]"); if (!b) return; gF.model = b.dataset.gm; renderGallery(); };
+$("gQ").oninput = e => { gF.q = e.target.value.trim().toLowerCase(); renderGallery(); };
+
+/* sprzątanie po usuniętym trybie offline (wyrejestrowanie starego service workera i wyczyszczenie jego pamięci) */
+if ("serviceWorker" in navigator) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {}); }
+if (window.caches) { caches.keys().then(ks => ks.forEach(k => { if (/^(shell|tiles|data)-v/.test(k)) caches.delete(k); })).catch(() => {}); }
 
 if (!DB_URL) setTimeout(()=>toast("Tryb lokalny – ustaw DB_URL, aby zgłoszenia widzieli wszyscy"), 1200);
 sync();
