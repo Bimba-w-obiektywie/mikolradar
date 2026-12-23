@@ -1,0 +1,42 @@
+name: Dane PKP
+
+on:
+  schedule:
+    - cron: "*/10 * * * *"   # co ok. 10 min (GitHub bywa opóźniony); zmień na */15 jeśli limit API nie wystarcza
+  workflow_dispatch: {}
+
+concurrency:
+  group: pkp-dane
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  collect:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Poprzednie dane z gałęzi "data" (cache stacji i harmonogramu)
+        run: |
+          mkdir -p out
+          git fetch origin data --depth=1 2>/dev/null && git --work-tree=out checkout origin/data -- . 2>/dev/null || echo "brak gałęzi data (pierwsze uruchomienie)"
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Pobierz dane z API PLK
+        env:
+          PLK_API_KEY: ${{ secrets.PLK_API_KEY }}
+        run: python pkp/collect.py out
+
+      - name: Opublikuj w gałęzi "data" (jeden commit, bez historii)
+        run: |
+          cd out
+          git init -q
+          git checkout -q -b data
+          git add -A
+          git -c user.name="pkp-bot" -c user.email="pkp-bot@users.noreply.github.com" commit -qm "dane $(date -u +%FT%TZ)"
+          git push -f "https://x-access-token:${{ github.token }}@github.com/${{ github.repository }}.git" data
