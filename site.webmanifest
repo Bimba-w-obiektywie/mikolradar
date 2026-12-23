@@ -1,1 +1,17 @@
-{"name":"MikolRadar","short_name":"MikolRadar","icons":[{"src":"icon-192.png","sizes":"192x192","type":"image/png"},{"src":"icon-512.png","sizes":"512x512","type":"image/png"}],"theme_color":"#4fa600","background_color":"#ffffff","display":"browser"}
+{
+  "id": "./",
+  "name": "MikolRadar",
+  "short_name": "MikolRadar",
+  "description": "Pociągi na żywo: mapa pociągów, opisy od społeczności, galeria i rankingi.",
+  "lang": "pl",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "theme_color": "#ffffff",
+  "background_color": "#ffffff",
+  "icons": [
+    {"src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any"}
+  ]
+}
