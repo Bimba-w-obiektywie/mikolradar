@@ -2,7 +2,7 @@ name: Dane PKP
 
 on:
   schedule:
-    - cron: "*/10 * * * *"   # co ok. 10 min (GitHub bywa opóźniony); zmień na */15 jeśli limit API nie wystarcza
+    - cron: "*/5 * * * *"   # co ok. 10 min (GitHub bywa opóźniony); zmień na */15 jeśli limit API nie wystarcza
   workflow_dispatch: {}
 
 concurrency:
