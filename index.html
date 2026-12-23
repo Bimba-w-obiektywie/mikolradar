@@ -412,6 +412,28 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 .catp i{position:absolute;left:5px;top:5px;background:var(--amber);color:#fff;font:800 .6rem system-ui,sans-serif;font-style:normal;border-radius:5px;padding:2px 6px}
 .catp button{position:absolute;left:4px;right:4px;bottom:4px;border:0;border-radius:6px;background:rgba(0,0,0,.7);color:#fff;font-size:.65rem;padding:4px;cursor:pointer}
 .catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.cchip{padding:4px 10px 4px 4px}.cchip .cdot{background:var(--c);color:var(--fg);border-radius:999px;padding:2px 7px;font:800 .7rem var(--mono);letter-spacing:0}.cchip:not(.on) .cdot{opacity:.85}
+#tBoard{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+#mnu{position:fixed;z-index:1140;left:0;right:0;top:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));display:none;background:var(--bg);color:var(--text);overflow:auto;-webkit-overflow-scrolling:touch}
+#mnu .mnt{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;background:var(--bg);padding:calc(14px + env(safe-area-inset-top)) 16px 10px;font-size:1.25rem;border-bottom:1px solid var(--line)}
+#mnuBack[hidden]{display:none}
+.msoc{display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:26px 0 6px}
+.msoc a{display:flex;align-items:center;gap:8px;text-decoration:none;color:#fff;background:var(--c);border-radius:999px;padding:10px 16px;font:700 .9rem system-ui,sans-serif}
+.msoc a svg{font-size:20px}
+#mnuBody{max-width:560px;margin:0 auto;padding:6px 16px 30px}
+#mnuBody h3{font:700 1.25rem system-ui,sans-serif;margin:18px 0 6px;padding-bottom:8px;border-bottom:1px solid var(--line)}
+.mg{display:grid;grid-template-columns:repeat(3,1fr);gap:6px 4px}
+.mt{display:flex;flex-direction:column;align-items:center;gap:8px;border:0;background:transparent;color:var(--text);padding:14px 4px;font:500 .95rem system-ui,sans-serif;text-align:center;cursor:pointer;border-radius:14px}
+.mt svg{font-size:30px;color:var(--muted)}.mt.cur{background:var(--panel2)}.mt.cur svg{color:var(--amber)}
+.mt:active{background:var(--panel2)}
+.mnh{font:700 .78rem var(--mono);color:var(--muted);margin:10px 2px 8px}.mnh small{font-weight:400}
+.mnr{display:flex;align-items:center;gap:6px;border:0;border-bottom:1px solid var(--line);padding:4px 0;background:transparent;color:inherit;width:100%;text-align:left}
+.mno{flex:1;display:flex;align-items:center;gap:12px;font:600 1rem system-ui,sans-serif;padding:10px 4px}.mno svg{font-size:22px}
+.mnb{border:1.5px solid var(--line);background:transparent;color:var(--muted);border-radius:10px;width:38px;height:38px;display:grid;place-items:center;cursor:pointer}
+.mnb svg{font-size:18px}.mnb:disabled{opacity:.3;cursor:default}
+.mnb.mnp.on{color:#fff;background:var(--amber);border-color:var(--amber)}
+.mrad{gap:14px;padding:16px 6px;font:600 1rem system-ui,sans-serif;cursor:pointer}.mrad .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}.mrad.on .rd{border:6px solid var(--amber)}
+.mabout{padding:10px 2px;line-height:1.5}.mabout h2{margin:4px 0}.mabout p,.mabout li{color:var(--text)}.mabout ol{padding-left:20px}.mabout .go{margin-top:8px}
 .catbar[hidden],#catTop[hidden],#catAdm[hidden]{display:none}
 #catTop .sf input{border:0;background:transparent;outline:0;width:100%;box-shadow:none;padding:0}
 
@@ -485,7 +507,7 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 <aside id="side">
 <div class="gripbar" id="grip"><i></i></div>
 <header><h1 id="ttl">Pociągi <em>live</em></h1><span class="dot" id="st"></span><span id="clock">--:--:--</span></header>
-<nav class="tabs"><button data-tab="pkp" data-m="live">PKP <span id="pcnt"></span></button><button data-tab="board" data-m="live" class="on">Tablica <span id="cnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button><button data-tab="sp" data-m="spots" style="display:none">Miejscówki <span id="spcnt"></span></button><button data-tab="spadd" data-m="spots" style="display:none">+ Dodaj</button></nav>
+<nav class="tabs"><button data-tab="pkp" data-m="live" class="on">Pociągi <span id="pcnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button><button data-tab="sp" data-m="spots" style="display:none">Miejscówki <span id="spcnt"></span></button><button data-tab="spadd" data-m="spots" style="display:none">+ Dodaj</button></nav>
 
 <div class="body" id="tPkp" style="display:none">
 <div class="sub" id="pSub">ŁADOWANIE…</div>
@@ -496,11 +518,11 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 <button class="chip on" id="pView">W WIDOKU MAPY</button><button class="chip" id="pLate">OPÓŹNIONE</button><button class="chip" id="pInfo">Z OPISEM</button>
 <label class="sf"><i data-i="search"></i><input id="pq" type="search" placeholder="numer / nazwa / stacja"></label>
 </div>
+<div class="frow" id="pCar"></div>
 <div id="pList"></div>
-</div>
-<div class="body" id="tBoard" style="display:none">
-<div class="sub" id="sub">ŁĄCZENIE…</div>
-<div class="frow">
+<div id="tBoard">
+<div class="sub"><span id="sub">ŁĄCZENIE…</span> <span id="cnt"></span></div>
+<div class="frow" style="display:none">
 <button class="chip on" data-t="pasażerski" style="--c:var(--pas)" title="Pasażerskie" aria-label="Pasażerskie"><i data-i="pas"></i></button>
 <button class="chip on" data-t="towarowy" style="--c:var(--tow)" title="Towarowe" aria-label="Towarowe"><i data-i="tow"></i></button>
 <button class="chip on" data-t="manewrowy" style="--c:var(--man)" title="Manewrowe" aria-label="Manewrowe"><i data-i="man"></i></button>
@@ -510,7 +532,7 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 </div>
 <div id="list"></div>
 </div>
-
+</div>
 <div class="body" id="tRep" style="display:none">
 <div class="loc" id="loc"><i data-i="pin"></i><span>Dotknij mapy, aby wskazać miejsce</span><button type="button" id="bGps"><i data-i="loc"></i>GPS</button></div>
 <label class="l">Typ pociągu</label>
@@ -572,6 +594,7 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 <button data-mode="rk"><i data-i="trophy"></i>Rankingi</button>
 <button data-mode="acc"><i data-i="user"></i>Konto</button>
 </nav>
+<div id="mnu"><div class="mnt"><button id="mnuBack" class="xb" hidden aria-label="Wróć"><i data-i="back"></i></button><b id="mnuTtl">Menu</b></div><div id="mnuBody"></div></div>
 <section id="news"><div class="wrapn">
 <div class="nhead"><h2>Ogłoszenia <em>kolejowe</em></h2></div>
 <div id="aForm" class="card" hidden><label class="l" style="margin-top:0">Nowe ogłoszenie</label><input type="text" id="nT" maxlength="120" placeholder="Tytuł"><textarea id="nB" rows="6" maxlength="5000" placeholder="Treść ogłoszenia"></textarea><label class="l">Zdjęcia (do 4)</label><input type="file" id="nF" accept="image/*" multiple><button class="go" id="nSend" style="margin-top:0">Opublikuj</button><div class="amsg" id="nMsg"></div></div>
@@ -631,9 +654,9 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
    Adres bazy Firebase Realtime Database (bez / na końcu), np.
    https://moj-projekt-default-rtdb.europe-west1.firebasedatabase.app
    Puste = tryb lokalny (widzisz tylko swoje zgłoszenia). */
-const DB_URL = "https://mikolradar-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_URL = "";
 /* Klucz API z Firebase (Ustawienia projektu → Ogólne → Web API Key). Potrzebny do logowania admina. */
-const API_KEY = "AIzaSyAgYDJse0WtXzE3nQRmBDwmOSpk_1DgAiQ";
+const API_KEY = "";
 /* Opcjonalnie: domena logowania Firebase, np. "nazwa-projektu.firebaseapp.com". Puste = zgadnie z adresu bazy. */
 const AUTH_DOMAIN = "";
 /* Adres, z którego strona pobiera dane PKP (pliki trains.json, routes.json, stations.json).
@@ -641,6 +664,8 @@ const AUTH_DOMAIN = "";
    https://raw.githubusercontent.com/TWOJ-LOGIN/NAZWA-REPO/data   (bez / na końcu)
    Puste = warstwa PKP wyłączona, działa tylko tablica zgłoszeń użytkowników. */
 const PKP_BASE = "";
+/* linki społecznościowe w Menu (pełny adres https://…, puste = ukryte) */
+const SOCIAL = {instagram:"", tiktok:"", discord:""};
 
 const TTL = 30*60*1000, POLL = 6000;
 const TRAIN_MIN = 0.15; // minimalne "prawdopodobieństwo pociągu" ze zdjęcia (0–1)
@@ -667,6 +692,17 @@ const P = {
  pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
  route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
  chev:'<path d="m9 18 6-6-6-6"/>',
+ insta:'<rect width="20" height="20" x="2" y="2" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>',
+ tiktok:'<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
+ discord:'<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><circle cx="9" cy="10" r="1"/><circle cx="15" cy="10" r="1"/>',
+ sun:'<circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/>',
+ info:'<circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/>',
+ refresh:'<path d="M3 12a9 9 0 0 1 9-9 9.75 9.75 0 0 1 6.74 2.74L21 8"/><path d="M21 3v5h-5"/><path d="M21 12a9 9 0 0 1-9 9 9.75 9.75 0 0 1-6.74-2.74L3 16"/><path d="M8 16H3v5"/>',
+ phone:'<rect width="14" height="20" x="5" y="2" rx="2" ry="2"/><path d="M12 18h.01"/>',
+ menu:'<path d="M4 6h16"/><path d="M4 12h16"/><path d="M4 18h16"/>',
+ up:'<path d="m18 15-6-6-6 6"/>',
+ down:'<path d="m6 9 6 6 6-6"/>',
+ pinf:'<path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/>',
  back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
  check:'<path d="M20 6 9 17l-5-5"/>',
  alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
@@ -801,11 +837,12 @@ setInterval(sync, POLL);
 document.addEventListener("visibilitychange", () => { if(!document.hidden) sync(); });
 
 /* ---- panel boczny ---- */
-const side = $("side"); let curTab = "board";
+const side = $("side"); let curTab = "pkp";
 function tab(n){
+  if (n === "board") n = "pkp";
   curTab = n;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab===n));
-  [["pkp","tPkp"],["board","tBoard"],["rep","tRep"],["gal","tGal"],["add","tAdd"],["sp","tSp"],["spadd","tSpAdd"]].forEach(([k,id]) => $(id).style.display = n===k ? "" : "none");
+  [["pkp","tPkp"],["rep","tRep"],["gal","tGal"],["add","tAdd"],["sp","tSp"],["spadd","tSpAdd"]].forEach(([k,id]) => $(id).style.display = n===k ? "" : "none");
   side.classList.remove("min"); if (n!=="rep" && n!=="add" && n!=="spadd") clearPick();
   if (n==="add") gGate();
 }
@@ -1159,19 +1196,106 @@ document.addEventListener("click", async e => {
 let mode = "live";
 function setMode(m){
   mode = m; map.removeLayer(LT); map.removeLayer(LST); map.removeLayer(LTR); if (m !== "live") deselectTrain();
-  document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.mode===m));
+  if (typeof mnuClose === "function" && mnuIsOpen) mnuClose(); else if (typeof navBuild === "function") navBuild(); else document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.mode===m));
   const showMap = m !== "news" && m !== "acc" && m !== "rk" && m !== "cat";
   $("news").style.display = m==="news" ? "block" : "none"; $("acc").style.display = m==="acc" ? "block" : "none"; $("rk").style.display = m==="rk" ? "block" : "none"; $("cat").style.display = m==="cat" ? "block" : "none";
   $("map").style.visibility = showMap ? "visible" : "hidden";
   side.style.display = showMap ? "" : "none"; $("mc").style.display = showMap ? "" : "none";
   document.querySelectorAll(".tabs button").forEach(b => b.style.display = b.dataset.m===m ? "" : "none");
-  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); LT.addTo(map); LST.addTo(map); LTR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab(PKP_BASE ? "pkp" : "board"); drawTrains(); }
+  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); LT.addTo(map); LST.addTo(map); LTR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab("pkp"); drawTrains(); }
   else if (m==="gal") { map.removeLayer(LR); map.removeLayer(LSP); LG.addTo(map); $("ttl").innerHTML = "Galeria <em>zdjęć</em>"; tab("gal"); loadGallery(); }
   else if (m==="spots") { map.removeLayer(LR); map.removeLayer(LG); LSP.addTo(map); $("ttl").innerHTML = "Miejscówki <em>foto</em>"; spUI(); tab("sp"); loadSpots(); }
   else { clearPick(); adminUI(); if (m==="news") newsLoad(); else if (m==="rk") rkLoad(); else if (m==="cat") catLoad(); else { accUI(); modLoad(); } }
   setTimeout(() => map.invalidateSize(), 60);
 }
-document.querySelectorAll("#nav button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
+/* ---- pasek dolny: Menu (stałe) + do 4 wybranych pozycji ---- */
+const BUILD = "v28";
+const NAVALL = [...document.querySelectorAll("#nav button")].map(b => ({m:b.dataset.mode, h:b.innerHTML, l:b.textContent.trim()}));
+const NAVMAX = 4, NAVDEF = ["live","gal","cat","acc"];
+let navPins = NAVDEF.slice(), mnuIsOpen = false, mnuView = "main";
+try { const v = JSON.parse(localStorage.getItem("navPins")||"null"); if (Array.isArray(v)) navPins = v.filter(x => NAVALL.some(a => a.m===x)).slice(0,NAVMAX); } catch(e){}
+const navSave = () => { try { localStorage.setItem("navPins", JSON.stringify(navPins)); } catch(e){} };
+function navBuild(){
+  const nav = $("nav");
+  nav.innerHTML = navPins.map(m => { const a = NAVALL.find(x => x.m===m); return `<button data-mode="${m}" class="${!mnuIsOpen && m===mode?"on":""}">${a.h}</button>`; }).join("")
+    + `<button id="navMenu" class="${mnuIsOpen || !navPins.includes(mode)?"on":""}">${ICN("menu")}Menu</button>`;
+  nav.style.gridTemplateColumns = `repeat(${navPins.length+1},1fr)`;
+}
+/* motyw: jasny / ciemny / automatyczny (przełączamy reguły prefers-color-scheme: dark) */
+const THEMES = {auto:"Automatyczny (jak w telefonie)", light:"Jasny", dark:"Ciemny"};
+let theme = "auto"; try { theme = localStorage.getItem("theme") || "auto"; } catch(e){}
+if (!THEMES[theme]) theme = "auto";
+const DARKR = [];
+(function(){ for (const sh of document.styleSheets) { let rs; try { rs = sh.cssRules; } catch(e){ continue; } for (const r of rs) if (r.media && /prefers-color-scheme:\s*dark/.test(r.media.mediaText)) DARKR.push({r, o:r.media.mediaText}); } })();
+const TCMETA = [...document.querySelectorAll('meta[name="theme-color"]')].map(m => ({m, c:m.content}));
+function applyTheme(){
+  DARKR.forEach(x => { x.r.media.mediaText = theme==="dark" ? "all" : theme==="light" ? "not all" : x.o; });
+  document.documentElement.style.colorScheme = theme==="auto" ? "" : theme;
+  TCMETA.forEach((x,i) => { x.m.content = theme==="auto" ? x.c : theme==="dark" ? "#202124" : "#ffffff"; });
+}
+applyTheme();
+/* aktualizacja */
+async function checkUpd(){
+  toast("Sprawdzam aktualizacje…");
+  try {
+    const r = await fetch(location.pathname + "?c=" + Date.now(), {cache:"no-store"});
+    const t = await r.text(), m = t.match(/const BUILD = "([^"]+)"/);
+    if (!m) throw 0;
+    if (m[1] !== BUILD) { toast("Jest nowa wersja " + m[1] + ", odświeżam…"); try { (await caches.keys()).forEach(k => caches.delete(k)); } catch(e){} setTimeout(() => location.replace(location.pathname + "?v=" + Date.now()), 1000); }
+    else toast("Masz najnowszą wersję (" + BUILD + ")");
+  } catch(e){ toast("Nie udało się sprawdzić aktualizacji"); }
+}
+const tile = (a,ic,l,extra) => `<button class="mt ${extra||""}" data-a="${a}">${ic}<span>${l}</span></button>`;
+function mnuDraw(){
+  const el = $("mnuBody"), v = mnuView; let h = "";
+  $("mnuBack").hidden = v === "main";
+  $("mnuTtl").textContent = {main:"Menu", cfg:"Konfiguracja menu", theme:"Motyw", about:"O aplikacji", inst:"Instalacja aplikacji"}[v];
+  if (v === "main") {
+    h += `<h3>Skróty</h3><div class="mg">` + NAVALL.map(a => tile("go:"+a.m, a.h.replace(/<\/svg>.*$/s,"</svg>"), a.l, a.m===mode?"cur":"")).join("") + `</div>`;
+    h += `<h3>Ustawienia</h3><div class="mg">${tile("cfg",ICN("menu"),"Konfiguracja Menu")}${tile("theme",ICN("sun"),"Motyw: " + ({auto:"auto",light:"jasny",dark:"ciemny"})[theme])}</div>`;
+    h += `<h3>Aplikacja</h3><div class="mg">${tile("about",ICN("info"),"O aplikacji")}${tile("upd",ICN("refresh"),"Sprawdź aktualizację")}${tile("inst",ICN("phone"),"Instalacja aplikacji")}</div>`;
+    const soc = [["instagram","insta","Instagram","#e1306c"],["tiktok","tiktok","TikTok","#111111"],["discord","discord","Discord","#5865f2"]].filter(x => /^https?:\/\//.test(SOCIAL[x[0]] || ""));
+    if (soc.length) h += `<div class="msoc">` + soc.map(x => `<a href="${esc(SOCIAL[x[0]])}" target="_blank" rel="noopener" style="--c:${x[3]}">${ICN(x[1])}<span>${x[2]}</span></a>`).join("") + `</div>`;
+  } else if (v === "cfg") {
+    h += `<div class="mnh">Na pasku: ${navPins.length}/${NAVMAX} <small>(Menu jest zawsze)</small></div>` + [...navPins.map(m => NAVALL.find(a => a.m===m)), ...NAVALL.filter(a => !navPins.includes(a.m))].map(a => {
+      const on = navPins.includes(a.m), i = navPins.indexOf(a.m), full = !on && navPins.length >= NAVMAX;
+      return `<div class="mnr"><div class="mno">${a.h}</div>`
+        + (on ? `<button class="mnb" data-a="up:${a.m}" ${i===0?"disabled":""} aria-label="W lewo">${ICN("up")}</button><button class="mnb" data-a="dn:${a.m}" ${i===navPins.length-1?"disabled":""} aria-label="W prawo">${ICN("down")}</button>` : "")
+        + `<button class="mnb mnp ${on?"on":""}" data-a="pin:${a.m}" ${full?"disabled":""} aria-label="Przypnij">${ICN("pinf")}</button></div>`;
+    }).join("") + `<div class="note">Pinezka dodaje lub zdejmuje pozycję z paska (maks. ${NAVMAX}). Strzałkami zmienisz kolejność.</div>`;
+  } else if (v === "theme") {
+    h += Object.entries(THEMES).map(([k,l]) => `<button class="mnr mrad ${k===theme?"on":""}" data-a="th:${k}"><span class="rd"></span>${l}</button>`).join("");
+  } else if (v === "about") {
+    h += `<div class="mabout"><h2>Pociągi <em>live</em></h2><p>Wersja ${BUILD}</p><p>Mapa pociągów tworzona wspólnie z użytkownikami. Zgłoszenia, zdjęcia, katalog taboru i rankingi dodają użytkownicy.</p><p>Dane o pociągach: <b>PKP Polskie Linie Kolejowe S.A.</b> Dane mają charakter poglądowy, a pozycje pociągów są szacowane z rozkładu jazdy i ostatnich potwierdzeń.</p><p>Mapa: © współtwórcy OpenStreetMap, tory: OpenRailwayMap.</p></div>`;
+  } else if (v === "inst") {
+    if (isStandalone()) h += `<div class="mabout"><p>Aplikacja jest już zainstalowana na ekranie głównym.</p></div>`;
+    else if (pwaEv) h += `<div class="mabout"><p>Ikona na ekranie głównym i pełny ekran bez paska przeglądarki.</p><button class="go" data-a="doinst">Zainstaluj aplikację</button></div>`;
+    else if (isIOS) h += `<div class="mabout"><p><b>iPhone / iPad (Safari)</b></p><ol><li>Otwórz tę stronę w <b>Safari</b> (nie w innej przeglądarce).</li><li>Dotknij ikony <b>Udostępnij</b> (kwadrat ze strzałką) na dolnym pasku.</li><li>Przewiń w dół i wybierz <b>„Do ekranu początkowego”</b>.</li><li>Dotknij <b>Dodaj</b>. Ikona pojawi się na ekranie głównym.</li></ol></div>`;
+    else h += `<div class="mabout"><p>W przeglądarce otwórz menu (trzy kropki) i wybierz <b>„Zainstaluj aplikację”</b> albo <b>„Dodaj do ekranu głównego”</b>.</p><p><b>iPhone / iPad:</b> w Safari dotknij Udostępnij, a potem „Do ekranu początkowego”.</p></div>`;
+  }
+  el.innerHTML = h;
+}
+function mnuOpen(v){ mnuView = v || "main"; mnuIsOpen = true; mnuDraw(); $("mnu").style.display = "block"; $("mnuBody").scrollTop = 0; navBuild(); }
+function mnuClose(){ mnuIsOpen = false; $("mnu").style.display = "none"; navBuild(); }
+$("nav").onclick = e => {
+  const b = e.target.closest("button"); if (!b) return;
+  if (b.id === "navMenu") { mnuIsOpen ? mnuClose() : mnuOpen(); return; }
+  if (b.dataset.mode) { mnuClose(); setMode(b.dataset.mode); }
+};
+$("mnuBack").onclick = () => { mnuView = "main"; mnuDraw(); };
+$("mnu").onclick = e => {
+  const b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
+  const [a, x] = b.dataset.a.split(":");
+  if (a === "go") { mnuClose(); setMode(x); return; }
+  if (["cfg","theme","about","inst"].includes(a)) { mnuView = a; mnuDraw(); $("mnu").scrollTop = 0; return; }
+  if (a === "upd") { checkUpd(); return; }
+  if (a === "doinst") { $("pwaBtn").click(); mnuDraw(); return; }
+  if (a === "th") { theme = x; try { localStorage.setItem("theme", theme); } catch(e){} applyTheme(); mnuDraw(); return; }
+  if (a === "pin") { const i = navPins.indexOf(x); if (i >= 0) { if (navPins.length > 1) navPins.splice(i,1); } else if (navPins.length < NAVMAX) navPins.push(x); }
+  else if (a === "up" || a === "dn") { const i = navPins.indexOf(x), j = a === "up" ? i-1 : i+1; if (j >= 0 && j < navPins.length) [navPins[i],navPins[j]] = [navPins[j],navPins[i]]; }
+  navSave(); navBuild(); mnuDraw();
+};
+navBuild();
 adminUI();
 
 /* ---- udostępnianie (linki #r= #g= #n=) ---- */
@@ -1563,7 +1687,7 @@ const posOf = (t,now) => {
   const f = s[5] > s[2] ? Math.min(1, Math.max(0, (now-s[2])/(s[5]-s[2]))) : 0;
   return [s[0]+(s[3]-s[0])*f, s[1]+(s[4]-s[1])*f];
 };
-const passT = t => F.types.has(kindOf(t.c)) && (!F.q || (t.n+" "+t.nm+" "+t.c+" "+t.fr+" "+t.to).toLowerCase().includes(F.q));
+const passT = t => F.types.has(kindOf(t.c)) && (!PF.car.size || PF.car.has(brandKey(t.k,t.c) || "—")) && (!F.q || (t.n+" "+t.nm+" "+t.c+" "+t.fr+" "+t.to).toLowerCase().includes(F.q));
 const trLabel = t => t.n + (t.dl >= 6 ? " +"+t.dl : "");
 function drawTrains(){
   const now = nowS(), z = map.getZoom(), perm = z >= 11, b = map.getBounds().pad(.2), want = new Set();
@@ -1634,7 +1758,7 @@ let pkSig = "";
 const syncChips = () => document.querySelectorAll(".chip[data-t],.chip[data-t2]").forEach(c => c.classList.toggle("on", F.types.has(c.dataset.t || c.dataset.t2)));
 document.querySelectorAll(".chip[data-t]").forEach(c => c.addEventListener("click", () => setTimeout(syncChips)));
 document.querySelectorAll(".chip[data-t2]").forEach(c => c.onclick = () => { const t = c.dataset.t2; F.types.has(t) ? F.types.delete(t) : F.types.add(t); syncChips(); render(); });
-const PF = {view:true, late:false, info:false};
+const PF = {view:true, late:false, info:false, car:new Set()};
 [["pView","view"],["pLate","late"],["pInfo","info"]].forEach(([id,k]) => $(id).onclick = e => { PF[k] = !PF[k]; e.currentTarget.classList.toggle("on", PF[k]); renderPkp(true); });
 $("pq").oninput = e => { F.q = e.target.value.trim().toLowerCase(); $("q").value = e.target.value; render(); };
 $("q").addEventListener("input", e => { $("pq").value = e.target.value; });
@@ -1655,14 +1779,35 @@ function renderPkp(force){
   if (PF.info) rows = rows.filter(t => infos(t.id).length);
   rows.sort((a,b) => (infos(b.id).length?1:0)-(infos(a.id).length?1:0) || b.dl-a.dl || String(a.n).localeCompare(String(b.n)));
   $("pcnt").textContent = TR.length ? `(${rows.length})` : "";
-  $("pSub").textContent = !PKP_BASE ? "BRAK ŹRÓDŁA DANYCH PKP" : pkpOk === false ? "NIE UDAŁO SIĘ POBRAĆ DANYCH PKP" : pkpOk === null ? "ŁADOWANIE…" :
+  $("pSub").textContent = !PKP_BASE ? "DANE PKP NIEDOSTĘPNE" : pkpOk === false ? "NIE UDAŁO SIĘ POBRAĆ DANYCH PKP" : pkpOk === null ? "ŁADOWANIE…" :
     `PKP PLK · ${TR.length} POCIĄGÓW · DANE SPRZED ${Math.max(0,Math.round((nowS()-TRts)/60))} MIN · POZYCJE SZACOWANE`;
+  drawCarChips();
   const sig = rows.map(t => t.id+t.dl+(infos(t.id)[0]?infos(t.id)[0].score:"")).join(",") + PKP_BASE + pkpOk + $("pSub").textContent;
   if (!force && sig === pkSig) return; pkSig = sig;
-  const body = !PKP_BASE ? `<div class="empty">Dane PKP nie są jeszcze podłączone.<br>Ustaw PKP_BASE w pliku (instrukcja w README).</div>`
+  const body = !PKP_BASE ? ""
     : !rows.length ? `<div class="empty">${TR.length ? "BRAK POCIĄGÓW W TYM WIDOKU / FILTRZE" : "BRAK DANYCH"}</div>` : rows.slice(0,120).map(pkpRow).join("");
-  el.innerHTML = body + `<div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Dane poglądowe, pozycje pociągów są szacowane z rozkładu jazdy i ostatnich potwierdzeń.</div>`;
+  el.innerHTML = body + (PKP_BASE ? `<div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Dane poglądowe, pozycje pociągów są szacowane z rozkładu jazdy i ostatnich potwierdzeń.</div>` : "");
 }
+let carSig = "";
+function drawCarChips(){
+  const el = $("pCar"); if (!el) return;
+  if (!PKP_BASE || !TR.length) { el.style.display = "none"; return; }
+  el.style.display = "";
+  const cnt = {}; for (const t of TR) { if (!F.types.has(kindOf(t.c))) continue; const k = brandKey(t.k,t.c) || "—"; cnt[k] = (cnt[k]||0)+1; }
+  const keys = Object.keys(cnt).sort((a,b) => cnt[b]-cnt[a]);
+  const sig = keys.map(k => k+cnt[k]).join(",") + [...PF.car].join(",");
+  if (sig === carSig) return; carSig = sig;
+  el.innerHTML = `<button class="chip ${PF.car.size?"":"on"}" data-car="">WSZYSCY</button>` + keys.map(k => {
+    const col = k === "—" ? "#80868b" : carCol(k);
+    return `<button class="chip cchip ${PF.car.has(k)?"on":""}" data-car="${esc(k)}" style="--c:${col};--fg:${fgOf(col)}"><b class="cdot">${esc(k === "—" ? "?" : carTxt(k))}</b>${cnt[k]}</button>`;
+  }).join("");
+}
+$("pCar").onclick = e => {
+  const b = e.target.closest("[data-car]"); if (!b) return;
+  const k = b.dataset.car;
+  if (!k) PF.car.clear(); else if (PF.car.has(k)) PF.car.delete(k); else PF.car.add(k);
+  carSig = ""; renderPkp(true); drawTrains();
+};
 $("pList").onclick = e => {
   const r = e.target.closest(".pkrow"); if (!r) return;
   openTrain(r.dataset.tid);
@@ -1895,7 +2040,7 @@ $("rkMet").onclick = e => { const b = e.target.closest("button"); if (!b) return
 
 /* start */
 if (PKP_BASE) map.attributionControl.addAttribution('Dane pociągów: <a href="https://pdp-api.plk-sa.pl" target="_blank" rel="noopener">PKP Polskie Linie Kolejowe S.A.</a>');
-tab(PKP_BASE ? "pkp" : "board");
+tab("pkp");
 loadPkp(); setInterval(loadPkp, 60000);
 
 
