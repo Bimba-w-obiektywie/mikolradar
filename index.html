@@ -8,8 +8,11 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="site.webmanifest">
 <meta name="apple-mobile-web-app-title" content="MikolRadar">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Pociągi na żywo: mapa zgłoszeń pociągów od użytkowników, ogłoszenia kolejowe i galeria zdjęć.">
-<title>MikolRadar</title>
+<title>Pociągi na żywo · MikolRadar</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)">
@@ -268,6 +271,159 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 .noth{width:68px;height:50px;border-radius:6px;background:#f9731622;color:#f97316;display:flex;align-items:center;justify-content:center;font-size:24px}
 #gQ{width:100%;border:0;background:transparent;color:var(--text);font:.85rem system-ui,sans-serif;padding:9px 0;outline:0}.chip small{opacity:.7;margin-left:2px}
 #offb{position:fixed;z-index:1250;left:50%;transform:translateX(-50%);top:calc(10px + env(safe-area-inset-top));background:#d93025;color:#fff;padding:7px 14px;border-radius:999px;font:700 .76rem system-ui,sans-serif;display:none;max-width:92vw;text-align:center;box-shadow:0 3px 12px rgba(0,0,0,.3)}
+
+.alink{color:inherit;font-weight:700;text-decoration:underline;cursor:pointer}
+#pro,#phm{position:fixed;inset:0;background:var(--bg);color:var(--text);overflow:auto;display:none}
+#pro{z-index:1400}#phm{z-index:1500}#toast{z-index:1600}
+.wrapp{max-width:640px;margin:0 auto;padding:calc(10px + env(safe-area-inset-top)) 14px 40px}
+.topbar{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+.xb{border:0;background:var(--panel2);color:var(--text);width:38px;height:38px;border-radius:50%;font-size:18px;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.phead{display:flex;gap:18px;align-items:center;margin:6px 0 12px}
+.avl,.av{border-radius:50%;background:var(--panel2);color:var(--muted);display:flex;align-items:center;justify-content:center;font-weight:800;overflow:hidden;flex:none}
+.avl{width:92px;height:92px;font-size:2.2rem}.av{width:34px;height:34px;font-size:.95rem;cursor:pointer}
+.avl img,.av img{width:100%;height:100%;object-fit:cover}
+.pst h2{margin:0 0 8px;font:800 1.25rem system-ui,sans-serif}
+.pstats{display:flex;gap:22px}.pstats b{display:block;font:800 1.2rem system-ui,sans-serif}.pstats span{font-size:.78rem;color:var(--muted)}
+.pgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px}
+.pgrid img{width:100%;aspect-ratio:1;object-fit:cover;cursor:pointer;border-radius:4px}
+.cm{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-bottom:1px solid var(--line)}
+.cm b{font-size:.88rem}.cm small{color:var(--muted);margin-left:6px}
+.cm p{margin:2px 0 0;font-size:.92rem;word-break:break-word;white-space:pre-wrap}
+.cm .del{margin:0;padding:4px 9px;font-size:.7rem;flex:none}
+.lkb svg{vertical-align:-2px}.lkb.on{color:#e11d48!important;border-color:#e11d48!important}.lkb.on svg{fill:currentColor}
+#phIn{flex:1}
+
+/* ===== v16: dane PKP, widok pociągu, stacje, rankingi ===== */
+:root{--ok:#188038;--bad:#d93025;--warn:#e37400}
+@media (prefers-color-scheme: dark){:root{--ok:#81c995;--bad:#f28b82;--warn:#fdd663}}
+#nav{grid-template-columns:repeat(6,1fr)}
+#nav button{font-size:.6rem;letter-spacing:0;padding:0 1px;gap:2px}#nav button svg{font-size:20px}
+#lb{z-index:1800!important}
+input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px;background:var(--panel2);color:var(--text);font:inherit}
+.trt{font:700 11px system-ui,sans-serif;padding:1px 6px;border-radius:6px;border:0;box-shadow:0 1px 4px rgba(0,0,0,.35)}
+.trt:before{display:none}
+
+.pkrow{display:flex;align-items:center;gap:12px;padding:12px 8px;border-bottom:1px solid var(--line);cursor:pointer}
+.pkrow:hover{background:var(--panel2)}
+.pkic{width:44px;height:44px;border-radius:12px;background:color-mix(in srgb,var(--c) 18%,var(--panel));color:var(--c);display:flex;align-items:center;justify-content:center;font-size:22px;flex:none}
+.pkb{flex:1;min-width:0}
+.pk1{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px}.pk1 b{font:800 1rem system-ui,sans-serif}
+.pkcat{font:800 .66rem system-ui,sans-serif;background:var(--warn);color:#fff;border-radius:5px;padding:2px 6px}
+.pkkt{font:700 .78rem system-ui,sans-serif;color:var(--warn)}.pknm{font-size:.82rem}
+.pk2,.pk3{font-size:.8rem;color:var(--muted);margin-top:2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.pkd{font-style:normal;font-weight:700;color:var(--bad)}.pkd.ok{color:var(--ok)}
+.pks{font-style:normal;font-weight:700}.pks.ok{color:var(--ok)}.pks.bad{color:var(--bad)}.pks.mid{color:var(--muted)}
+.pkv{color:var(--muted);font-size:20px;flex:none}
+.pksrc{font-size:.7rem;color:var(--muted);margin-top:12px;line-height:1.5}
+
+#tv{position:fixed;z-index:1300;inset:0;background:var(--bg);color:var(--text);overflow:auto;display:none}
+.pkh{display:flex;gap:14px;align-items:center;margin:4px 0 10px}
+.pkh .pkic{width:56px;height:56px;font-size:28px}
+.pkh h1{margin:0;font:800 1.5rem system-ui,sans-serif;display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.pkh small{display:block;color:var(--muted);font-size:.9rem;margin-top:2px}
+.pills{display:flex;gap:6px;flex-wrap:wrap;margin:8px 0}
+.pill{display:inline-block;border-radius:999px;padding:5px 11px;font:700 .78rem system-ui,sans-serif;background:var(--panel2);color:var(--text)}
+.pill.ok{background:color-mix(in srgb,var(--ok) 16%,transparent);color:var(--ok)}
+.pill.bad{background:color-mix(in srgb,var(--bad) 16%,transparent);color:var(--bad)}
+.pill.warn{background:color-mix(in srgb,var(--warn) 18%,transparent);color:var(--warn)}
+.pill.mut{color:var(--muted)}
+.tl{margin:8px 0 0 2px}
+.tlr{position:relative;display:flex;gap:12px;padding:0 0 16px 24px;min-height:46px}
+.tlr:before{content:"";position:absolute;left:6px;top:16px;bottom:-4px;width:2px;background:var(--line)}
+.tlr:last-child:before{display:none}
+.tlr:after{content:"";position:absolute;left:0;top:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--line)}
+.tlr.done:after{background:var(--amber);border-color:var(--amber)}
+.tlr.done:before{background:var(--amber)}
+.tlr.next:after{border-color:var(--amber)}
+.tlr.mv{min-height:30px;padding-bottom:10px}.tlr.mv:after{display:none}
+.tlr.mv .tln{color:var(--amber);font-size:.8rem;font-weight:700;display:flex;gap:6px;align-items:center}
+.tlt{width:54px;flex:none;font:800 .95rem system-ui,sans-serif;text-align:right}
+.tlt small{display:block;font-weight:500;font-size:.7rem;color:var(--muted)}
+.tlt small s{opacity:.8}
+.tln{flex:1;min-width:0}
+.tln button{border:0;background:none;padding:0;text-align:left;cursor:pointer;font:600 .95rem system-ui,sans-serif;color:var(--text)}
+.tlr.past .tln button,.tlr.past .tlt{color:var(--muted)}
+.tln i{font-style:normal;font-weight:700;font-size:.74rem;margin-left:6px;color:var(--bad)}
+.tln i.ok{color:var(--ok)}
+
+.pkinf{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:12px;margin-bottom:10px}
+.pkinf .ih{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:6px}
+.pkinf .ih button{border:0;background:none;padding:0;font:700 .9rem system-ui,sans-serif;color:var(--amber);cursor:pointer}
+.pkinf dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:3px 12px;font-size:.88rem}
+.pkinf dt{color:var(--muted)}.pkinf dd{margin:0;white-space:pre-wrap;word-break:break-word}
+.pkinf .vb{display:flex;gap:8px;margin-top:10px}
+.pkinf .vb button{flex:1;border:1.5px solid var(--line);background:transparent;color:var(--text);border-radius:10px;padding:9px;font:700 .8rem system-ui,sans-serif;cursor:pointer;display:flex;align-items:center;justify-content:center;gap:6px}
+.pkinf .vb button.ok.on{background:color-mix(in srgb,var(--ok) 18%,transparent);border-color:var(--ok);color:var(--ok)}
+.pkinf .vb button.bad.on{background:color-mix(in srgb,var(--bad) 18%,transparent);border-color:var(--bad);color:var(--bad)}
+.pkf{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px 14px 14px;margin:8px 0}
+.pkf summary{cursor:pointer;font:700 .92rem system-ui,sans-serif;padding:10px 0}
+.pkph{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;margin:6px 0}
+.pkph div{position:relative}.pkph img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:zoom-in}
+.pkph button{position:absolute;right:4px;top:4px;border:0;border-radius:6px;background:rgba(0,0,0,.65);color:#fff;font-size:.65rem;padding:3px 6px;cursor:pointer}
+
+#stn{position:fixed;z-index:1350;inset:0;display:none}
+#stn .sbk{position:absolute;inset:0;background:rgba(0,0,0,.35)}
+#stn .sheet{position:absolute;left:0;right:0;bottom:0;height:75dvh;max-width:640px;margin:0 auto;background:var(--bg);color:var(--text);border-radius:20px 20px 0 0;display:flex;flex-direction:column;box-shadow:0 -8px 30px rgba(0,0,0,.3)}
+#stn .sh{display:flex;align-items:center;gap:10px;padding:16px 16px 8px}
+#stn .sh h2{flex:1;margin:0;font:800 1.15rem system-ui,sans-serif}
+#stnL{overflow:auto;padding:0 16px 20px;flex:1}
+.dep{display:flex;align-items:center;gap:12px;padding:11px 0;border-bottom:1px solid var(--line);cursor:pointer}
+.dep .tm{width:60px;font:800 1.15rem system-ui,sans-serif;flex:none}.dep .tm em{display:block;font:700 .7rem system-ui,sans-serif;font-style:normal;color:var(--bad)}
+.dep .inn{flex:1;min-width:0}.dep .inn b{font:700 .95rem system-ui,sans-serif}.dep .inn small{display:block;color:var(--muted);font-size:.8rem}
+.dep .eta{font:700 .82rem system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+
+#rk{position:fixed;z-index:1100;left:0;right:0;top:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:#f1f3f4;overflow:auto;display:none}
+@media (prefers-color-scheme: dark){#rk{background:#171717}}
+.seg{display:flex;gap:6px;margin:8px 0 12px;flex-wrap:wrap}
+.seg button{border:1.5px solid var(--line);background:var(--panel);color:var(--text);border-radius:999px;padding:7px 14px;font:600 .82rem system-ui,sans-serif;cursor:pointer}
+.seg button.on{background:var(--amber);border-color:var(--amber);color:#fff}
+@media (prefers-color-scheme: dark){.seg button.on{color:#202124}}
+.rkr{display:flex;align-items:center;gap:12px;padding:10px 12px;background:var(--panel);border-radius:14px;margin-bottom:8px;cursor:pointer}
+.rkr .pos{width:28px;text-align:center;font:800 1rem system-ui,sans-serif;color:var(--muted)}
+.rkr:nth-child(1) .pos{color:#f9ab00}.rkr:nth-child(2) .pos{color:#9aa0a6}.rkr:nth-child(3) .pos{color:#b06000}
+.rkr .av{width:36px;height:36px}
+.rkr b{flex:1;min-width:0;font:700 .95rem system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.rkr .v{font:800 1.2rem system-ui,sans-serif}.rkr .v.neg{color:var(--bad)}
+.rkr.me{outline:2px solid var(--amber)}
+.stats{grid-template-columns:repeat(3,1fr)}.stats b{font-size:1.7rem}.stats span{font-size:.72rem}
+.pt{display:block;color:var(--muted);font-size:.78rem;font-weight:600;margin-top:1px}
+
+/* ===== v17: ikony przewoźników i trasy pociągów ===== */
+.cmk{position:absolute;transform:translate(-50%,-50%);height:22px;min-width:30px;padding:0 7px;border-radius:7px;background:var(--c);color:var(--fg,#fff);border:2px solid #fff;display:flex;align-items:center;justify-content:center;font:800 12px system-ui,sans-serif;letter-spacing:.2px;white-space:nowrap;box-shadow:0 2px 6px rgba(0,0,0,.45);box-sizing:border-box}
+.cmk.late:after{content:"";position:absolute;right:-6px;top:-6px;width:10px;height:10px;border-radius:50%;background:#d93025;border:2px solid #fff;box-sizing:border-box}
+.pkic.cbg{width:auto;min-width:52px;height:32px;padding:0 9px;border-radius:8px;background:var(--c);color:var(--fg,#fff);font:800 .85rem system-ui,sans-serif;letter-spacing:.2px}
+.pkh .pkic.cbg{height:40px;min-width:64px;font-size:1.05rem;border-radius:10px}
+
+/* ===== v22: katalog pociągów ===== */
+#nav{grid-template-columns:repeat(7,1fr)}
+#nav button{font-size:.56rem}
+#cat{position:fixed;z-index:1100;left:0;right:0;top:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:#f1f3f4;overflow:auto;display:none}
+@media (prefers-color-scheme: dark){#cat{background:#171717}}
+.catg{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:700px){.catg{grid-template-columns:repeat(3,1fr)}}
+.catc{background:var(--panel);border-radius:14px;overflow:hidden;cursor:pointer;box-shadow:0 1px 6px rgba(32,33,36,.12)}
+.catc .im{aspect-ratio:4/3;background:var(--panel2);display:flex;align-items:center;justify-content:center;color:var(--muted);font-size:34px}
+.catc img{width:100%;height:100%;object-fit:cover;display:block}
+.catc b{display:block;padding:8px 10px 0;font:800 .95rem system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.catc small{display:block;padding:0 10px 9px;color:var(--muted);font-size:.74rem}
+.catbar{display:flex;align-items:center;gap:10px;margin-bottom:12px}.catbar b{font:800 1.1rem system-ui,sans-serif}
+.catcov{width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:14px;display:block;margin-bottom:6px}
+.catp{position:relative}.catp img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:8px;cursor:pointer;display:block}
+.catp i{position:absolute;left:5px;top:5px;background:var(--amber);color:#fff;font:800 .6rem system-ui,sans-serif;font-style:normal;border-radius:5px;padding:2px 6px}
+.catp button{position:absolute;left:4px;right:4px;bottom:4px;border:0;border-radius:6px;background:rgba(0,0,0,.7);color:#fff;font-size:.65rem;padding:4px;cursor:pointer}
+.catgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px}
+.catbar[hidden],#catTop[hidden],#catAdm[hidden]{display:none}
+#catTop .sf input{border:0;background:transparent;outline:0;width:100%;box-shadow:none;padding:0}
+
+#tcard{position:fixed;z-index:1050;top:calc(10px + env(safe-area-inset-top));left:10px;right:62px;display:flex;align-items:center;gap:10px;background:var(--panel);color:var(--text);border-radius:14px;padding:9px 10px;box-shadow:0 3px 14px rgba(0,0,0,.3)}
+#tcard[hidden]{display:none}
+@media(min-width:900px){#tcard{left:410px;right:70px;max-width:520px}}
+#tcard .pkic.cbg{height:30px;min-width:46px;flex:none}
+#tcard .tx{flex:1;min-width:0}#tcard .tx b{display:block;font:800 .95rem system-ui,sans-serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcard .tx small{display:block;color:var(--muted);font-size:.76rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#tcard .go2{border:0;border-radius:10px;background:var(--amber);color:#fff;font:700 .78rem system-ui,sans-serif;padding:9px 12px;cursor:pointer;flex:none}
+@media (prefers-color-scheme: dark){#tcard .go2{color:#202124}}
+#tcard .x2{border:0;background:none;color:var(--muted);font-size:18px;cursor:pointer;flex:none;padding:4px}
 </style>
 </head>
 <body>
@@ -276,15 +432,73 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 <button class="mb" id="bLoc" title="Moja lokalizacja"><i data-i="loc"></i></button>
 <button class="mb" id="bRail" title="Warstwa torów"><i data-i="layers"></i></button>
 </div>
+<div id="tcard" hidden></div>
+<div id="pro"><div class="wrapp">
+<div class="topbar"><button class="xb" id="proClose" aria-label="Zamknij"><i data-i="x"></i></button></div>
+<div class="phead"><div class="avl" id="proAv"></div><div class="pst"><h2 id="proName"></h2><div class="pstats"><div><b id="proPh">0</b><span>zdjęć</span></div><div><b id="proLk">0</b><span>polubień</span></div><div><b id="proRep">0</b><span>reputacja</span></div></div></div></div>
+<p id="proBio" style="white-space:pre-wrap;margin:0 0 10px"></p>
+<div class="pact"><button id="proShare" data-share="">Udostępnij profil</button><button id="proEdit" hidden>Edytuj profil</button></div>
+<div id="proForm" class="card" hidden style="padding:14px;cursor:default;margin:12px 0">
+<label class="l" style="margin-top:0">Zdjęcie profilowe</label>
+<div class="photo"><label class="pbtn" for="proAvF"><i data-i="cam"></i>WYBIERZ ZDJĘCIE</label><img id="proAvPv" alt="" style="width:50px;height:50px;object-fit:cover;border-radius:50%;display:none"><input type="file" id="proAvF" accept="image/*" hidden></div>
+<label class="l" for="proN">Nazwa</label><input type="text" id="proN" maxlength="30" autocomplete="off">
+<label class="l" for="proB">Opis</label><textarea id="proB" maxlength="200" rows="3" placeholder="Kilka słów o Tobie"></textarea>
+<button class="go" id="proSave">Zapisz profil</button><div class="amsg" id="proMsg"></div>
+</div>
+<div class="dsec">Zdjęcia</div><div class="pgrid" id="proGrid"></div>
+</div></div>
+<div id="phm"><div class="wrapp">
+<div class="topbar"><button class="xb" id="phClose" aria-label="Zamknij"><i data-i="x"></i></button></div>
+<img id="phImg" alt="" data-gfull="" style="width:100%;border-radius:12px;cursor:zoom-in;display:block">
+<div id="phAuth" style="display:flex;align-items:center;gap:10px;margin:12px 0 6px"></div>
+<b id="phT" style="font-size:1.05rem"></b><div id="phD" style="white-space:pre-wrap;margin:4px 0"></div><small id="phM" style="color:var(--muted)"></small>
+<div class="pact"><button id="phLike" class="lkb"></button><button id="phShare" data-share="">Udostępnij</button><button id="phFlag" data-flag="">Zgłoś</button></div>
+<div class="dsec">Komentarze <span id="phCn"></span></div>
+<div id="phC"></div>
+<div id="phForm" style="display:none;gap:8px;margin-top:12px"><input type="text" id="phIn" maxlength="300" placeholder="Napisz komentarz…" autocomplete="off"><button class="go" id="phSend" style="width:auto;margin:0;padding:0 18px">Wyślij</button></div>
+<div class="note" id="phNeed" hidden>Zaloguj się w zakładce Konto, aby komentować i polubić.</div>
+</div></div>
+<div id="tv"><div class="wrapp">
+<div class="topbar"><button class="xb" id="tvBack" aria-label="Wróć"><i data-i="back"></i></button><div style="display:flex;gap:8px"><button class="xb" id="tvMap" aria-label="Pokaż na mapie"><i data-i="pin"></i></button><button class="xb" id="tvShare" data-share="" aria-label="Udostępnij"><i data-i="share"></i></button></div></div>
+<div id="tvHead"></div>
+<div class="dsec">Trasa i opóźnienia</div><div id="tvRoute"></div>
+<div class="dsec">Opis od społeczności</div><div id="tvInfo"></div>
+<details class="pkf" id="tvFormD"><summary>Dodaj lub popraw opis</summary>
+<div class="note" id="tvNeed" hidden>Zaloguj się w zakładce Konto, aby dodać opis, głosować i dodawać zdjęcia.</div>
+<label class="l" for="tfM">Model</label><input type="text" id="tfM" maxlength="40" placeholder="np. ET22, EU07, EN57" autocomplete="off">
+<label class="l" for="tfN">Numer produkcji</label><input type="text" id="tfN" maxlength="30" autocomplete="off">
+<label class="l" for="tfC">Ładunek</label><input type="text" id="tfC" maxlength="80" placeholder="np. węgiel, kontenery" autocomplete="off">
+<label class="l" for="tfW">Liczba wagonów</label><input type="number" id="tfW" min="0" max="200" inputmode="numeric">
+<label class="l" for="tfD">Opis</label><textarea id="tfD" maxlength="300" rows="3" placeholder="Co jeszcze warto wiedzieć o tym składzie"></textarea>
+<button class="go" id="tvSend">Zapisz opis</button>
+<div class="note">Kierunku nie wpisujesz, bo trasa pochodzi z danych PKP. Opis może potwierdzić lub oprotestować każdy zalogowany użytkownik. Poprawienie opisu zeruje dotychczasowe potwierdzenia.</div>
+</details>
+<div class="dsec">Zdjęcia</div>
+<div class="pkph" id="tvPh"></div><div class="note" id="tvPhEmpty">Brak zdjęć tego pociągu.</div>
+<div class="photo"><label class="pbtn" for="tvFile"><i data-i="cam"></i>DODAJ ZDJĘCIE</label><input type="file" id="tvFile" accept="image/*" hidden></div><div class="note" id="tvPmsg"></div>
+<div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Dane poglądowe. Pozycja pociągu jest szacowana z rozkładu jazdy i ostatnich potwierdzonych stacji. Peron i tor są planowe i mogą ulec zmianie.</div>
+</div></div>
+<div id="stn"><div class="sbk" id="stnBk"></div><div class="sheet"><div class="sh"><h2 id="stnN"></h2><button class="xb" id="stnX" aria-label="Zamknij"><i data-i="x"></i></button></div><div id="stnL"></div></div></div>
 <div id="toast"></div>
 <div id="lb"><img alt="Zdjęcie pociągu"></div>
 
 <aside id="side">
 <div class="gripbar" id="grip"><i></i></div>
 <header><h1 id="ttl">Pociągi <em>live</em></h1><span class="dot" id="st"></span><span id="clock">--:--:--</span></header>
-<nav class="tabs"><button data-tab="board" data-m="live" class="on">Tablica <span id="cnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button><button data-tab="sp" data-m="spots" style="display:none">Miejscówki <span id="spcnt"></span></button><button data-tab="spadd" data-m="spots" style="display:none">+ Dodaj</button></nav>
+<nav class="tabs"><button data-tab="pkp" data-m="live">PKP <span id="pcnt"></span></button><button data-tab="board" data-m="live" class="on">Tablica <span id="cnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button><button data-tab="sp" data-m="spots" style="display:none">Miejscówki <span id="spcnt"></span></button><button data-tab="spadd" data-m="spots" style="display:none">+ Dodaj</button></nav>
 
-<div class="body" id="tBoard">
+<div class="body" id="tPkp" style="display:none">
+<div class="sub" id="pSub">ŁADOWANIE…</div>
+<div class="frow">
+<button class="chip on" data-t2="pasażerski" style="--c:var(--pas)" title="Pasażerskie" aria-label="Pasażerskie"><i data-i="pas"></i></button>
+<button class="chip on" data-t2="towarowy" style="--c:var(--tow)" title="Towarowe" aria-label="Towarowe"><i data-i="tow"></i></button>
+<button class="chip on" data-t2="specjalny" style="--c:var(--spec)" title="Specjalne" aria-label="Specjalne"><i data-i="spec"></i></button>
+<button class="chip on" id="pView">W WIDOKU MAPY</button><button class="chip" id="pLate">OPÓŹNIONE</button><button class="chip" id="pInfo">Z OPISEM</button>
+<label class="sf"><i data-i="search"></i><input id="pq" type="search" placeholder="numer / nazwa / stacja"></label>
+</div>
+<div id="pList"></div>
+</div>
+<div class="body" id="tBoard" style="display:none">
 <div class="sub" id="sub">ŁĄCZENIE…</div>
 <div class="frow">
 <button class="chip on" data-t="pasażerski" style="--c:var(--pas)" title="Pasażerskie" aria-label="Pasażerskie"><i data-i="pas"></i></button>
@@ -330,7 +544,8 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 <div id="gpmsg"></div>
 <label class="l" for="gM">Model</label><input type="text" id="gM" maxlength="40" placeholder="np. EU07" autocomplete="off">
 <label class="l" for="gN">Numer produkcji · opcjonalnie</label><input type="text" id="gN" maxlength="30" autocomplete="off">
-<label class="l" for="gA">Autor zdjęcia · wymagane</label><input type="text" id="gA" maxlength="40" placeholder="imię lub pseudonim" autocomplete="off">
+<div class="note" id="gNeed" hidden>Aby dodać zdjęcie, zaloguj się w zakładce Konto. Zdjęcie połączy się z Twoim profilem.</div>
+<label class="l" for="gA">Autor zdjęcia (z Twojego profilu)</label><input type="text" id="gA" maxlength="40" placeholder="imię lub pseudonim" autocomplete="off">
 <label class="l" for="gD">Opis · opcjonalnie</label><textarea id="gD" maxlength="400" rows="3"></textarea>
 <button class="go" id="gSend" disabled>Dodaj do galerii</button>
 <div class="note">Zdjęcia zostają w galerii na stałe. Usunąć je może tylko administrator.</div>
@@ -352,7 +567,9 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 <button data-mode="live" class="on"><i data-i="pas"></i>Na żywo</button>
 <button data-mode="news"><i data-i="news"></i>Ogłoszenia</button>
 <button data-mode="gal"><i data-i="img"></i>Galeria</button>
+<button data-mode="cat"><i data-i="pas"></i>Pociągi</button>
 <button data-mode="spots"><i data-i="spot"></i>Miejscówki</button>
+<button data-mode="rk"><i data-i="trophy"></i>Rankingi</button>
 <button data-mode="acc"><i data-i="user"></i>Konto</button>
 </nav>
 <section id="news"><div class="wrapn">
@@ -362,6 +579,8 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 </div></section>
 <section id="acc"><div class="wrapn">
 <div class="nhead"><h2>Moje <em>konto</em></h2></div>
+<div class="card" id="pwaBox" hidden style="padding:14px;cursor:default;margin-bottom:12px"><b>Zainstaluj jako aplikację</b><div class="note" id="pwaTxt" style="margin-top:4px"></div><button class="go" id="pwaBtn" style="margin-top:10px">Zainstaluj</button></div>
+<div class="pksrc" style="margin:0 0 12px">Dane o pociągach, rozkładach, opóźnieniach, peronach i torach udostępnia PKP Polskie Linie Kolejowe S.A. Dane są poglądowe, a pozycje pociągów szacowane.</div>
 <div class="card" id="accOff" style="padding:14px;cursor:default;color:var(--muted)">Konta działają po podłączeniu bazy Firebase (ustaw DB_URL i API_KEY w pliku).</div>
 <div class="card" id="accIn" style="padding:14px;cursor:default">
 <button class="gbtn" id="aGoogle" type="button"><svg viewBox="0 0 48 48" width="20" height="20" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span id="aGText">Zaloguj się przez Google</span></button>
@@ -376,8 +595,9 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 <div class="note">Konto jest opcjonalne. Zgłaszać pociągi i dodawać zdjęcia możesz bez niego, ale tylko zalogowani widzą swoje statystyki. Konto administratora loguje się tutaj tak samo.</div>
 </div>
 <div id="accMe" hidden>
-<div class="card" style="padding:16px;cursor:default"><div style="display:flex;align-items:center;gap:12px"><div class="uav"><i data-i="user"></i></div><div><h3 id="meName" style="margin:0;padding:0;display:block;font:800 1.05rem var(--mono)"></h3><small id="meMail" style="color:var(--muted)"></small><span class="badge" id="meAdm" hidden>ADMIN</span></div></div></div>
-<div class="stats"><div><b id="stR">0</b><span>zgłoszonych pociągów</span></div><div><b id="stP">0</b><span>dodanych zdjęć</span></div></div>
+<div class="card" style="padding:16px;cursor:default"><div style="display:flex;align-items:center;gap:12px"><div class="uav" id="meAv"><i data-i="user"></i></div><div><h3 id="meName" style="margin:0;padding:0;display:block;font:800 1.05rem var(--mono)"></h3><small id="meMail" style="color:var(--muted)"></small><span class="badge" id="meAdm" hidden>ADMIN</span></div></div></div>
+<button class="btn" id="myProf" style="width:100%;margin:12px 0 0">Mój profil</button>
+<div class="stats"><div><b id="stR">0</b><span>zgłoszonych pociągów</span></div><div><b id="stP">0</b><span>dodanych zdjęć</span></div><div><b id="stRep">0</b><span>reputacja</span></div></div>
 <div id="modBox" hidden>
 <div class="dsec">Panel moderacji <button class="btn" id="modRef" style="float:right;padding:4px 9px;margin-top:-4px">Odśwież</button></div>
 <div class="card" style="padding:12px;cursor:default"><b>Zgłoszone nadużycia</b><div id="modFlags"></div></div>
@@ -389,17 +609,38 @@ select{width:100%;padding:12px;border:1.5px solid var(--line);border-radius:12px
 </div>
 </div></section>
 
+<section id="cat"><div class="wrapn">
+<div class="nhead"><h2>Katalog <em>pociągów</em></h2></div>
+<div id="catTop"><label class="sf" style="width:100%;margin-bottom:10px"><i data-i="search"></i><input id="catQ" type="search" placeholder="Szukaj modelu lub numeru produkcji"></label><div class="seg" id="catF"><button data-f="all" class="on">Wszystkie</button><button data-f="photos">Ze zdjęciami</button></div></div>
+<div class="catbar" id="catBar" hidden><button class="xb" id="catBack" aria-label="Wróć"><i data-i="back"></i></button><b id="catTitle"></b></div>
+<div id="catList"></div>
+<div id="catAdm" hidden style="margin-top:14px"><button class="btn" id="catFill" style="width:100%">Uzupełnij katalog ze zdjęć (admin)</button><div class="amsg" id="catMsg"></div></div>
+<div class="note">Okładką modelu i każdego numeru produkcji jest pierwsze zdjęcie, które się pojawiło. Kolejne zdjęcia dołączają się same na podstawie modelu i numeru podanych przy dodawaniu do galerii. Okładkę może zmienić tylko administrator.</div>
+</div></section>
+<section id="rk"><div class="wrapn">
+<div class="nhead"><h2>Rankingi <em>społeczności</em></h2></div>
+<div class="seg" id="rkPer"><button data-p="m" class="on">Miesiąc</button><button data-p="y">Rok</button><button data-p="all">Cały czas</button></div>
+<div class="seg" id="rkMet"><button data-k="rep" class="on">Reputacja</button><button data-k="r">Zgłoszenia</button></div>
+<div class="sub" id="rkSub"></div>
+<div id="rkList"></div>
+<div class="note">Zgłoszenia to wysłane zgłoszenia na żywo i opisy pociągów. Reputacja rośnie, gdy inni potwierdzają Twoje opisy, a maleje przy sporach.</div>
+</div></section>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
 <script>
 /* ====== KONFIGURACJA ======
    Adres bazy Firebase Realtime Database (bez / na końcu), np.
    https://moj-projekt-default-rtdb.europe-west1.firebasedatabase.app
    Puste = tryb lokalny (widzisz tylko swoje zgłoszenia). */
-const DB_URL = "https://mikolradar-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_URL = "";
 /* Klucz API z Firebase (Ustawienia projektu → Ogólne → Web API Key). Potrzebny do logowania admina. */
-const API_KEY = "AIzaSyAgYDJse0WtXzE3nQRmBDwmOSpk_1DgAiQ";
+const API_KEY = "";
 /* Opcjonalnie: domena logowania Firebase, np. "nazwa-projektu.firebaseapp.com". Puste = zgadnie z adresu bazy. */
 const AUTH_DOMAIN = "";
+/* Adres, z którego strona pobiera dane PKP (pliki trains.json, routes.json, stations.json).
+   Przy użyciu załączonego workflow GitHub Actions to:
+   https://raw.githubusercontent.com/TWOJ-LOGIN/NAZWA-REPO/data   (bez / na końcu)
+   Puste = warstwa PKP wyłączona, działa tylko tablica zgłoszeń użytkowników. */
+const PKP_BASE = "";
 
 const TTL = 30*60*1000, POLL = 6000;
 const TRAIN_MIN = 0.15; // minimalne "prawdopodobieństwo pociągu" ze zdjęcia (0–1)
@@ -417,11 +658,20 @@ const P = {
  img:'<rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/>',
  user:'<path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
  spot:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><path d="m12 5.5 1.3 2.7 3 .4-2.2 2.1.5 3-2.6-1.4-2.6 1.4.5-3L7.7 8.6l3-.4z"/>',
+ x:'<path d="M18 6 6 18M6 6l12 12"/>',
+ heart:'<path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/>',
  loc:'<circle cx="12" cy="12" r="3"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3"/>',
  layers:'<path d="m12 2 10 5-10 5L2 7z"/><path d="m2 12 10 5 10-5"/><path d="m2 17 10 5 10-5"/>',
  cam:'<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3z"/><circle cx="12" cy="13" r="3"/>',
  search:'<circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/>',
- pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>'
+ pin:'<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+ route:'<circle cx="6" cy="19" r="3"/><path d="M9 19h8.5a3.5 3.5 0 0 0 0-7h-11a3.5 3.5 0 0 1 0-7H15"/><circle cx="18" cy="5" r="3"/>',
+ chev:'<path d="m9 18 6-6-6-6"/>',
+ back:'<path d="m12 19-7-7 7-7"/><path d="M19 12H5"/>',
+ check:'<path d="M20 6 9 17l-5-5"/>',
+ alert:'<path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/>',
+ share:'<path d="M4 12v7a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-7"/><path d="m16 6-4-4-4 4"/><path d="M12 2v13"/>',
+ trophy:'<path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.47.98-.97 1.21C7.85 18.75 7 20.24 7 22"/><path d="M14 14.66V17c0 .55.47.98.97 1.21C16.15 18.75 17 20.24 17 22"/><path d="M18 2H6v7a6 6 0 0 0 12 0V2Z"/>'
 };
 const ICN = n => `<svg class="i" viewBox="0 0 24 24">${P[n]}</svg>`;
 document.querySelectorAll("i[data-i]").forEach(el => el.outerHTML = ICN(el.dataset.i));
@@ -555,8 +805,9 @@ const side = $("side"); let curTab = "board";
 function tab(n){
   curTab = n;
   document.querySelectorAll(".tabs button").forEach(b => b.classList.toggle("on", b.dataset.tab===n));
-  [["board","tBoard"],["rep","tRep"],["gal","tGal"],["add","tAdd"],["sp","tSp"],["spadd","tSpAdd"]].forEach(([k,id]) => $(id).style.display = n===k ? "" : "none");
+  [["pkp","tPkp"],["board","tBoard"],["rep","tRep"],["gal","tGal"],["add","tAdd"],["sp","tSp"],["spadd","tSpAdd"]].forEach(([k,id]) => $(id).style.display = n===k ? "" : "none");
   side.classList.remove("min"); if (n!=="rep" && n!=="add" && n!=="spadd") clearPick();
+  if (n==="add") gGate();
 }
 document.querySelectorAll(".tabs button").forEach(b => b.onclick = () => tab(b.dataset.tab));
 $("grip").onclick = () => side.classList.toggle("min");
@@ -584,7 +835,7 @@ map.on("click", e => { if (curTab==="rep" || curTab==="add" || curTab==="spadd")
 document.querySelectorAll("input[name=t]").forEach(i => i.onchange = () => { if(pm) pm.setIcon(prevIcon()); });
 let photo = null, checking = false, gPhoto = null, gChecking = false;
 const validate = () => { $("send").disabled = !(pick && $("m").value.trim() && $("dirIn").value.trim()) || checking; gValidate(); spValidate(); };
-function gValidate(){ $("gSend").disabled = !(pick && gPhoto && $("gM").value.trim() && $("gA").value.trim()) || gChecking; }
+function gValidate(){ $("gSend").disabled = !((me || !DB_URL) && pick && gPhoto && $("gM").value.trim() && $("gA").value.trim()) || gChecking; }
 $("m").oninput = validate; $("dirIn").oninput = validate;
 ["gM","gA"].forEach(i => $(i).oninput = validate);
 
@@ -692,19 +943,26 @@ function adminUI(){ $("aForm").hidden = !isAdmin; accUI(); spUI(); if (isAdmin &
 function accUI(){
   const ok = !!(DB_URL && API_KEY);
   $("accOff").hidden = ok; $("accIn").hidden = !ok || !!me; $("accMe").hidden = !ok || !me;
-  if (me) { $("meName").textContent = me.name || me.email; $("meMail").textContent = me.email; $("meAdm").hidden = !isAdmin; $("stR").textContent = me.reports; $("stP").textContent = me.photos; }
+  if (me) { $("meName").textContent = me.name || me.email; $("meAv").innerHTML = me.av ? `<img src="${me.av}" alt="" style="width:100%;height:100%;border-radius:50%;object-fit:cover">` : ICN("user"); $("meMail").textContent = me.email; $("meAdm").hidden = !isAdmin; $("stR").textContent = me.reports; $("stP").textContent = me.photos; $("stRep").textContent = me.rep||0; }
   $("modBox").hidden = !(me && isAdmin);
+  gGate();
 }
 async function loadMe(){
   if (!auth) { me = null; return; }
   const t = await tok(); if (!t) { me = null; return; }
   const r = await fetch(api("/users/"+auth.uid)+"?auth="+t), j = r.ok ? await r.json() : null;
-  me = {uid:auth.uid, email:auth.email, name:(j&&j.name)||"", reports:(j&&j.reports)||0, photos:(j&&j.photos)||0};
-  if (me.name && !$("gA").value) $("gA").value = me.name;
+  let p = await getProfile(auth.uid, true);
+  if (!p) {
+    p = {name: window.__gname || ("Użytkownik" + (1000 + Math.floor(Math.random()*9000))), ts: Date.now()};
+    try { await authed("/profiles/"+auth.uid,"PUT",p); profCache[auth.uid] = p; } catch(e){}
+  }
+  window.__gname = "";
+  me = {uid:auth.uid, email:auth.email, name:p.name, bio:p.bio||"", av:p.av||"", reports:(j&&j.reports)||0, photos:(j&&j.photos)||0, rep:0};
+  gGate(); loadRep();
 }
 async function bump(field){
   if (!me) return;
-  try { const v = (me[field]||0)+1; await authed("/users/"+me.uid+"/"+field,"PUT",v); me[field] = v; accUI(); } catch(e){}
+  try { const v = (me[field]||0)+1; await authed("/users/"+me.uid+"/"+field,"PUT",v); me[field] = v; accUI(); if (field==="reports") rankBump("r"); } catch(e){}
 }
 function setReg(v){
   regMode = v; $("mLog").classList.toggle("on",!v); $("mReg").classList.toggle("on",v);
@@ -730,8 +988,8 @@ $("aGoogle").onclick = async () => {
     const res = await au.signInWithPopup(new firebase.auth.GoogleAuthProvider()), u = res.user;
     setAuth({idToken:await u.getIdToken(), refreshToken:u.refreshToken, localId:u.uid, expiresIn:3600, email:u.email});
     try { localStorage.setItem("pociagi-email",u.email||""); } catch(e){}
+    window.__gname = (u.displayName || "").slice(0,30);
     await loadMe();
-    if (me && !me.name && u.displayName) { const nm = u.displayName.slice(0,30); await authed("/users/"+me.uid+"/name","PUT",nm).catch(()=>{}); me.name = nm; if (!$("gA").value) $("gA").value = nm; }
     isAdmin = await checkAdmin(); m.textContent = ""; adminUI(); renderNews(); toast("Zalogowano przez Google");
   } catch(e){ m.textContent = GERR[e && e.code] || "Nie udało się zalogować przez Google."; }
 };
@@ -745,7 +1003,7 @@ $("aGo").onclick = async () => {
     const j = await r.json(); if (!r.ok) throw (j.error && j.error.message) || "ERR";
     setAuth(j); try { localStorage.setItem("pociagi-email",email); } catch(e){}
     const nick = $("aNick").value.trim();
-    if (regMode && nick) await authed("/users/"+auth.uid+"/name","PUT",nick).catch(()=>{});
+    if (regMode && nick) window.__gname = nick.slice(0,30);
     await loadMe(); isAdmin = await checkAdmin();
     $("aPass").value = ""; m.textContent = ""; adminUI(); renderNews(); toast(regMode ? "Konto założone" : "Zalogowano");
   } catch(e){ m.textContent = aerr(e); }
@@ -766,7 +1024,7 @@ $("aOut").onclick = () => {
 (async () => {
   const rt = (() => { try { return localStorage.getItem("pociagi-rt"); } catch(e){ return null; } })();
   if (DB_URL && API_KEY && rt) { auth = {refreshToken:rt,exp:0}; try { if (await tok()) { await loadMe(); isAdmin = await checkAdmin(); } } catch(e){} }
-  adminUI(); renderNews();
+  adminUI(); setTimeout(renderNews, 0);
 })();
 
 /* ---- ogłoszenia kolejowe ---- */
@@ -811,12 +1069,12 @@ $("nSend").onclick = async () => {
 /* ---- galeria zdjęć na stałe ---- */
 const gIcon = l => L.divIcon({className:"",iconSize:[0,0],popupAnchor:[0,-40],html:`<div class="mk" style="--c:#e879f9"><b>${ICN("cam")}</b><span>${esc(l)}</span></div>`});
 let gallery = {}, gm = {};
-async function loadGallery(){ try { gallery = DB_URL ? ((await (await fetch(api("/gallery"))).json()) || {}) : lsGet("pociagi-gallery"); } catch(e){} renderGallery(); }
+async function loadGallery(){ try { gallery = DB_URL ? ((await (await fetch(api("/gallery"))).json()) || {}) : lsGet("pociagi-gallery"); } catch(e){} await loadLikes(); renderGallery(); }
 async function gFull(id){
   if (!DB_URL) return lsGet("pociagi-gfull")[id] || null;
   const r = await fetch(api("/galleryphotos/"+id)); return r.ok ? await r.json() : null;
 }
-const gPopup = (id,g) => `<div class="pp"><img src="${g.c}" data-gfull="${esc(id)}" alt="Zdjęcie"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b>${g.d?`<div style="margin:4px 0">${esc(g.d)}</div>`:""}<small>Autor: ${esc(g.a)} · ${fmtDate(g.ts)}</small>${isAdmin?`<br><button class="del" data-gdel="${esc(id)}">Usuń zdjęcie</button>`:""}<div class="pact"><button data-share="g:${esc(id)}">Udostępnij</button><button data-flag="g:${esc(id)}">Zgłoś</button></div></div>`;
+const gPopup = (id,g) => `<div class="pp"><img src="${g.c}" data-photo="${esc(id)}" alt="Zdjęcie"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b>${g.d?`<div style="margin:4px 0">${esc(g.d)}</div>`:""}<small>${g.u?`<a href="#" class="alink" data-prof="${esc(g.u)}">${esc(g.a)}</a>`:"Autor: "+esc(g.a)} · ${fmtDate(g.ts)}</small><div class="pact"><button data-photo="${esc(id)}">♥ ${lc(id)} · Komentarze</button><button data-share="g:${esc(id)}">Udostępnij</button></div>${(isAdmin||(me&&g.u===me.uid))?`<button class="del" data-gdel="${esc(id)}">Usuń zdjęcie</button>`:""}</div>`;
 function renderGallery(){
   LG.clearLayers(); gm = {};
   drawGChips();
@@ -824,7 +1082,7 @@ function renderGallery(){
   rows.forEach(([id,g]) => { gm[id] = L.marker([g.lat,g.lng],{icon:gIcon(g.m)}).addTo(LG).bindPopup(() => gPopup(id,g)); });
   $("gcnt").textContent = all.length ? (rows.length===all.length ? `(${all.length})` : `(${rows.length}/${all.length})`) : "";
   $("glist").innerHTML = rows.length ? rows.map(([id,g]) =>
-    `<div class="row grow" data-id="${esc(id)}"><img class="th" src="${g.c}" alt=""><div class="nm"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b><small>© ${esc(g.a)} · ${fmtDate(g.ts)}</small></div></div>`).join("")
+    `<div class="row grow" data-id="${esc(id)}"><img class="th" src="${g.c}" alt=""><div class="nm"><b>${esc(g.m)}${g.n?" · "+esc(g.n):""}</b><small>© ${esc(g.a)} · ${fmtDate(g.ts)} · ♥ ${lc(id)}</small></div></div>`).join("")
     : `<div class="empty">${all.length?"Brak zdjęć dla tego filtra.":"Brak zdjęć.<br>Dodaj pierwsze!"}</div>`;
 }
 $("glist").onclick = e => {
@@ -851,17 +1109,17 @@ $("gFile").onchange = async e => {
 };
 $("gSend").onclick = async () => {
   const id = Date.now().toString(36)+Math.random().toString(36).slice(2,7);
-  const o = {m:$("gM").value.trim(), n:$("gN").value.trim(), a:$("gA").value.trim(), lat:+pick.lat.toFixed(5), lng:+pick.lng.toFixed(5), ts:Date.now(), c:gPhoto.thumb};
+  const o = {m:$("gM").value.trim(), n:$("gN").value.trim(), a:$("gA").value.trim(), lat:+pick.lat.toFixed(5), lng:+pick.lng.toFixed(5), ts:Date.now(), c:gPhoto.thumb}; if (me) o.u = me.uid;
   const d = $("gD").value.trim(); if (d) o.d = d;
   $("gSend").disabled = true;
   try {
     if (!DB_URL) { const a = lsGet("pociagi-gallery"); a[id] = o; lsSet("pociagi-gallery",a); const p = lsGet("pociagi-gfull"); p[id] = gPhoto.full; lsSet("pociagi-gfull",p); }
     else {
-      let r = await fetch(api("/galleryphotos/"+id),{method:"PUT",body:JSON.stringify(gPhoto.full)}); if(!r.ok) throw 0;
-      r = await fetch(api("/gallery/"+id),{method:"PUT",body:JSON.stringify(o)}); if(!r.ok) throw 0;
+      await authed("/gallery/"+id,"PUT",o);
+      try { await authed("/galleryphotos/"+id,"PUT",gPhoto.full); } catch(err) { authed("/gallery/"+id,"DELETE").catch(()=>{}); throw err; }
     }
     try { localStorage.setItem("pociagi-author",o.a); } catch(e){}
-    gallery[id] = o; if (me) bump("photos"); toast("Zdjęcie dodane do galerii");
+    gallery[id] = o; catEnsure(id,o); if (me) bump("photos"); toast("Zdjęcie dodane do galerii");
     ["gM","gN","gD"].forEach(i => $(i).value = ""); gReset(); gMsg(""); tab("gal"); renderGallery(); map.flyTo([o.lat,o.lng],Math.max(map.getZoom(),12));
   } catch(e){ toast("Nie udało się zapisać zdjęcia."); gValidate(); }
 };
@@ -881,7 +1139,7 @@ document.addEventListener("click", async e => {
     const id = gd.dataset.gdel;
     try {
       if (!DB_URL) { const a = lsGet("pociagi-gallery"); delete a[id]; lsSet("pociagi-gallery",a); }
-      else { await authed("/gallery/"+id,"DELETE"); authed("/galleryphotos/"+id,"DELETE").catch(()=>{}); }
+      else { await authed("/galleryphotos/"+id,"DELETE").catch(()=>{}); await authed("/gallery/"+id,"DELETE"); }
       delete gallery[id]; map.closePopup(); renderGallery();
     } catch(err){ toast(delErr()); }
     return;
@@ -900,17 +1158,17 @@ document.addEventListener("click", async e => {
 /* ---- dolne menu: tryby ---- */
 let mode = "live";
 function setMode(m){
-  mode = m;
+  mode = m; map.removeLayer(LT); map.removeLayer(LST); map.removeLayer(LTR); if (m !== "live") deselectTrain();
   document.querySelectorAll("#nav button").forEach(b => b.classList.toggle("on", b.dataset.mode===m));
-  const showMap = m !== "news" && m !== "acc";
-  $("news").style.display = m==="news" ? "block" : "none"; $("acc").style.display = m==="acc" ? "block" : "none";
+  const showMap = m !== "news" && m !== "acc" && m !== "rk" && m !== "cat";
+  $("news").style.display = m==="news" ? "block" : "none"; $("acc").style.display = m==="acc" ? "block" : "none"; $("rk").style.display = m==="rk" ? "block" : "none"; $("cat").style.display = m==="cat" ? "block" : "none";
   $("map").style.visibility = showMap ? "visible" : "hidden";
   side.style.display = showMap ? "" : "none"; $("mc").style.display = showMap ? "" : "none";
   document.querySelectorAll(".tabs button").forEach(b => b.style.display = b.dataset.m===m ? "" : "none");
-  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab("board"); }
+  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); LT.addTo(map); LST.addTo(map); LTR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab(PKP_BASE ? "pkp" : "board"); drawTrains(); }
   else if (m==="gal") { map.removeLayer(LR); map.removeLayer(LSP); LG.addTo(map); $("ttl").innerHTML = "Galeria <em>zdjęć</em>"; tab("gal"); loadGallery(); }
   else if (m==="spots") { map.removeLayer(LR); map.removeLayer(LG); LSP.addTo(map); $("ttl").innerHTML = "Miejscówki <em>foto</em>"; spUI(); tab("sp"); loadSpots(); }
-  else { clearPick(); adminUI(); if (m==="news") newsLoad(); else { accUI(); modLoad(); } }
+  else { clearPick(); adminUI(); if (m==="news") newsLoad(); else if (m==="rk") rkLoad(); else if (m==="cat") catLoad(); else { accUI(); modLoad(); } }
   setTimeout(() => map.invalidateSize(), 60);
 }
 document.querySelectorAll("#nav button").forEach(b => b.onclick = () => setMode(b.dataset.mode));
@@ -926,7 +1184,7 @@ async function doShare(k,id,title){
   catch(e){ const t = document.createElement("textarea"); t.value = url; document.body.appendChild(t); t.select(); try { document.execCommand("copy"); toast("Link skopiowany"); } catch(x){ toast(url); } t.remove(); }
 }
 async function openHash(){
-  const m = location.hash.match(/^#([rgns])=(.+)$/); if (!m) return;
+  const m = location.hash.match(/^#([rgnsut])=(.+)$/); if (!m) return;
   const k = m[1], id = decodeURIComponent(m[2]);
   if (k==="r") {
     setMode("live"); const r = reports[id];
@@ -940,6 +1198,10 @@ async function openHash(){
     setMode("spots"); await loadSpots(); const p = spots[id];
     if (!p) { toast("Nie znaleziono miejscówki"); return; }
     map.flyTo([p.lat,p.lng],15); setTimeout(() => spm[id] && spm[id].openPopup(), 900);
+  } else if (k==="t") {
+    setMode("live"); openTrain(id);
+  } else if (k==="u") {
+    openProfile(id);
   } else {
     setMode("news"); await newsLoad();
     const c = [...document.querySelectorAll("#nlist .card")].find(x => x.dataset.id===id);
@@ -960,7 +1222,7 @@ document.addEventListener("click", e => {
   const sh = e.target.closest("[data-share]");
   if (sh) {
     const [k,id] = sh.dataset.share.split(":");
-    const t = k==="r" ? (reports[id]&&reports[id].m) : k==="g" ? (gallery[id]&&gallery[id].m) : k==="s" ? (spots[id]&&spots[id].n) : (news[id]&&news[id].t);
+    const t = k==="t" ? (TRmap[id] ? "Pociąg "+TRmap[id].n : "Pociąg") : k==="r" ? (reports[id]&&reports[id].m) : k==="g" ? (gallery[id]&&gallery[id].m) : k==="s" ? (spots[id]&&spots[id].n) : k==="u" ? ((profCache[id]&&profCache[id].name)||"Profil") : (news[id]&&news[id].t);
     doShare(k,id,t || "MikolRadar"); return;
   }
   const fl = e.target.closest("[data-flag]");
@@ -1092,11 +1354,692 @@ $("gChips").onclick = e => { const b = e.target.closest("[data-gm]"); if (!b) re
 $("gQ").oninput = e => { gF.q = e.target.value.trim().toLowerCase(); renderGallery(); };
 
 /* sprzątanie po usuniętym trybie offline (wyrejestrowanie starego service workera i wyczyszczenie jego pamięci) */
-if ("serviceWorker" in navigator) { navigator.serviceWorker.getRegistrations().then(rs => rs.forEach(r => r.unregister())).catch(() => {}); }
 if (window.caches) { caches.keys().then(ks => ks.forEach(k => { if (/^(shell|tiles|data)-v/.test(k)) caches.delete(k); })).catch(() => {}); }
+
+/* ---- profile, polubienia, komentarze ---- */
+const profCache = {}; let likes = {}, curPh = null, profAv = null;
+async function getProfile(uid, fresh){
+  if (!fresh && uid in profCache) return profCache[uid];
+  try { const r = await fetch(api("/profiles/"+uid)); profCache[uid] = r.ok ? await r.json() : null; } catch(e){ profCache[uid] = null; }
+  return profCache[uid];
+}
+const lc = id => Object.keys(likes[id] || {}).length;
+const iLike = id => !!(me && likes[id] && likes[id][me.uid]);
+async function loadLikes(){ if (!DB_URL) return; try { likes = (await (await fetch(api("/likes"))).json()) || {}; } catch(e){} }
+async function ensureGallery(){
+  if (Object.keys(gallery).length) return;
+  try { gallery = DB_URL ? ((await (await fetch(api("/gallery"))).json()) || {}) : lsGet("pociagi-gallery"); } catch(e){}
+}
+const avHtml = p => p && p.av ? `<img src="${p.av}" alt="">` : esc(((p && p.name) || "?").slice(0,1).toUpperCase());
+function gGate(){
+  const need = !!DB_URL && !me;
+  $("gNeed").hidden = !need; $("gA").readOnly = !!me;
+  if (me) $("gA").value = me.name;
+  validate();
+}
+
+/* profil */
+async function openProfile(uid){
+  $("phm").style.display = "none"; curPh = null;
+  $("pro").style.display = "block"; $("pro").scrollTop = 0; $("proForm").hidden = true;
+  await Promise.all([ensureGallery(), loadLikes()]);
+  const p = (await getProfile(uid, true)) || {name:"Użytkownik"};
+  const mine = Object.entries(gallery).filter(([,g]) => g.u === uid).sort((a,b) => b[1].ts-a[1].ts);
+  $("proAv").innerHTML = avHtml(p); $("proName").textContent = p.name; $("proBio").textContent = p.bio || "";
+  profRep(uid); $("proPh").textContent = mine.length; $("proLk").textContent = mine.reduce((n,[id]) => n+lc(id), 0);
+  $("proGrid").innerHTML = mine.length ? mine.map(([id,g]) => `<img src="${g.c}" data-photo="${esc(id)}" alt="">`).join("") : `<div class="empty" style="grid-column:1/-1">Brak zdjęć.</div>`;
+  $("proShare").dataset.share = "u:"+uid; $("proEdit").hidden = !(me && me.uid === uid);
+}
+$("proClose").onclick = () => $("pro").style.display = "none";
+$("myProf").onclick = () => { if (me) openProfile(me.uid); };
+$("proEdit").onclick = () => {
+  $("proN").value = me.name; $("proB").value = me.bio || ""; profAv = null; $("proMsg").textContent = "";
+  $("proAvPv").style.display = me.av ? "block" : "none"; if (me.av) $("proAvPv").src = me.av;
+  $("proForm").hidden = false;
+};
+$("proAvF").onchange = async e => {
+  const f = e.target.files[0]; if (!f) return;
+  try {
+    const img = await imgFromFile(f), sq = Math.min(img.width,img.height), c = document.createElement("canvas");
+    c.width = c.height = 160; c.getContext("2d").drawImage(img,(img.width-sq)/2,(img.height-sq)/2,sq,sq,0,0,160,160);
+    profAv = jpeg(c,25000); $("proAvPv").src = profAv; $("proAvPv").style.display = "block";
+  } catch(err){ toast("Nie udało się wczytać zdjęcia."); }
+};
+$("proSave").onclick = async () => {
+  const name = $("proN").value.trim(); if (!name) { $("proMsg").textContent = "Wpisz nazwę."; return; }
+  const p = {name:name.slice(0,30), ts:Date.now()}, bio = $("proB").value.trim(), av = profAv || me.av;
+  if (bio) p.bio = bio.slice(0,200); if (av) p.av = av;
+  try {
+    await authed("/profiles/"+me.uid,"PUT",p); profCache[me.uid] = p;
+    me.name = p.name; me.bio = p.bio || ""; me.av = p.av || ""; accUI(); openProfile(me.uid); toast("Profil zapisany");
+  } catch(e){ $("proMsg").textContent = "Nie udało się zapisać profilu."; }
+};
+
+/* zdjęcie: szczegóły, polubienia, komentarze */
+function drawPhoto(){
+  const id = curPh; if (!id) return;
+  $("phLike").className = "lkb" + (iLike(id) ? " on" : ""); $("phLike").innerHTML = ICN("heart") + " " + lc(id);
+  $("phForm").style.display = me ? "flex" : "none"; $("phNeed").hidden = !!me || !DB_URL;
+}
+async function openPhoto(id){
+  const g = gallery[id]; if (!g) return;
+  curPh = id; map.closePopup();
+  $("phm").style.display = "block"; $("phm").scrollTop = 0;
+  $("phImg").src = g.c; $("phImg").dataset.gfull = id;
+  $("phT").textContent = g.m + (g.n ? " · "+g.n : ""); $("phD").textContent = g.d || ""; $("phM").textContent = fmtDate(g.ts);
+  $("phShare").dataset.share = "g:"+id; $("phFlag").dataset.flag = "g:"+id;
+  $("phAuth").innerHTML = g.u ? "" : `<span>© ${esc(g.a)}</span>`;
+  drawPhoto(); loadComments(id);
+  await loadLikes(); if (curPh === id) drawPhoto();
+  if (g.u) {
+    const p = await getProfile(g.u);
+    if (curPh === id) $("phAuth").innerHTML = `<div class="av" data-prof="${esc(g.u)}">${avHtml(p || {name:g.a})}</div><a href="#" class="alink" data-prof="${esc(g.u)}">${esc((p && p.name) || g.a)}</a>`;
+  }
+}
+async function loadComments(id){
+  $("phC").innerHTML = `<div class="empty" style="padding:10px">Ładowanie…</div>`;
+  let c = {}; try { if (DB_URL) c = (await (await fetch(api("/comments/"+id))).json()) || {}; } catch(e){}
+  if (curPh !== id) return;
+  const rows = Object.entries(c).sort((a,b) => a[1].ts-b[1].ts);
+  await Promise.all([...new Set(rows.map(([,x]) => x.u))].map(u => getProfile(u)));
+  if (curPh !== id) return;
+  const g = gallery[id] || {}, canDel = x => me && (x.u === me.uid || g.u === me.uid || isAdmin);
+  $("phCn").textContent = rows.length ? `(${rows.length})` : "";
+  $("phC").innerHTML = rows.length ? rows.map(([cid,x]) => { const p = profCache[x.u];
+    return `<div class="cm"><div class="av" data-prof="${esc(x.u)}">${avHtml(p || {name:x.n})}</div><div style="flex:1;min-width:0"><b><a href="#" class="alink" data-prof="${esc(x.u)}">${esc((p && p.name) || x.n || "Użytkownik")}</a></b><small>${ago({ts:x.ts})}</small><p>${esc(x.t)}</p></div>${canDel(x)?`<button class="del" data-cdel="${esc(cid)}">Usuń</button>`:""}</div>`; }).join("")
+    : `<div class="empty" style="padding:10px">Brak komentarzy. Napisz pierwszy!</div>`;
+}
+$("phClose").onclick = () => { $("phm").style.display = "none"; curPh = null; };
+$("phLike").onclick = async () => {
+  if (!me) { toast("Zaloguj się w zakładce Konto, aby polubić."); return; }
+  const id = curPh, had = iLike(id);
+  try {
+    if (had) { await authed("/likes/"+id+"/"+me.uid,"DELETE"); delete likes[id][me.uid]; }
+    else { await authed("/likes/"+id+"/"+me.uid,"PUT",true); (likes[id] = likes[id] || {})[me.uid] = true; }
+    drawPhoto(); renderGallery();
+  } catch(e){ toast("Nie udało się zapisać polubienia."); }
+};
+$("phSend").onclick = async () => {
+  if (!me || !curPh) return;
+  const t = $("phIn").value.trim(); if (!t) return;
+  const cid = Date.now().toString(36)+Math.random().toString(36).slice(2,6);
+  try { await authed("/comments/"+curPh+"/"+cid,"PUT",{u:me.uid, n:me.name, t:t.slice(0,300), ts:Date.now()}); $("phIn").value = ""; loadComments(curPh); }
+  catch(e){ toast("Nie udało się dodać komentarza."); }
+};
+document.addEventListener("click", async e => {
+  const pr = e.target.closest("[data-prof]");
+  if (pr) { e.preventDefault(); openProfile(pr.dataset.prof); return; }
+  const ph = e.target.closest("[data-photo]");
+  if (ph) { openPhoto(ph.dataset.photo); return; }
+  const cd = e.target.closest("[data-cdel]");
+  if (cd && armed(cd)) {
+    try { await authed("/comments/"+curPh+"/"+cd.dataset.cdel,"DELETE"); loadComments(curPh); toast("Komentarz usunięty"); }
+    catch(err){ toast("Nie udało się usunąć komentarza."); }
+  }
+});
 
 if (!DB_URL) setTimeout(()=>toast("Tryb lokalny – ustaw DB_URL, aby zgłoszenia widzieli wszyscy"), 1200);
 sync();
+
+/* ====================== v16: dane PKP PLK, widok pociągu, reputacja, rankingi ====================== */
+const pad2 = n => String(n).padStart(2,"0");
+const ymd = d => d.getFullYear()+pad2(d.getMonth()+1)+pad2(d.getDate());
+const hhmm = t => t ? new Date(t*1000).toLocaleTimeString("pl-PL",{hour:"2-digit",minute:"2-digit"}) : "–";
+const nowS = () => Math.floor(Date.now()/1000);
+/* Kategorie handlowe PKP -> typ na naszej mapie (heurystyka: nieznane = pasażerski) */
+const PAXC = new Set(["EIC","EC","EN","IC","TLK","KM","KML","KS","KW","KD","KPR","R","RE","IR","D","SKM","PR","WKD","OS","P","AP","PKM"]);
+const kindOf = c => { c = String(c||"").toUpperCase(); if (!c || PAXC.has(c)) return "pasażerski"; if (/^L[A-Z]?$/.test(c)) return "specjalny"; if (/^T[A-Z]?$/.test(c)) return "towarowy"; return "pasażerski"; };
+const platTxt = (p,t) => [p && "peron "+p, t && "tor "+t].filter(Boolean).join(", ");
+const KLAB = {"pasażerski":"Pasażerski","towarowy":"Towarowy","manewrowy":"Manewrowy","specjalny":"Specjalny"};
+
+let TR = [], TRmap = {}, TRts = 0, pkpOk = null, ROUTES = null, ROUTEts = 0, STN = null, byStn = null, stArr = null;
+let tinfo = {}, tvotes = {}, tvPhotos = {}, curTv = null, stnShown = null, stTok = 0;
+const LT = L.layerGroup().addTo(map), LST = L.layerGroup().addTo(map), LTR = L.layerGroup().addTo(map), tmk = {};
+let trkOn = false, focusTid = null;
+/* kolory i skróty: najpierw kategoria handlowa (IC, TLK), potem przewoźnik */
+const YEL = "#f9ab00";
+const CARC = {IC:"#1a73e8",EIC:"#1a73e8",EIP:"#1a73e8",TLK:"#f57c00",KD:YEL,RJ:YEL,KW:"#8b1a1a",PR:"#d93025",KS:"#1565c0",KM:"#9334e6",KMŁ:"#0b8d8d",SKMT:"#129eaf",ŁKA:"#d01884",WKD:"#8d6e63",PKPC:"#a07000"};
+const CARN = {KS:"KŚ",SKMT:"SKM-T"};
+const brandKey = (car,cat) => { const c = String(cat||"").toUpperCase().replace(/[\s-]/g,""); if (CARC[c]) return c; return String(car||"").toUpperCase().replace(/[\s-]/g,""); };
+const carCol = k => { k = String(k||"").toUpperCase(); if (CARC[k]) return CARC[k]; let h = 0; for (const ch of k) h = (h*31+ch.charCodeAt(0)) % 360; return "hsl("+h+",55%,40%)"; };
+const carTxt = k => { k = String(k||"").toUpperCase(); return (CARN[k] || k).slice(0,5); };
+const fgOf = col => col === YEL ? "#202124" : "#fff";
+const markerCol = t => { const k = brandKey(t.k,t.c); return k ? carCol(k) : COL[kindOf(t.c)]; };
+const icBadge = (key,k) => key ? `<div class="pkic cbg" style="--c:${carCol(key)};--fg:${fgOf(carCol(key))}">${esc(carTxt(key))}</div>` : `<div class="pkic" style="--c:${COL[k]}">${ICN(CODE[k])}</div>`;
+const mkIcon = (col,txt,late) => L.divIcon({className:"",iconSize:[0,0],html:`<div class="cmk ${late?"late":""}" style="--c:${col};--fg:${fgOf(col)}">${esc(txt)}</div>`});
+const pkpUrl = f => PKP_BASE.replace(/\/$/,"") + "/" + f + "?t=" + Math.floor(Date.now()/60000);
+const stName = id => (ROUTES && ROUTES.st && ROUTES.st[id] && ROUTES.st[id][0]) || (STN && STN[id] && STN[id][0]) || ("#"+id);
+
+/* ---- pobieranie ---- */
+async function loadPkp(){
+  if (!PKP_BASE) { pkpOk = null; renderPkp(true); return; }
+  try {
+    const r = await fetch(pkpUrl("trains.json")); if (!r.ok) throw 0;
+    const j = await r.json(); TR = j.trains || []; TRts = j.ts || 0; TRmap = {}; TR.forEach(t => TRmap[t.id] = t); pkpOk = true;
+  } catch(e){ pkpOk = false; }
+  await loadCommunity();
+  drawTrains(); renderPkp(true); if (curTv) { drawTvTop(); drawTvInfo(); }
+}
+async function loadCommunity(){
+  if (!DB_URL) return;
+  const q = '?orderBy=%22%24key%22&startAt=%22' + ymd(new Date(Date.now()-86400000)) + '%22';
+  try {
+    const [a,b] = await Promise.all([fetch(api("/tinfo")+q), fetch(api("/tvotes")+q)]);
+    if (a.ok) tinfo = (await a.json()) || {};
+    if (b.ok) tvotes = (await b.json()) || {};
+  } catch(e){}
+}
+async function ensureRoutes(force){
+  if (!PKP_BASE) return null;
+  if (ROUTES && !force && Date.now()-ROUTEts < 120000) return ROUTES;
+  try { const r = await fetch(pkpUrl("routes.json")); if (r.ok) { ROUTES = await r.json(); ROUTEts = Date.now(); byStn = null; } } catch(e){}
+  return ROUTES;
+}
+function idxStn(){
+  if (byStn || !ROUTES) return; byStn = {};
+  for (const tid in ROUTES.r) ROUTES.r[tid].forEach((s,i) => { (byStn[s[0]] = byStn[s[0]] || []).push([tid,i]); });
+}
+async function ensureStations(){
+  if (STN || !PKP_BASE) return STN;
+  try { const r = await fetch(pkpUrl("stations.json")); STN = r.ok ? await r.json() : {}; } catch(e){ STN = {}; }
+  return STN;
+}
+
+/* ---- opisy społeczności i głosy ---- */
+function infos(tid){
+  const o = tinfo[tid] || {}, v = tvotes[tid] || {};
+  return Object.entries(o).map(([uid,x]) => {
+    let up = 0, dn = 0; const vv = v[uid] || {};
+    for (const k in vv) if (vv[k] && vv[k].ts === x.ts) { vv[k].v > 0 ? up++ : dn++; }
+    const mv = me && vv[me.uid] && vv[me.uid].ts === x.ts ? vv[me.uid].v : 0;
+    return Object.assign({uid, up, dn, score: up-dn, mine: mv}, x);
+  }).sort((a,b) => b.score-a.score || b.ts-a.ts);
+}
+const statusOf = i => !i ? null : i.score > 0 ? ["Potwierdzone","ok"] : i.score < 0 ? ["Sporne","bad"] : ["Niepotwierdzone","mid"];
+
+/* ---- pozycje na mapie (szacowane z rozkładu i opóźnienia) ---- */
+const posOf = (t,now) => {
+  const s = t.seg; if (!s) return null;
+  const f = s[5] > s[2] ? Math.min(1, Math.max(0, (now-s[2])/(s[5]-s[2]))) : 0;
+  return [s[0]+(s[3]-s[0])*f, s[1]+(s[4]-s[1])*f];
+};
+const passT = t => F.types.has(kindOf(t.c)) && (!F.q || (t.n+" "+t.nm+" "+t.c+" "+t.fr+" "+t.to).toLowerCase().includes(F.q));
+const trLabel = t => t.n + (t.dl >= 6 ? " +"+t.dl : "");
+function drawTrains(){
+  const now = nowS(), z = map.getZoom(), perm = z >= 11, b = map.getBounds().pad(.2), want = new Set();
+  let nd = 0, nl = 0;
+  for (const t of TR) {
+    if (!passT(t)) continue;
+    const p = posOf(t,now); if (!p) continue;
+    want.add(t.id);
+    const col = markerCol(t), late = t.dl >= 6, txt = carTxt(brandKey(t.k,t.c)) || String(t.n||"").slice(0,3);
+    const asDiv = z >= 8 && b.contains(p) && nd < 250; if (asDiv) nd++;
+    let o = tmk[t.id];
+    if (o && o.div !== asDiv) { LT.removeLayer(o.m); o = null; delete tmk[t.id]; }
+    if (!o) {
+      const m = asDiv ? L.marker(p,{icon:mkIcon(col,txt,late)}) : L.circleMarker(p,{radius:7,weight:2.5,color:"#fff",fillColor:col,fillOpacity:1,bubblingMouseEvents:false});
+      m.addTo(LT); const id = t.id; m.on("click", () => selectTrain(id));
+      o = tmk[t.id] = {m, div:asDiv, sig:col+late+txt};
+    } else {
+      o.m.setLatLng(p);
+      const sig = col+late+txt;
+      if (asDiv && o.sig !== sig) { o.m.setIcon(mkIcon(col,txt,late)); o.sig = sig; }
+    }
+    if (!asDiv) o.m.setStyle({fillColor:col, color: late ? "#d93025" : "#fff"});
+    const show = perm && b.contains(p) && nl < 150; if (show) nl++;
+    const lbl = trLabel(t);
+    if (o.perm !== show || o.lbl !== lbl) { o.m.unbindTooltip(); o.m.bindTooltip(lbl,{permanent:show,direction:"top",offset:[0, asDiv ? -12 : -6],className:"trt"}); o.perm = show; o.lbl = lbl; }
+  }
+  for (const id in tmk) if (!want.has(id)) { LT.removeLayer(tmk[id].m); delete tmk[id]; }
+  drawStations(); drawTracks(); updTcard();
+}
+/* warstwa „gdzie teraz jedzie”: przebyta trasa (linia ciągła) i dalsza część (przerywana) */
+let trkLoading = false;
+function drawTracks(){
+  LTR.clearLayers();
+  const ids = new Set(); if (focusTid) ids.add(focusTid);
+  if (trkOn && map.getZoom() >= 7) { const b = map.getBounds().pad(.1), now = nowS(); let n = 0; for (const t of TR) { if (n >= 80) break; if (!passT(t)) continue; const p = posOf(t,now); if (p && b.contains(p)) { ids.add(t.id); n++; } } }
+  if (!ids.size) return;
+  if (!ROUTES) { if (!trkLoading) { trkLoading = true; ensureRoutes().then(() => { trkLoading = false; drawTracks(); }); } return; }
+  const now = nowS();
+  for (const id of ids) {
+    const r = ROUTES.r && ROUTES.r[id], t = TRmap[id]; if (!r) continue;
+    const pts = r.map(s => { const c = ROUTES.st[s[0]]; return c && c[1] != null && c[2] != null ? [c[1],c[2],s[5]] : null; });
+    let cur = -1; r.forEach((s,i) => { if (s[5]) cur = i; });
+    const p = t ? posOf(t,now) : null, col = t ? markerCol(t) : "#1a73e8", foc = id === focusTid;
+    const done = [], ahead = [];
+    pts.forEach((c,i) => { if (!c) return; (i <= cur ? done : ahead).push([c[0],c[1]]); });
+    if (p) { done.push(p); ahead.unshift(p); }
+    if (done.length > 1) L.polyline(done,{color:col,weight:foc?6:4,opacity:.9,interactive:false}).addTo(LTR);
+    if (ahead.length > 1) L.polyline(ahead,{color:col,weight:foc?5:3,opacity:.6,dashArray:"6 8",interactive:false}).addTo(LTR);
+  }
+}
+
+async function drawStations(){
+  const my = ++stTok; LST.clearLayers();
+  if (map.getZoom() < 10 || !PKP_BASE || mode !== "live") return;
+  await ensureStations(); if (my !== stTok) return;
+  if (!stArr) stArr = Object.entries(STN).filter(([,v]) => v[1] != null && v[2] != null);
+  const b = map.getBounds(); let n = 0;
+  for (const [id,v] of stArr) {
+    if (!b.contains([v[1],v[2]])) continue; if (++n > 400) break;
+    L.circleMarker([v[1],v[2]],{radius:5,weight:2,color:"#1a73e8",fillColor:"#fff",fillOpacity:1,bubblingMouseEvents:false})
+      .addTo(LST).bindTooltip(v[0],{direction:"top"}).on("click", () => openStation(id, v[0]));
+  }
+}
+setInterval(drawTrains, 15000); map.on("moveend", () => { drawTrains(); renderPkp(); });
+
+/* ---- lista pociągów PKP (zakładka w panelu) ---- */
+let pkSig = "";
+const syncChips = () => document.querySelectorAll(".chip[data-t],.chip[data-t2]").forEach(c => c.classList.toggle("on", F.types.has(c.dataset.t || c.dataset.t2)));
+document.querySelectorAll(".chip[data-t]").forEach(c => c.addEventListener("click", () => setTimeout(syncChips)));
+document.querySelectorAll(".chip[data-t2]").forEach(c => c.onclick = () => { const t = c.dataset.t2; F.types.has(t) ? F.types.delete(t) : F.types.add(t); syncChips(); render(); });
+const PF = {view:true, late:false, info:false};
+[["pView","view"],["pLate","late"],["pInfo","info"]].forEach(([id,k]) => $(id).onclick = e => { PF[k] = !PF[k]; e.currentTarget.classList.toggle("on", PF[k]); renderPkp(true); });
+$("pq").oninput = e => { F.q = e.target.value.trim().toLowerCase(); $("q").value = e.target.value; render(); };
+$("q").addEventListener("input", e => { $("pq").value = e.target.value; });
+
+function pkpRow(t){
+  const k = kindOf(t.c), inf = infos(t.id)[0], st = statusOf(inf);
+  const tag = k === "towarowy" ? `<span class="pkkt">Towarowy</span>` : (t.c ? `<span class="pkcat">${esc(t.c)}</span>` : "");
+  const where = t.wait ? `${esc(t.ls||"")} · odj. ${hhmm(t.lt)}` : `${esc(t.ls||"")} · ${hhmm(t.lt)}${t.ns ? " → "+esc(t.ns) : ""}`;
+  const dly = t.dl >= 1 ? ` <em class="pkd">+${t.dl} min</em>` : ` <em class="pkd ok">w czasie</em>`;
+  const who = inf ? `@${esc(inf.nm||"?")} · <i class="pks ${st[1]}">${st[0]}</i>` : `Brak opisu · dodaj informacje`;
+  return `<div class="pkrow" data-tid="${esc(t.id)}">${icBadge(brandKey(t.k,t.c),k)}<div class="pkb"><div class="pk1"><b>${esc(t.n)}</b>${tag}${t.nm?`<span class="pknm">„${esc(t.nm)}”</span>`:""}</div><div class="pk2">${where}${dly}</div><div class="pk3">${who}</div></div><div class="pkv">${ICN("chev")}</div></div>`;
+}
+function renderPkp(force){
+  const el = $("pList"); if (!el) return;
+  let rows = TR.filter(passT);
+  if (PF.view && map.getZoom() >= 8) { const b = map.getBounds(); rows = rows.filter(t => { const p = posOf(t,nowS()); return p && b.contains(p); }); }
+  if (PF.late) rows = rows.filter(t => t.dl >= 6);
+  if (PF.info) rows = rows.filter(t => infos(t.id).length);
+  rows.sort((a,b) => (infos(b.id).length?1:0)-(infos(a.id).length?1:0) || b.dl-a.dl || String(a.n).localeCompare(String(b.n)));
+  $("pcnt").textContent = TR.length ? `(${rows.length})` : "";
+  $("pSub").textContent = !PKP_BASE ? "BRAK ŹRÓDŁA DANYCH PKP" : pkpOk === false ? "NIE UDAŁO SIĘ POBRAĆ DANYCH PKP" : pkpOk === null ? "ŁADOWANIE…" :
+    `PKP PLK · ${TR.length} POCIĄGÓW · DANE SPRZED ${Math.max(0,Math.round((nowS()-TRts)/60))} MIN · POZYCJE SZACOWANE`;
+  const sig = rows.map(t => t.id+t.dl+(infos(t.id)[0]?infos(t.id)[0].score:"")).join(",") + PKP_BASE + pkpOk + $("pSub").textContent;
+  if (!force && sig === pkSig) return; pkSig = sig;
+  const body = !PKP_BASE ? `<div class="empty">Dane PKP nie są jeszcze podłączone.<br>Ustaw PKP_BASE w pliku (instrukcja w README).</div>`
+    : !rows.length ? `<div class="empty">${TR.length ? "BRAK POCIĄGÓW W TYM WIDOKU / FILTRZE" : "BRAK DANYCH"}</div>` : rows.slice(0,120).map(pkpRow).join("");
+  el.innerHTML = body + `<div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Dane poglądowe, pozycje pociągów są szacowane z rozkładu jazdy i ostatnich potwierdzeń.</div>`;
+}
+$("pList").onclick = e => {
+  const r = e.target.closest(".pkrow"); if (!r) return;
+  openTrain(r.dataset.tid);
+};
+const _render0 = render; render = function(){ _render0(); drawTrains(); renderPkp(); };
+
+/* ---- pełnoekranowy widok pociągu ---- */
+async function openTrain(id){
+  if (!TR.length && PKP_BASE) await loadPkp();
+  await ensureRoutes();
+  if (!TRmap[id] && !(ROUTES && ROUTES.r && ROUTES.r[id])) { toast("Nie znaleziono pociągu (mógł już zakończyć bieg)"); return; }
+  focusTid = id; drawTracks(); curTv = id; $("tv").style.display = "block"; $("tv").scrollTop = 0;
+  $("tvShare").dataset.share = "t:"+id;
+  drawTvTop(); drawTvInfo(); drawTvPh(); loadTvPhotos(id); fillForm();
+}
+function closeTrain(){ $("tv").style.display = "none"; curTv = null; }
+$("tvBack").onclick = closeTrain;
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("stn").style.display === "block") $("stn").style.display = "none"; else if (curTv) closeTrain(); } });
+$("tvMap").onclick = () => {
+  const t = TRmap[curTv], p = t && posOf(t, nowS()); const fid = curTv; closeTrain(); setMode("live"); selectTrain(fid);
+  if (p) { map.flyTo(p, Math.max(map.getZoom(), 11)); if (innerWidth < 900) $("side").classList.add("min"); } else toast("Brak szacowanej pozycji tego pociągu");
+};
+function drawTvTop(){
+  if (!curTv) return;
+  const tid = curTv, t = TRmap[tid], M = ROUTES && ROUTES.m && ROUTES.m[tid], r = ROUTES && ROUTES.r && ROUTES.r[tid];
+  const n = t ? t.n : (M ? M[0] : tid.split("_")[2]), c = t ? t.c : (M ? M[1] : ""), nm = t ? t.nm : (M ? M[2] : "");
+  const k = kindOf(c), fr = t ? t.fr : (r ? stName(r[0][0]) : ""), to = t ? t.to : (r ? stName(r[r.length-1][0]) : "");
+  const now = nowS(), pills = [];
+  if (t) {
+    if (t.wait) pills.push(`<span class="pill warn">Czeka na stacji początkowej</span>`);
+    else if (t.dl >= 6) pills.push(`<span class="pill bad">Opóźnienie ${t.dl} min</span>`);
+    else if (t.dl >= 1) pills.push(`<span class="pill warn">+${t.dl} min</span>`);
+    else pills.push(`<span class="pill ok">Punktualnie</span>`);
+    if (!t.wait && t.seg) {
+      const s = t.seg;
+      pills.push(`<span class="pill">${now < s[2] ? "Na stacji: "+esc(t.ls) : now >= s[5] ? "Przy stacji: "+esc(t.ns) : "Między: "+esc(t.ls)+" › "+esc(t.ns)}</span>`);
+    }
+    pills.push(`<span class="pill mut">Pozycja szacowana</span>`);
+  } else pills.push(`<span class="pill mut">Brak bieżących danych o pozycji</span>`);
+  const inf = infos(tid)[0], st = statusOf(inf);
+  pills.push(st ? `<span class="pill ${st[1]==="ok"?"ok":st[1]==="bad"?"bad":""}">Opis: ${st[0]}</span>` : `<span class="pill mut">Brak opisu społeczności</span>`);
+  $("tvHead").innerHTML = `<div class="pkh">${icBadge(brandKey(t ? t.k : (M ? M[3] : ""), c), k)}<div><h1>${esc(n)}${c?`<span class="pkcat">${esc(c)}</span>`:`<span class="pkkt">${KLAB[k]}</span>`}</h1>${nm?`<small>„${esc(nm)}”</small>`:""}<small>${esc(fr)} › ${esc(to)}</small></div></div><div class="pills">${pills.join("")}</div>`;
+  $("tvRoute").innerHTML = tlHtml(tid, t);
+}
+function tlHtml(tid, t){
+  const r = ROUTES && ROUTES.r && ROUTES.r[tid];
+  if (!r) return `<div class="empty">Brak danych o trasie.</div>`;
+  let cur = -1; r.forEach((s,i) => { if (s[5]) cur = i; });
+  const now = nowS(); let out = "";
+  r.forEach((s,i) => {
+    const arr = s[1], dep = s[2], pa = s[3], pd = s[4], last = i === r.length-1, first = i === 0;
+    const main = last ? arr : (dep != null ? dep : arr), plan = last ? pa : (pd != null ? pd : pa);
+    const d = main != null && plan != null ? Math.round((main-plan)/60) : 0;
+    const cls = s[5] ? "done" : (i === cur+1 ? "next" : "");
+    const past = s[5] || (main != null && main < now - 60);
+    const dwell = !first && !last && arr != null && dep != null && dep-arr >= 120 ? ` <small style="color:var(--muted)">postój ${Math.round((dep-arr)/60)} min</small>` : "";
+    out += `<div class="tlr ${cls} ${past?"past":""}"><div class="tlt">${hhmm(main)}${d !== 0 ? `<small><s>${hhmm(plan)}</s></small>` : ""}</div><div class="tln"><button data-stn="${esc(s[0])}">${esc(stName(s[0]))}</button>${platTxt(s[6],s[7]) ? `<small class="pt">${platTxt(s[6],s[7])}</small>` : ""}${d >= 1 ? `<i>+${d}</i>` : (s[5] ? `<i class="ok">✓</i>` : "")}${dwell}</div></div>`;
+    if (i === cur && !last && t && !t.wait) out += `<div class="tlr mv"><div class="tlt"></div><div class="tln">${ICN(CODE[kindOf(t.c)])} w drodze (szacunek)</div></div>`;
+  });
+  return `<div class="tl">${out}</div>`;
+}
+$("tvRoute").onclick = e => { const b = e.target.closest("[data-stn]"); if (b) openStation(b.dataset.stn, b.textContent); };
+
+function drawTvInfo(){
+  if (!curTv) return;
+  const list = infos(curTv);
+  const note = !DB_URL ? `<div class="note">Opisy, głosowanie i reputacja działają po podłączeniu bazy Firebase.</div>` : "";
+  $("tvInfo").innerHTML = note + (list.length ? list.map(i => {
+    const st = statusOf(i), rows = [["Model",i.m],["Numer produkcji",i.n],["Ładunek",i.c],["Wagony",i.w],["Opis",i.d]].filter(([,v]) => v !== undefined && v !== "" && v !== null);
+    const canDel = me && (me.uid === i.uid || isAdmin);
+    return `<div class="pkinf"><div class="ih"><button data-prof="${esc(i.uid)}">@${esc(i.nm||"?")}</button><i class="pks ${st[1]}">${st[0]}</i><small style="color:var(--muted);margin-left:auto">${fmtDate(i.ts)}</small></div><dl>${rows.map(([k,v]) => `<dt>${k}</dt><dd>${esc(String(v))}</dd>`).join("")}</dl><div class="vb"><button class="ok ${i.mine>0?"on":""}" data-vote="1" data-au="${esc(i.uid)}">${ICN("check")}Potwierdź · ${i.up}</button><button class="bad ${i.mine<0?"on":""}" data-vote="-1" data-au="${esc(i.uid)}">${ICN("alert")}Spór · ${i.dn}</button></div>${canDel?`<button class="del" data-idel="${esc(i.uid)}" style="margin-top:10px">Usuń opis</button>`:""}</div>`;
+  }).join("") : `<div class="empty">Nikt jeszcze nie opisał tego pociągu.<br>Dodaj model, ładunek lub liczbę wagonów.</div>`);
+}
+$("tvInfo").onclick = async e => {
+  const p = e.target.closest("[data-prof]"); if (p) { openProfile(p.dataset.prof); return; }
+  const v = e.target.closest("[data-vote]"); if (v) { vote(curTv, v.dataset.au, +v.dataset.vote); return; }
+  const d = e.target.closest("[data-idel]");
+  if (d && armed(d)) {
+    try {
+      await authed(`/tinfo/${curTv}/${d.dataset.idel}`,"DELETE");
+      if (tinfo[curTv]) delete tinfo[curTv][d.dataset.idel]; drawTvInfo(); drawTvTop(); renderPkp(true); toast("Opis usunięty");
+    } catch(err){ toast("Nie udało się usunąć (sprawdź reguły bazy)."); }
+  }
+};
+async function vote(tid, author, val){
+  if (!DB_URL) return toast("Głosowanie działa po podłączeniu bazy.");
+  if (!me) return toast("Zaloguj się w zakładce Konto, aby głosować.");
+  if (author === me.uid) return toast("Nie możesz głosować na własny opis.");
+  const x = (tinfo[tid] || {})[author]; if (!x) return;
+  const old = ((tvotes[tid] || {})[author] || {})[me.uid], oldV = old && old.ts === x.ts ? old.v : 0;
+  const nv = oldV === val ? 0 : val, path = `/tvotes/${tid}/${author}/${me.uid}`;
+  try {
+    if (nv === 0) await authed(path,"DELETE"); else await authed(path,"PUT",{v:nv, ts:x.ts});
+    tvotes[tid] = tvotes[tid] || {}; tvotes[tid][author] = tvotes[tid][author] || {};
+    if (nv === 0) delete tvotes[tid][author][me.uid]; else tvotes[tid][author][me.uid] = {v:nv, ts:x.ts};
+    drawTvInfo(); drawTvTop(); renderPkp(true);
+    repAdj(author, nv-oldV);
+  } catch(e){ toast("Nie udało się zapisać głosu."); }
+}
+
+/* formularz opisu */
+function fillForm(){
+  const mine = me && tinfo[curTv] && tinfo[curTv][me.uid];
+  $("tfM").value = mine && mine.m || ""; $("tfN").value = mine && mine.n || ""; $("tfC").value = mine && mine.c || "";
+  $("tfW").value = mine && mine.w != null ? mine.w : ""; $("tfD").value = mine && mine.d || "";
+  $("tvNeed").hidden = !!me || !DB_URL;
+  $("tvFormD").open = false;
+}
+$("tvSend").onclick = async () => {
+  if (!DB_URL) return toast("Opisy działają po podłączeniu bazy.");
+  if (!me) return toast("Zaloguj się w zakładce Konto, aby dodać opis.");
+  const x = {}, m = $("tfM").value.trim(), n = $("tfN").value.trim(), c = $("tfC").value.trim(), d = $("tfD").value.trim(), w = $("tfW").value.trim();
+  if (m) x.m = m; if (n) x.n = n; if (c) x.c = c; if (d) x.d = d;
+  if (w !== "" && !isNaN(+w) && +w >= 0 && +w <= 200) x.w = Math.round(+w);
+  if (!Object.keys(x).length) return toast("Wpisz przynajmniej jedną informację.");
+  x.nm = me.name; x.ts = Date.now();
+  const had = tinfo[curTv] && tinfo[curTv][me.uid];
+  $("tvSend").disabled = true;
+  try {
+    await authed(`/tinfo/${curTv}/${me.uid}`,"PUT",x);
+    (tinfo[curTv] = tinfo[curTv] || {})[me.uid] = x;
+    if (!had) bump("reports");
+    drawTvInfo(); drawTvTop(); renderPkp(true); $("tvFormD").open = false; toast(had ? "Opis zaktualizowany (potwierdzenia wyzerowane)" : "Opis dodany. Dzięki!");
+  } catch(e){ toast("Nie udało się zapisać opisu."); }
+  $("tvSend").disabled = false;
+};
+
+/* zdjęcia pociągu */
+async function loadTvPhotos(tid){
+  if (!DB_URL) return;
+  try { const r = await fetch(api("/tphotos/"+tid)); tvPhotos[tid] = r.ok ? ((await r.json()) || {}) : {}; if (curTv === tid) drawTvPh(); } catch(e){}
+}
+function drawTvPh(){
+  const o = tvPhotos[curTv] || {}, ids = Object.keys(o);
+  $("tvPh").innerHTML = ids.length ? ids.map(u => `<div><img src="${o[u].c}" data-zoom alt="Zdjęcie pociągu">${me && (me.uid === u || isAdmin) ? `<button data-pdel="${esc(u)}">Usuń</button>` : ""}</div>`).join("") : "";
+  $("tvPhEmpty").hidden = !!ids.length;
+}
+$("tvPh").onclick = async e => {
+  const d = e.target.closest("[data-pdel]");
+  if (d && armed(d)) { try { await authed(`/tphotos/${curTv}/${d.dataset.pdel}`,"DELETE"); delete tvPhotos[curTv][d.dataset.pdel]; drawTvPh(); } catch(err){ toast("Nie udało się usunąć."); } }
+};
+$("tvFile").onchange = async e => {
+  const f = e.target.files[0]; e.target.value = ""; if (!f) return;
+  const msg = t => $("tvPmsg").textContent = t;
+  if (!DB_URL) return msg("Zdjęcia działają po podłączeniu bazy.");
+  if (!me) return msg("Zaloguj się w zakładce Konto, aby dodać zdjęcie.");
+  msg("Sprawdzam zdjęcie…");
+  try {
+    const img = await imgFromFile(f), net = await loadAI(), preds = await net.classify(toCanvas(img,800),10);
+    const score = preds.filter(p => TRAIN.test(p.className)).reduce((a,p) => a+p.probability, 0);
+    if (score < TRAIN_MIN) return msg("Nie wykryto pociągu na zdjęciu.");
+    const c = jpeg(toCanvas(img,900), 150000);
+    await authed(`/tphotos/${curTv}/${me.uid}`,"PUT",{c, nm:me.name, ts:Date.now()});
+    (tvPhotos[curTv] = tvPhotos[curTv] || {})[me.uid] = {c}; drawTvPh(); msg("Zdjęcie dodane.");
+  } catch(err){ msg("Nie udało się dodać zdjęcia."); }
+};
+
+/* ---- stacje: najbliższe odjazdy ---- */
+async function openStation(id, name){
+  stnShown = id; $("stn").style.display = "block"; $("stnN").textContent = name || stName(id);
+  $("stnL").innerHTML = `<div class="empty">Ładowanie…</div>`;
+  await ensureRoutes(); idxStn(); drawStn();
+}
+function drawStn(){
+  if (!stnShown) return;
+  const now = nowS(), list = [];
+  for (const [tid,i] of (byStn && byStn[stnShown]) || []) {
+    const r = ROUTES.r[tid], s = r[i]; if (i === r.length-1) continue;
+    const dep = s[2] != null ? s[2] : s[1]; if (dep == null || dep < now-60 || dep > now+3*3600) continue;
+    const plan = s[4] != null ? s[4] : s[3], M = ROUTES.m && ROUTES.m[tid] || [];
+    const tt = TRmap[tid];
+    list.push({tid, dep, late: plan != null ? Math.round((dep-plan)/60) : 0, to: stName(r[r.length-1][0]), n: tt ? tt.n : (M[0] || "?"), c: tt ? tt.c : (M[1] || ""), nm: tt ? tt.nm : (M[2] || ""), conf: s[5], pl: platTxt(s[6],s[7])});
+  }
+  list.sort((a,b) => a.dep-b.dep);
+  $("stnL").innerHTML = (list.length ? list.slice(0,60).map(x => {
+    const mins = Math.round((x.dep-now)/60), k = kindOf(x.c);
+    return `<div class="dep" data-tid="${esc(x.tid)}"><div class="tm">${hhmm(x.dep)}${x.late >= 1 ? `<em>+${x.late} min</em>` : ""}</div><div class="inn"><b>${esc(x.n)}</b> ${x.c?`<span class="pkcat">${esc(x.c)}</span>`:`<span class="pkkt">${KLAB[k]}</span>`}<small>${x.nm ? "„"+esc(x.nm)+"” · " : ""}do: ${esc(x.to)}${x.pl ? " · <b style=\"font-weight:700;color:var(--text)\">"+x.pl+"</b>" : ""}</small></div><div class="eta">${mins <= 0 ? "teraz" : "za "+mins+" min"}</div></div>`;
+  }).join("") : `<div class="empty">Brak odjazdów w ciągu 3 godzin.</div>`) + `<div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Godziny z uwzględnieniem aktualnych opóźnień. Peron i tor są planowe i mogą ulec zmianie. Dane poglądowe.</div>`;
+}
+$("stnL").onclick = e => { const r = e.target.closest(".dep"); if (r) { $("stn").style.display = "none"; openTrain(r.dataset.tid); } };
+$("stnX").onclick = $("stnBk").onclick = () => { $("stn").style.display = "none"; stnShown = null; };
+setInterval(() => { if ($("stn").style.display === "block") drawStn(); }, 30000);
+
+/* ---- reputacja i rankingi ---- */
+const periods = () => { const d = new Date(); return ["all","y"+d.getFullYear(),"m"+d.getFullYear()+pad2(d.getMonth()+1)]; };
+async function repAdj(uid, delta){
+  if (!delta || !DB_URL) return;
+  for (const per of periods()) {
+    try { const r = await authed(`/rank/${per}/${uid}/rep`,"GET"), cur = (await r.json()) || 0; await authed(`/rank/${per}/${uid}/rep`,"PUT",cur+delta); } catch(e){}
+  }
+}
+async function rankBump(f){
+  if (!me || !DB_URL) return;
+  for (const per of periods()) {
+    try {
+      const r = await authed(`/rank/${per}/${me.uid}`,"GET"), cur = (await r.json()) || {};
+      await authed(`/rank/${per}/${me.uid}/${f}`,"PUT",(cur[f]||0)+1);
+      if (cur.n !== me.name) await authed(`/rank/${per}/${me.uid}/n`,"PUT",me.name);
+    } catch(e){}
+  }
+}
+async function loadRep(){
+  if (!me || !DB_URL) return;
+  try { const j = await (await fetch(api("/rank/all/"+me.uid))).json(); me.rep = (j && j.rep) || 0; accUI(); } catch(e){}
+}
+async function profRep(uid){
+  $("proRep").textContent = "–";
+  try { const j = await (await fetch(api("/rank/all/"+uid))).json(); $("proRep").textContent = (j && j.rep) || 0; } catch(e){}
+}
+let rkPer = "m", rkMet = "rep", rkData = {};
+const rkKey = () => { const d = new Date(); return rkPer === "all" ? "all" : rkPer === "y" ? "y"+d.getFullYear() : "m"+d.getFullYear()+pad2(d.getMonth()+1); };
+async function rkLoad(){
+  const d = new Date();
+  $("rkSub").textContent = rkPer === "all" ? "OD POCZĄTKU" : rkPer === "y" ? "ROK "+d.getFullYear() : d.toLocaleDateString("pl-PL",{month:"long",year:"numeric"}).toUpperCase();
+  if (!DB_URL) { $("rkList").innerHTML = `<div class="empty">Rankingi działają po podłączeniu bazy Firebase.</div>`; return; }
+  $("rkList").innerHTML = `<div class="empty">Ładowanie…</div>`;
+  try { const r = await fetch(api("/rank/"+rkKey())); rkData = r.ok ? ((await r.json()) || {}) : {}; } catch(e){ rkData = {}; }
+  rkDraw();
+}
+async function rkDraw(){
+  const rows = Object.entries(rkData).map(([uid,x]) => ({uid, n:x.n||"", v:+x[rkMet]||0})).filter(x => x.v !== 0).sort((a,b) => b.v-a.v).slice(0,100);
+  await Promise.all(rows.filter(x => !x.n).map(async x => { const p = await getProfile(x.uid); x.n = p ? p.name : "Użytkownik"; }));
+  for (const x of rows) x.p = await getProfile(x.uid);
+  $("rkList").innerHTML = rows.length ? rows.map((x,i) => `<div class="rkr ${me&&me.uid===x.uid?"me":""}" data-u="${esc(x.uid)}"><span class="pos">${i+1}</span><div class="av">${avHtml(x.p || {name:x.n})}</div><b>${esc(x.n)}</b><span class="v ${x.v<0?"neg":""}">${x.v}</span></div>`).join("")
+    : `<div class="empty">Na razie nikogo tu nie ma.<br>${rkMet==="rep"?"Reputację zdobywasz, gdy inni potwierdzają Twoje opisy pociągów.":"Dodaj pierwsze zgłoszenie!"}</div>`;
+}
+$("rkList").onclick = e => { const r = e.target.closest(".rkr"); if (r) openProfile(r.dataset.u); };
+$("rkPer").onclick = e => { const b = e.target.closest("button"); if (!b) return; rkPer = b.dataset.p; [...$("rkPer").children].forEach(x => x.classList.toggle("on", x === b)); rkLoad(); };
+$("rkMet").onclick = e => { const b = e.target.closest("button"); if (!b) return; rkMet = b.dataset.k; [...$("rkMet").children].forEach(x => x.classList.toggle("on", x === b)); rkDraw(); };
+
+/* start */
+if (PKP_BASE) map.attributionControl.addAttribution('Dane pociągów: <a href="https://pdp-api.plk-sa.pl" target="_blank" rel="noopener">PKP Polskie Linie Kolejowe S.A.</a>');
+tab(PKP_BASE ? "pkp" : "board");
+loadPkp(); setInterval(loadPkp, 60000);
+
+
+/* ---- PWA: instalacja na ekranie głównym ---- */
+let pwaEv = null;
+const isStandalone = () => matchMedia("(display-mode: standalone)").matches || navigator.standalone === true;
+const isIOS = /iPhone|iPad|iPod/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+function pwaUI(){
+  const box = $("pwaBox"); if (isStandalone()) { box.hidden = true; return; }
+  if (pwaEv) { box.hidden = false; $("pwaTxt").textContent = "Ikona na ekranie głównym i pełny ekran bez paska przeglądarki."; $("pwaBtn").hidden = false; }
+  else if (isIOS) { box.hidden = false; $("pwaTxt").textContent = "Na iPhonie: w Safari dotknij Udostępnij, a potem „Do ekranu początkowego”."; $("pwaBtn").hidden = true; }
+  else box.hidden = true;
+}
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); pwaEv = e; pwaUI(); });
+addEventListener("appinstalled", () => { pwaEv = null; pwaUI(); toast("Aplikacja zainstalowana"); });
+$("pwaBtn").onclick = async () => { if (!pwaEv) return; pwaEv.prompt(); try { await pwaEv.userChoice; } catch(e){} pwaEv = null; pwaUI(); };
+pwaUI();
+if ("serviceWorker" in navigator) navigator.serviceWorker.register("sw.js").catch(() => {});
+
+/* ====================== v22: katalog pociągów (modele i numery produkcji) ====================== */
+const ck = s => norm(s).replace(/-/g,"");
+let catm = {}, catn = {}, catV = {lvl:"models"};
+
+/* Lista startowa modeli (z pamięci, do uzupełnienia): [nazwa, grupa, przydomek]. Dodaj tu własne, a pojawią się w katalogu.
+   Każdy model, który ma zdjęcie w galerii, trafia do katalogu sam, także spoza tej listy. */
+const SEED = [
+ ["EU07","Elektrowozy",""],["EP07","Elektrowozy",""],["EP08","Elektrowozy",""],["EP09","Elektrowozy",""],["EU06","Elektrowozy",""],["EP05","Elektrowozy",""],
+ ["ET22","Elektrowozy",""],["ET41","Elektrowozy",""],["ET21","Elektrowozy",""],
+ ["ES64U2","Elektrowozy","Taurus"],["ES64U4","Elektrowozy","Husarz"],["E186","Elektrowozy","Traxx"],["Vectron","Elektrowozy",""],["E6ACT","Elektrowozy","Dragon"],
+ ["SM42","Spalinowozy",""],["SM48","Spalinowozy",""],["SM30","Spalinowozy",""],["SM31","Spalinowozy",""],["SM03","Spalinowozy",""],
+ ["SP32","Spalinowozy",""],["SP45","Spalinowozy",""],["SP47","Spalinowozy",""],["SU42","Spalinowozy",""],["SU45","Spalinowozy",""],["SU46","Spalinowozy",""],
+ ["SU160","Spalinowozy","Gama"],["ST43","Spalinowozy",""],["ST44","Spalinowozy","Gagarin"],["ST48","Spalinowozy",""],["G1206","Spalinowozy",""],["G2000","Spalinowozy",""],
+ ["EN57","Elektryczne zespoły trakcyjne","Kibel"],["EN71","Elektryczne zespoły trakcyjne",""],["EN81","Elektryczne zespoły trakcyjne",""],["EN94","Elektryczne zespoły trakcyjne",""],
+ ["EN76","Elektryczne zespoły trakcyjne","Elf"],["Impuls","Elektryczne zespoły trakcyjne","Newag"],["Flirt","Elektryczne zespoły trakcyjne","Stadler"],["Dart","Elektryczne zespoły trakcyjne","Pesa"],["ED250","Elektryczne zespoły trakcyjne","Pendolino"],
+ ["SA103","Spalinowe zespoły trakcyjne",""],["SA106","Spalinowe zespoły trakcyjne",""],["SA132","Spalinowe zespoły trakcyjne","Pesa"],["SA133","Spalinowe zespoły trakcyjne","Pesa"],["SA134","Spalinowe zespoły trakcyjne","Pesa"],["SA135","Spalinowe zespoły trakcyjne","Pesa"],["SA136","Spalinowe zespoły trakcyjne","Pesa"],["SA139","Spalinowe zespoły trakcyjne","Pesa"]
+];
+const GRP_ORDER = ["Elektrowozy","Spalinowozy","Elektryczne zespoły trakcyjne","Spalinowe zespoły trakcyjne","Inne"];
+let catFlt = "all";
+
+async function catLoadData(){
+  try { gallery = DB_URL ? ((await (await fetch(api("/gallery"))).json()) || {}) : lsGet("pociagi-gallery"); } catch(e){}
+  if (DB_URL) { try { catm = (await (await fetch(api("/catm"))).json()) || {}; catn = (await (await fetch(api("/catn"))).json()) || {}; } catch(e){} }
+}
+async function catLoad(){ $("catList").innerHTML = `<div class="empty">Ładowanie…</div>`; await catLoadData(); catDraw(); }
+function catGroups(){
+  const M = {};
+  const add = (mk,name,grp,nick) => (M[mk] = M[mk] || {name, photos:[], nums:{}, grp:grp || "Inne", nick:nick || ""});
+  SEED.forEach(([n,g,k]) => add(ck(n), n, g, k));
+  for (const mk in catm) add(mk, catm[mk].m);
+  for (const mk in catn) for (const nk in catn[mk]) { add(mk, (catm[mk] && catm[mk].m) || mk.toUpperCase()); const N = M[mk].nums; N[nk] = N[nk] || {name:catn[mk][nk].n, photos:[]}; }
+  Object.keys(gallery).sort((a,b) => gallery[a].ts-gallery[b].ts).forEach(id => {
+    const g = gallery[id], mk = ck(g.m); if (!mk) return;
+    add(mk,g.m).photos.push(id);
+    const nk = ck(g.n); if (nk) { const N = M[mk].nums; (N[nk] = N[nk] || {name:g.n, photos:[]}).photos.push(id); }
+  });
+  return M;
+}
+/* okładka: zapisana w katalogu (nie znika po usunięciu zdjęcia), a gdy jej nie ma, to najstarsze zdjęcie */
+const coverM = (mk,G) => catm[mk] ? {c:catm[mk].c, g:catm[mk].g} : (G.photos[0] ? {c:gallery[G.photos[0]].c, g:G.photos[0]} : null);
+const coverN = (mk,nk,N) => (catn[mk] && catn[mk][nk]) ? {c:catn[mk][nk].c, g:catn[mk][nk].g} : (N.photos[0] ? {c:gallery[N.photos[0]].c, g:N.photos[0]} : null);
+const catCard = (attr,name,cov,sub) => `<div class="catc" ${attr}><div class="im">${cov ? `<img src="${cov.c}" alt="" loading="lazy">` : ICN("pas")}</div><b>${esc(name)}</b><small>${sub}</small></div>`;
+const plN = (n,a,b,c) => n === 1 ? a : (n%10 >= 2 && n%10 <= 4 && !(n%100 >= 12 && n%100 <= 14)) ? b : c;
+const photoCell = (id,cover,lvl) => { const g = gallery[id]; if (!g) return ""; return `<div class="catp"><img src="${g.c}" data-cph="${esc(id)}" alt="" loading="lazy">${cover ? "<i>okładka</i>" : ""}${isAdmin && !cover ? `<button data-cov="${lvl}:${esc(id)}">Ustaw okładkę</button>` : ""}</div>`; };
+function catDraw(){
+  const G = catGroups(), v = catV, el = $("catList");
+  $("catAdm").hidden = !(isAdmin && DB_URL);
+  $("catTop").hidden = v.lvl !== "models"; $("catBar").hidden = v.lvl === "models";
+  if (v.lvl === "models") {
+    const q = ($("catQ").value || "").trim().toLowerCase();
+    let rows = Object.entries(G).filter(([mk,m]) => (!q || m.name.toLowerCase().includes(q) || m.nick.toLowerCase().includes(q) || mk.includes(ck(q)) || Object.values(m.nums).some(n => String(n.name).toLowerCase().includes(q))) && (catFlt === "all" || m.photos.length));
+    const card = ([mk,m]) => { const nn = Object.keys(m.nums).length; return catCard(`data-mk="${esc(mk)}"`, m.name, coverM(mk,m), `${m.nick ? esc(m.nick)+" · " : ""}${m.photos.length ? m.photos.length+" "+plN(m.photos.length,"zdjęcie","zdjęcia","zdjęć")+(nn ? " · "+nn+" "+plN(nn,"numer","numery","numerów") : "") : "brak zdjęć"}`); };
+    const byG = {}; rows.forEach(r => (byG[r[1].grp] = byG[r[1].grp] || []).push(r));
+    const order = i => i[1].photos.length ? 0 : 1;
+    el.innerHTML = rows.length ? GRP_ORDER.filter(g => byG[g]).map(g => `<div class="dsec">${esc(g)} (${byG[g].length})</div><div class="catg">${byG[g].sort((a,b) => order(a)-order(b) || b[1].photos.length-a[1].photos.length || a[1].name.localeCompare(b[1].name,"pl",{numeric:true})).map(card).join("")}</div>`).join("")
+      : `<div class="empty">Nic nie znaleziono.</div>`;
+    return;
+  }
+  const m = G[v.mk]; if (!m) { catV = {lvl:"models"}; return catDraw(); }
+  if (v.lvl === "model") {
+    $("catTitle").textContent = m.name; const cov = coverM(v.mk,m), nums = Object.entries(m.nums).sort((a,b) => String(a[1].name).localeCompare(String(b[1].name), "pl", {numeric:true}));
+    el.innerHTML = (cov ? `<img class="catcov" src="${cov.c}" alt="">` : "")
+      + (nums.length ? `<div class="dsec">Numery produkcji (${nums.length})</div><div class="catg">${nums.map(([nk,n]) => catCard(`data-nk="${esc(nk)}"`, n.name, coverN(v.mk,nk,n), `${n.photos.length} ${plN(n.photos.length,"zdjęcie","zdjęcia","zdjęć")}`)).join("")}</div>` : "")
+      + (m.photos.length ? `<div class="dsec">Wszystkie zdjęcia modelu (${m.photos.length})</div><div class="catgrid">${m.photos.map(id => photoCell(id, cov && cov.g === id, "m")).join("")}</div>` : `<div class="empty">Ten model nie ma jeszcze zdjęć.<br>Dodaj pierwsze w Galerii, a zostanie okładką.</div>`);
+    return;
+  }
+  const n = m.nums[v.nk]; if (!n) { catV = {lvl:"model", mk:v.mk}; return catDraw(); }
+  $("catTitle").textContent = m.name + " · " + n.name; const cov = coverN(v.mk,v.nk,n);
+  el.innerHTML = (cov ? `<img class="catcov" src="${cov.c}" alt="">` : "") + `<div class="dsec">Zdjęcia (${n.photos.length})</div><div class="catgrid">${n.photos.map(id => photoCell(id, cov && cov.g === id, "n")).join("")}</div>`;
+}
+$("catQ").oninput = catDraw;
+$("catF").onclick = e => { const b = e.target.closest("button"); if (!b) return; catFlt = b.dataset.f; [...$("catF").children].forEach(x => x.classList.toggle("on", x === b)); catDraw(); };
+$("catBack").onclick = () => { catV = catV.lvl === "num" ? {lvl:"model", mk:catV.mk} : {lvl:"models"}; catDraw(); $("cat").scrollTop = 0; };
+$("catList").onclick = async e => {
+  const ph = e.target.closest("[data-cph]"); if (ph) { openPhoto(ph.dataset.cph); return; }
+  const cv = e.target.closest("[data-cov]");
+  if (cv) { const [lvl,id] = cv.dataset.cov.split(":"); try { await setCover(lvl,id); toast("Okładka zmieniona"); catDraw(); } catch(err){ toast("Nie udało się zmienić okładki."); } return; }
+  const nc = e.target.closest("[data-nk]"); if (nc) { catV = {lvl:"num", mk:catV.mk, nk:nc.dataset.nk}; catDraw(); $("cat").scrollTop = 0; return; }
+  const mc = e.target.closest("[data-mk]"); if (mc) { catV = {lvl:"model", mk:mc.dataset.mk}; catDraw(); $("cat").scrollTop = 0; }
+};
+/* tylko administrator zmienia okładkę (wymuszają to też reguły bazy) */
+async function setCover(lvl, id){
+  if (!isAdmin || !DB_URL) throw 0;
+  const g = gallery[id]; if (!g) throw 0; const mk = ck(g.m), nk = ck(g.n);
+  const base = {g:id, c:g.c, ts:g.ts}; if (g.u) base.u = g.u;
+  if (lvl === "m") { const o = Object.assign({m:(catm[mk] && catm[mk].m) || g.m}, base); await authed("/catm/"+mk,"PUT",o); catm[mk] = o; }
+  else { const o = Object.assign({n:(catn[mk] && catn[mk][nk] && catn[mk][nk].n) || g.n}, base); await authed(`/catn/${mk}/${nk}`,"PUT",o); (catn[mk] = catn[mk] || {})[nk] = o; }
+}
+/* automatycznie przy dodaniu zdjęcia: pierwsze zdjęcie modelu / numeru zostaje okładką */
+async function catEnsure(id, g){
+  if (!DB_URL || !me || !g.u) return;
+  const mk = ck(g.m), nk = ck(g.n); if (!mk) return;
+  const base = {g:id, c:g.c, ts:g.ts, u:g.u};
+  try { if (!catm[mk]) { const o = Object.assign({m:g.m}, base); await authed("/catm/"+mk,"PUT",o); catm[mk] = o; } } catch(e){}
+  try { if (nk && !(catn[mk] && catn[mk][nk])) { const o = Object.assign({n:g.n}, base); await authed(`/catn/${mk}/${nk}`,"PUT",o); (catn[mk] = catn[mk] || {})[nk] = o; } } catch(e){}
+}
+$("catFill").onclick = async () => {
+  if (!isAdmin || !DB_URL) return; $("catFill").disabled = true; let n = 0;
+  try {
+    await catLoadData();
+    const ids = Object.keys(gallery).sort((a,b) => gallery[a].ts-gallery[b].ts);
+    for (const id of ids) {
+      const g = gallery[id], mk = ck(g.m), nk = ck(g.n); if (!mk) continue;
+      const base = {g:id, c:g.c, ts:g.ts}; if (g.u) base.u = g.u;
+      if (!catm[mk]) { const o = Object.assign({m:g.m}, base); await authed("/catm/"+mk,"PUT",o); catm[mk] = o; n++; }
+      if (nk && !(catn[mk] && catn[mk][nk])) { const o = Object.assign({n:g.n}, base); await authed(`/catn/${mk}/${nk}`,"PUT",o); (catn[mk] = catn[mk] || {})[nk] = o; n++; }
+      $("catMsg").textContent = "Uzupełniam… " + n;
+    }
+    $("catMsg").textContent = "Gotowe. Dodano wpisów: " + n; catDraw();
+  } catch(e){ $("catMsg").textContent = "Nie udało się (sprawdź reguły bazy). Dodano wpisów: " + n; }
+  $("catFill").disabled = false;
+};
+
+/* ---- zaznaczanie pociągu na mapie: podświetla tylko jego trasę ---- */
+function selectTrain(id){ focusTid = id; drawTracks(); updTcard(); }
+function deselectTrain(){ focusTid = null; drawTracks(); updTcard(); }
+function updTcard(){
+  const el = $("tcard"), t = focusTid && TRmap[focusTid];
+  if (!t || curTv || mode !== "live") { el.hidden = true; return; }
+  const k = kindOf(t.c), dl = t.wait ? "czeka na starcie" : t.dl >= 1 ? "+" + t.dl + " min" : "w czasie";
+  el.hidden = false;
+  el.innerHTML = `${icBadge(brandKey(t.k,t.c),k)}<div class="tx"><b>${esc(t.n)}${t.nm ? " „"+esc(t.nm)+"”" : ""}</b><small>${esc(t.fr)} › ${esc(t.to)} · ${dl}</small></div><button class="go2" data-tcd="1">Szczegóły</button><button class="x2" data-tcx="1" aria-label="Zamknij">${ICN("x")}</button>`;
+}
+$("tcard").onclick = e => { if (e.target.closest("[data-tcd]")) openTrain(focusTid); else if (e.target.closest("[data-tcx]")) deselectTrain(); };
+map.on("click", () => { if (focusTid && !curTv) deselectTrain(); });
 </script>
 </body>
 </html>
