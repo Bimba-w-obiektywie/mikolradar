@@ -12,7 +12,7 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
 <meta name="description" content="Pociągi na żywo: mapa zgłoszeń pociągów od użytkowników, ogłoszenia kolejowe i galeria zdjęć.">
-<title>Pociągi na żywo · MikolRadar</title>
+<title>MikolRadar · Pociągi na żywo</title>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
 <meta name="theme-color" content="#202124" media="(prefers-color-scheme: dark)">
@@ -371,6 +371,34 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 .dep .tm{width:60px;font:800 1.15rem system-ui,sans-serif;flex:none}.dep .tm em{display:block;font:700 .7rem system-ui,sans-serif;font-style:normal;color:var(--bad)}
 .dep .inn{flex:1;min-width:0}.dep .inn b{font:700 .95rem system-ui,sans-serif}.dep .inn small{display:block;color:var(--muted);font-size:.8rem}
 .dep .eta{font:700 .82rem system-ui,sans-serif;color:var(--muted);white-space:nowrap}
+#stn .sh .tb{width:auto;border-radius:19px;padding:0 14px;font:700 .8rem system-ui,sans-serif}
+#stn.brdm .sheet{max-width:1100px;height:90dvh;background:#13235b;color:#e8ecff;border-radius:16px 16px 0 0}
+#stn.brdm .sh h2{display:none}
+#stn.brdm .sh{justify-content:flex-end}
+#stn.brdm .xb{background:rgba(255,255,255,.16);color:#fff}
+#stn.brdm #stnL{padding:0;overflow:auto;display:flex;flex-direction:column}
+#stn:fullscreen .sheet,#stn:-webkit-full-screen .sheet{max-width:none;height:100%;border-radius:0}
+.brd{container-type:inline-size;flex:1;display:flex;flex-direction:column;position:relative;font-family:"Arial Narrow","Roboto Condensed","sans-serif-condensed","Liberation Sans Narrow",system-ui,sans-serif;font-stretch:condensed;padding:0 2cqw 1cqw}
+.brd .bhd{display:flex;align-items:center;justify-content:space-between;padding:1cqw 1cqw 0}
+.brd .bt{font-weight:700;font-size:5cqw;line-height:1.05;color:#c9971c}.brd .bt i{font-size:3.6cqw;font-weight:500;margin-left:1.6cqw}
+.brd .bt small{display:block;font-size:2cqw;font-weight:600;color:#e8ecff;letter-spacing:.05em;text-transform:uppercase}
+.brd svg.bclk{width:8.5cqw;height:8.5cqw;flex:none}
+.brd .bgr,.brd .bch{display:grid;grid-template-columns:.9fr 1fr 3fr 2.6fr .7fr .7fr 1.5fr;column-gap:1cqw;align-items:center;padding:0 1.5cqw}
+.brd .bch{font-weight:700;font-size:1.9cqw;line-height:1.1;margin:.8cqw 0 .5cqw;color:#e8ecff}
+.brd .bch small{display:block;font-size:1.2cqw;font-style:italic;font-weight:400;color:#9fb0e8}
+.brd .bg{background:#1a22e8;border-radius:3px;margin-bottom:.9cqw}
+.brd .brow{display:grid;grid-template-columns:.9fr 1fr 3fr 2.6fr .7fr .7fr 1.5fr;column-gap:1cqw;align-items:center;padding:0 1.5cqw;height:4.3cqw;font-weight:700;font-size:2.6cqw;color:#d9defc;text-transform:uppercase;cursor:pointer}
+.brd .brow>*,.brd .bch>*{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brd .brow .y{color:#ffd54a}.brd .brow .r{color:#ff7a7a}
+.brd .bft{margin-top:auto;display:flex;justify-content:space-between;font-size:1.5cqw;color:#9fb0e8;padding:.6cqw 1cqw 0}
+.brd .bem{padding:6cqw 2cqw;text-align:center;font-size:3cqw;color:#9fb0e8}
+@container (max-width:640px){
+ .brd .bgr,.brd .bch,.brd .brow{grid-template-columns:1fr 1fr 3fr .8fr 1.6fr}
+ .brd .bv,.brd .bo{display:none}
+ .brd .brow{height:7cqw;font-size:4cqw}.brd .bch{font-size:2.8cqw}.brd .bch small{font-size:2cqw}
+ .brd .bt{font-size:8cqw}.brd .bt i{font-size:5.5cqw}.brd .bt small{font-size:3.2cqw}.brd svg.bclk{width:14cqw;height:14cqw}.brd .bft{font-size:2.6cqw}
+}
+
 
 #rk{position:fixed;z-index:1100;left:0;right:0;top:0;bottom:calc(var(--nav) + env(safe-area-inset-bottom));background:#f1f3f4;overflow:auto;display:none}
 @media (prefers-color-scheme: dark){#rk{background:#171717}}
@@ -434,6 +462,74 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 .mnb.mnp.on{color:#fff;background:var(--amber);border-color:var(--amber)}
 .mrad{gap:14px;padding:16px 6px;font:600 1rem system-ui,sans-serif;cursor:pointer}.mrad .rd{width:20px;height:20px;border-radius:50%;border:2px solid var(--muted);box-sizing:border-box}.mrad.on .rd{border:6px solid var(--amber)}
 .mabout{padding:10px 2px;line-height:1.5}.mabout h2{margin:4px 0}.mabout p,.mabout li{color:var(--text)}.mabout ol{padding-left:20px}.mabout .go{margin-top:8px}
+.cmk.rep{min-width:34px}.cmk .rtic{display:flex}.cmk .rtic svg{font-size:16px}
+.pkic.rtyp svg{font-size:22px}.pkic.rtyp{min-width:52px}
+.cmk .rpi{position:absolute;left:-8px;top:-9px;width:16px;height:16px;border-radius:50%;background:#5f6368;color:#fff;border:2px solid #fff;display:grid;place-items:center;box-sizing:border-box;font-style:normal}.cmk .rpi svg{font-size:9px}
+.cmk.rep.new{animation:np 1.6s infinite}
+.rtag{display:inline-flex;align-items:center;gap:4px;font:600 .68rem system-ui,sans-serif;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 7px}.rtag svg{font-size:11px}
+.rkseg{display:grid;grid-template-columns:repeat(3,1fr);background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:4px;margin:8px 0 10px}
+.rkseg button{border:0;background:transparent;color:var(--muted);border-radius:10px;padding:11px 6px;font:600 .95rem system-ui,sans-serif;cursor:pointer}
+.rkseg button.on{background:var(--text);color:var(--bg)}
+.rkseg.sm{grid-template-columns:repeat(2,auto);margin:0;flex:none}.rkseg.sm button{padding:10px 12px;font-size:.88rem}
+#rkSub{text-transform:none;letter-spacing:0;font-size:.85rem;margin-bottom:12px}#rkSub b{color:var(--text)}
+.pod{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:14px 12px 0;overflow:hidden}
+.podh{display:flex;justify-content:space-between;gap:8px;font:600 .72rem system-ui,sans-serif;color:var(--muted);letter-spacing:.04em}
+.pcols{display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:8px;align-items:end;margin-top:16px}
+.pcol{display:flex;flex-direction:column;align-items:center;text-align:center;min-width:0;cursor:pointer}
+.pav{position:relative;width:58px;height:58px;border-radius:50%;border:2.5px solid var(--rc);background:var(--panel2);display:flex;align-items:center;justify-content:center;font-weight:800;font-size:1.3rem;color:var(--text)}
+.pcol.p1 .pav{width:70px;height:70px}
+.pavi{width:100%;height:100%;border-radius:50%;overflow:hidden;display:flex;align-items:center;justify-content:center}.pavi img{width:100%;height:100%;object-fit:cover}
+.pbd{position:absolute;right:-5px;bottom:-5px;width:22px;height:22px;border-radius:50%;background:var(--panel2);border:1.5px solid var(--rc);color:var(--text);font:800 .72rem system-ui,sans-serif;display:grid;place-items:center}.pbd svg{font-size:12px;color:var(--rc)}
+.pn{font:700 .92rem system-ui,sans-serif;margin-top:8px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.pbk{width:100%;margin-top:10px;border-radius:12px 12px 0 0;border:1px solid var(--line);border-top:2px solid var(--rc);background:var(--panel2);padding:14px 4px;display:flex;flex-direction:column;align-items:center;gap:2px;min-height:92px}
+.pcol.p1 .pbk{min-height:122px}.pcol.p3 .pbk{min-height:80px}
+.pbk b{font:800 1.45rem system-ui,sans-serif;color:var(--text)}.pbk small{font-size:.74rem;color:var(--muted)}.pbk .pbs{opacity:.8}
+.pcol.me .pav{box-shadow:0 0 0 2px var(--amber)}
+.rkbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:14px 0}
+.rksf{flex:1 1 150px;display:flex;align-items:center;gap:8px;background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:0 12px;height:46px;min-width:0;color:var(--muted)}
+.rksf input{border:0;background:transparent;color:var(--text);flex:1;min-width:0;outline:0;font:inherit;font-size:.92rem}.rksf svg{font-size:18px}
+.rkbox{background:var(--panel);border:1px solid var(--line);border-radius:16px;overflow:hidden}
+.rkh{display:flex;justify-content:space-between;padding:13px 14px;font:600 .82rem system-ui,sans-serif;color:var(--muted);border-bottom:1px solid var(--line)}
+.rkr2{display:flex;align-items:center;gap:12px;padding:12px 14px;border-bottom:1px solid var(--line);cursor:pointer}.rkr2:last-child{border-bottom:0}.rkr2:hover{background:var(--panel2)}
+.rkr2 .rpos{width:30px;font:700 .82rem system-ui,sans-serif;color:var(--muted)}
+.rkr2 .av{width:40px;height:40px;cursor:pointer}.rkr2 .av img{width:100%;height:100%;object-fit:cover}
+.rkn{flex:1;min-width:0}.rkn b{display:block;font:700 1rem system-ui,sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.rkn small{font-size:.8rem;color:var(--muted)}
+.rkv{text-align:right}.rkv b{display:block;font:800 1.1rem system-ui,sans-serif}.rkv b.neg{color:var(--bad)}.rkv small{font-size:.72rem;color:var(--muted)}
+.rkr2.me{box-shadow:inset 3px 0 0 var(--amber)}
+.clu{position:absolute;transform:translate(-50%,-50%);border-radius:50%;background:var(--c);color:var(--fg,#fff);border:3px solid #fff;box-sizing:border-box;display:flex;align-items:center;justify-content:center;font:800 14px system-ui,sans-serif;box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 28%,transparent),0 2px 8px rgba(0,0,0,.35);cursor:pointer}
+.soonst{display:flex;align-items:center;gap:8px;width:100%;border:0;border-bottom:1px solid var(--line);background:transparent;color:var(--text);padding:13px 4px;text-align:left;font:600 1rem system-ui,sans-serif;cursor:pointer}.soonst b{flex:1;font-weight:600}.soonst small{color:var(--muted);font-weight:400;font-size:.8rem}.soonst svg{font-size:16px;color:var(--muted)}
+#wrp{position:fixed;inset:0;z-index:5000;background:#000;display:none;user-select:none;-webkit-user-select:none;touch-action:manipulation}
+#wrp .col{position:relative;height:100%;width:min(100vw,calc(100dvh*9/16));margin:0 auto;container-type:inline-size;overflow:hidden;font-family:system-ui,sans-serif;color:#fff}
+#wrp .bars{position:absolute;top:2.4cqw;left:3cqw;right:3cqw;display:flex;gap:1.2cqw;z-index:3}
+#wrp .bars b{flex:1;height:.9cqw;min-height:3px;border-radius:3px;background:rgba(255,255,255,.35);overflow:hidden}
+#wrp .bars b i{display:block;height:100%;width:0;background:#fff}
+#wrp .bars b.d i{width:100%}
+#wrp .bars b.n i{width:100%;animation:wrf 7s linear forwards}
+#wrp.pz .bars b.n i{animation-play-state:paused}
+@keyframes wrf{from{width:0}to{width:100%}}
+#wrp .wx{position:absolute;top:7cqw;right:4cqw;z-index:4;border:0;background:rgba(0,0,0,.25);color:inherit;width:9cqw;height:9cqw;border-radius:50%;font-size:5cqw;cursor:pointer;display:flex;align-items:center;justify-content:center}
+#wrp .ws{position:absolute;inset:0;padding:20cqw 9cqw 20cqw;display:flex;flex-direction:column;justify-content:center}
+#wrp .ws>*{animation:wrin .6s both}#wrp .ws>*:nth-child(2){animation-delay:.12s}#wrp .ws>*:nth-child(3){animation-delay:.24s}#wrp .ws>*:nth-child(4){animation-delay:.36s}#wrp .ws>*:nth-child(5){animation-delay:.48s}#wrp .ws>*:nth-child(6){animation-delay:.6s}
+@keyframes wrin{from{opacity:0;transform:translateY(5cqw)}to{opacity:1;transform:none}}
+#wrp .wt{font-size:4.4cqw;font-weight:700;letter-spacing:.14em;text-transform:uppercase;opacity:.85}
+#wrp .wh{font-family:Impact,Anton,"Arial Narrow",sans-serif;font-weight:900;font-size:16cqw;line-height:.98;text-transform:uppercase;margin-top:5cqw}
+#wrp .wb{font-family:Impact,Anton,"Arial Narrow",sans-serif;font-weight:900;font-size:44cqw;line-height:1;margin-top:3cqw}
+#wrp p{font-size:5.6cqw;line-height:1.25;font-weight:500;margin:4cqw 0 0}
+#wrp .wp{display:inline-block;background:rgba(255,255,255,.2);border-radius:99px;padding:2cqw 4.4cqw;font-size:4.8cqw;font-weight:700;margin:2cqw 2cqw 0 0}
+#wrp .l3 .wp{background:rgba(0,0,0,.12)}
+#wrp .wr{display:flex;align-items:center;font-size:6.3cqw;font-weight:700;margin-top:4cqw}
+#wrp .wr i{white-space:nowrap;font-style:normal;min-width:22cqw;height:10.4cqw;border-radius:99px;display:inline-flex;align-items:center;justify-content:center;padding:0 4cqw;font-size:5.6cqw;font-weight:900;color:#fff;margin-right:3cqw}
+#wrp .wbar{height:4cqw;border-radius:99px;background:#fff;margin-top:1.4cqw}
+#wrp .wf{position:absolute;left:9cqw;right:9cqw;bottom:8cqw;font-size:4.2cqw;font-weight:700;opacity:.85;animation:none}
+#wrp .wn{font-size:4cqw;font-weight:500;opacity:.85;margin-left:2.4cqw}
+#wrp .wgo{margin-top:5cqw;border:0;border-radius:99px;padding:3.4cqw 7cqw;font:800 5cqw system-ui,sans-serif;background:#fff;color:#111;cursor:pointer;align-self:flex-start}
+#wrp .wgo.g{background:rgba(255,255,255,.2);color:inherit}
+#wrp .l3,#wrp .l6{color:#0b0b14}
+.l1{background:linear-gradient(160deg,#111827,#4c1d95 55%,#ec4899)}.l2{background:linear-gradient(160deg,#6d28d9,#db2777 70%,#f59e0b)}.l3{background:linear-gradient(160deg,#fde047,#c2ff3d 55%,#22d3ee)}.l4{background:linear-gradient(160deg,#f59e0b,#ef4444 80%)}.l5{background:linear-gradient(160deg,#0f766e,#1d4ed8 80%)}.l6{background:linear-gradient(160deg,#c2ff3d,#22d3ee)}.l7{background:linear-gradient(160deg,#4c1d95,#111827 70%)}
+.soonback{display:inline-flex;align-items:center;gap:6px;border:0;background:transparent;color:var(--amber);font:600 .92rem system-ui,sans-serif;padding:6px 0;cursor:pointer}.soonback svg{font-size:16px}
+.soonr{display:flex;gap:12px;align-items:flex-start;padding:12px 2px;border-bottom:1px solid var(--line);cursor:pointer}.soonb{flex:1;min-width:0}
+.soonin{display:flex;align-items:center;gap:5px;margin-top:4px;font-size:.8rem;color:var(--muted)}.soonin svg{font-size:13px}.soonin b{color:var(--text);font-weight:700}
+.soont{text-align:right;display:flex;flex-direction:column;gap:2px}.soont b{font:800 1.15rem system-ui,sans-serif}.soont em{font-style:normal;color:var(--bad);font-weight:700;font-size:.8rem}.soont small{color:var(--muted);font-size:.74rem}
 .catbar[hidden],#catTop[hidden],#catAdm[hidden]{display:none}
 #catTop .sf input{border:0;background:transparent;outline:0;width:100%;box-shadow:none;padding:0}
 
@@ -500,13 +596,14 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 <div class="photo"><label class="pbtn" for="tvFile"><i data-i="cam"></i>DODAJ ZDJĘCIE</label><input type="file" id="tvFile" accept="image/*" hidden></div><div class="note" id="tvPmsg"></div>
 <div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Dane poglądowe. Pozycja pociągu jest szacowana z rozkładu jazdy i ostatnich potwierdzonych stacji. Peron i tor są planowe i mogą ulec zmianie.</div>
 </div></div>
-<div id="stn"><div class="sbk" id="stnBk"></div><div class="sheet"><div class="sh"><h2 id="stnN"></h2><button class="xb" id="stnX" aria-label="Zamknij"><i data-i="x"></i></button></div><div id="stnL"></div></div></div>
+<div id="wrp"><div class="col"></div></div>
+<div id="stn"><div class="sbk" id="stnBk"></div><div class="sheet"><div class="sh"><h2 id="stnN"></h2><button class="xb tb" id="stnB" type="button">Tablica</button><button class="xb tb" id="stnF" type="button" hidden>Pełny ekran</button><button class="xb" id="stnX" aria-label="Zamknij"><i data-i="x"></i></button></div><div id="stnL"></div></div></div>
 <div id="toast"></div>
 <div id="lb"><img alt="Zdjęcie pociągu"></div>
 
 <aside id="side">
 <div class="gripbar" id="grip"><i></i></div>
-<header><h1 id="ttl">Pociągi <em>live</em></h1><span class="dot" id="st"></span><span id="clock">--:--:--</span></header>
+<header><h1 id="ttl">Mikol<em>Radar</em></h1><span class="dot" id="st"></span><span id="clock">--:--:--</span></header>
 <nav class="tabs"><button data-tab="pkp" data-m="live" class="on">Pociągi <span id="pcnt"></span></button><button data-tab="rep" data-m="live">+ Zgłoś</button><button data-tab="gal" data-m="gal" style="display:none">Zdjęcia <span id="gcnt"></span></button><button data-tab="add" data-m="gal" style="display:none">+ Dodaj</button><button data-tab="sp" data-m="spots" style="display:none">Miejscówki <span id="spcnt"></span></button><button data-tab="spadd" data-m="spots" style="display:none">+ Dodaj</button></nav>
 
 <div class="body" id="tPkp" style="display:none">
@@ -642,9 +739,10 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
 </div></section>
 <section id="rk"><div class="wrapn">
 <div class="nhead"><h2>Rankingi <em>społeczności</em></h2></div>
-<div class="seg" id="rkPer"><button data-p="m" class="on">Miesiąc</button><button data-p="y">Rok</button><button data-p="all">Cały czas</button></div>
-<div class="seg" id="rkMet"><button data-k="rep" class="on">Reputacja</button><button data-k="r">Zgłoszenia</button></div>
+<div class="rkseg" id="rkPer"><button data-p="m" class="on">Miesiąc</button><button data-p="y">Rok</button><button data-p="all">Całość</button></div>
 <div class="sub" id="rkSub"></div>
+<div id="rkPod"></div>
+<div class="rkbar"><label class="rksf"><i data-i="search"></i><input id="rkQ" type="search" placeholder="Szukaj po nazwie…"></label><div class="rkseg sm" id="rkMet"><button data-k="r" class="on">Pozycja</button><button data-k="rep">Reputacja</button></div></div>
 <div id="rkList"></div>
 <div class="note">Zgłoszenia to wysłane zgłoszenia na żywo i opisy pociągów. Reputacja rośnie, gdy inni potwierdzają Twoje opisy, a maleje przy sporach.</div>
 </div></section>
@@ -654,18 +752,24 @@ input[type=number]{width:100%;padding:12px;border:1.5px solid var(--line);border
    Adres bazy Firebase Realtime Database (bez / na końcu), np.
    https://moj-projekt-default-rtdb.europe-west1.firebasedatabase.app
    Puste = tryb lokalny (widzisz tylko swoje zgłoszenia). */
-const DB_URL = "https://mikolradar-default-rtdb.europe-west1.firebasedatabase.app";
+const DB_URL = "";
 /* Klucz API z Firebase (Ustawienia projektu → Ogólne → Web API Key). Potrzebny do logowania admina. */
-const API_KEY = "AIzaSyAgYDJse0WtXzE3nQRmBDwmOSpk_1DgAiQ";
+const API_KEY = "";
 /* Opcjonalnie: domena logowania Firebase, np. "nazwa-projektu.firebaseapp.com". Puste = zgadnie z adresu bazy. */
 const AUTH_DOMAIN = "";
 /* Adres, z którego strona pobiera dane PKP (pliki trains.json, routes.json, stations.json).
    Przy użyciu załączonego workflow GitHub Actions to:
    https://raw.githubusercontent.com/TWOJ-LOGIN/NAZWA-REPO/data   (bez / na końcu)
    Puste = warstwa PKP wyłączona, działa tylko tablica zgłoszeń użytkowników. */
-const PKP_BASE = "https://github.com/Bimba-w-obiektywie/mikolradar/PLK_API_KEY";
+const PKP_BASE = "";
 /* linki społecznościowe w Menu (pełny adres https://…, puste = ukryte) */
-const SOCIAL = {instagram:"https://www.instagram.com/mikolradar", tiktok:"https://www.tiktok.com/@projekt.mikolradar", discord:"https://discord.gg/uvsVqRVpQt"};
+const SOCIAL = {instagram:"", tiktok:"", discord:""};
+/* nazwa wersji (pokazuje się w „O aplikacji”; „Sprawdź aktualizację” porównuje ją z wersją na serwerze) */
+const BUILD = "v1.1.1";
+/* nazwa aplikacji (nagłówek, „O aplikacji”, karta przeglądarki, Wrapped). Nazwa pod ikoną na telefonie jest w pliku site.webmanifest */
+const APP_NAME = "MikolRadar";
+const appNameHtml = () => { const m = APP_NAME.match(/^(.+?)([A-ZŁŚŻŹĆŃÓ][a-ząćęłńóśźż]+)$/); return m ? esc(m[1]) + "<em>" + esc(m[2]) + "</em>" : esc(APP_NAME); };
+document.title = APP_NAME + " · Pociągi na żywo";
 
 const TTL = 30*60*1000, POLL = 6000;
 const TRAIN_MIN = 0.15; // minimalne "prawdopodobieństwo pociągu" ze zdjęcia (0–1)
@@ -765,6 +869,9 @@ $("bRail").onclick = () => { railOn = !railOn; railOn ? rail.addTo(map) : map.re
 const pinIcon = (t,fresh,label,dir) => L.divIcon({className:"",iconSize:[0,0],popupAnchor:[0,-40],
   html:`<div class="mk ${fresh?"new":""}" style="--c:${COL[t]}"><b>${ICN(CODE[t])}</b><span>${esc(label||"")}</span>${dir?`<em>${ARR(90)}${esc(String(dir))}</em>`:""}</div>`});
 
+const repIcon = (r,fresh) => L.divIcon({className:"",iconSize:[0,0],popupAnchor:[0,-16],
+  html:`<div class="cmk rep ${fresh?"new":""}" style="--c:${COL[r.t]};--fg:#fff"><span class="rtic" title="${esc(r.t)}">${ICN(CODE[r.t])}</span><i class="rpi" title="Zgłoszone przez użytkownika">${ICN("user")}</i></div>`});
+
 /* ---- filtry ---- */
 const F = {types:new Set(["pasażerski","towarowy","manewrowy","specjalny"]), photo:false, q:""};
 const pass = r => F.types.has(r.t) && (!F.photo || r.p) &&
@@ -799,7 +906,7 @@ function render(){
     const cur = markers[id];
     if (!cur || cur.ts !== r.ts) {
       if (cur) LR.removeLayer(cur.m);
-      const m = L.marker([r.lat,r.lng],{icon:pinIcon(r.t, Date.now()-r.ts<120000, r.m, r.d)}).addTo(LR).bindPopup(popup(id,r));
+      const m = L.marker([r.lat,r.lng],{icon:repIcon(r, Date.now()-r.ts<120000)}).addTo(LR).bindPopup(popup(id,r));
       m.on("popupopen",()=>onOpen(id)); m.on("popupclose",()=>clearInterval(popTimer));
       markers[id] = {m, ts:r.ts};
     }
@@ -810,12 +917,13 @@ function render(){
   $("sub").textContent = ((DB_URL ? "NA ŻYWO" : "TRYB LOKALNY") + " · " + act.length + " NA MAPIE · ZNIKAJĄ PO 30 MIN");
   $("list").innerHTML = act.length ? act.map(([id,r]) => {
     const pct = Math.max(0, 100 - 100*(Date.now()-r.ts)/TTL);
-    return `<div class="row" data-id="${esc(id)}" style="--c:${COL[r.t]}"><div class="age">${mins(r)}<small>MIN</small></div><div class="bd" title="${esc(r.t)}">${ICN(CODE[r.t])}</div><div class="nm"><b>${esc(r.m)}${r.n?" · "+esc(r.n):""}</b><small>${esc(r.t)}${r.d?" → "+esc(String(r.d)):""} · zgłoszone ${ago(r)}</small></div><div class="cam">${r.p?ICN("cam"):""}</div><div class="bar"><i style="width:${pct}%"></i></div></div>`;
+    const left = Math.max(0, Math.round((TTL-(Date.now()-r.ts))/60000));
+    return `<div class="pkrow rrow" data-id="${esc(id)}"><div class="pkic cbg rtyp" style="--c:${COL[r.t]};--fg:#fff" title="${esc(r.t)}">${ICN(CODE[r.t])}</div><div class="pkb"><div class="pk1"><b>${esc(r.m)}${r.n?" · "+esc(r.n):""}</b><span class="rtag">${ICN("user")}zgłoszenie</span></div><div class="pk2">${esc(r.t)}${r.d?" → "+esc(String(r.d)):""} · ${ago(r)}</div><div class="pk3">zniknie za ${left} min</div></div><div class="pkv">${r.p?ICN("cam"):ICN("chev")}</div></div>`;
   }).join("")
     : `<div class="empty">${all.length?"ŻADNE ZGŁOSZENIE NIE PASUJE DO FILTRÓW":"BRAK AKTYWNYCH ZGŁOSZEŃ<br>Zobaczyłeś pociąg? Zgłoś go!"}</div>`;
 }
 $("list").onclick = e => {
-  const it = e.target.closest(".row"); if(!it) return;
+  const it = e.target.closest(".rrow"); if(!it) return;
   const r = reports[it.dataset.id]; if(!r) return;
   if (innerWidth < 900) $("side").classList.add("min");
   map.flyTo([r.lat,r.lng], Math.max(map.getZoom(),13));
@@ -929,7 +1037,7 @@ $("send").onclick = async () => {
   d.d = $("dirIn").value.trim();
   $("send").disabled = true;
   try {
-    await push(id,d,photo); reports[id] = d; if (me) { bump("reports"); if (photo) bump("photos"); }
+    await push(id,d,photo); reports[id] = d; if (me) { bump("reports"); if (photo) bump("photos"); statBump({r:1, p:photo?1:0}); }
     toast(existed ? "Ten pociąg był już zgłoszony – odświeżono wpis" : "Zgłoszenie dodane. Dzięki!");
     $("m").value = ""; $("n").value = ""; resetPhoto(); $("dirIn").value = ""; tab("board"); render(); map.flyTo([d.lat,d.lng],Math.max(map.getZoom(),12));
   } catch(e){ toast("Nie udało się zapisać. Spróbuj ponownie."); validate(); }
@@ -995,7 +1103,7 @@ async function loadMe(){
   }
   window.__gname = "";
   me = {uid:auth.uid, email:auth.email, name:p.name, bio:p.bio||"", av:p.av||"", reports:(j&&j.reports)||0, photos:(j&&j.photos)||0, rep:0};
-  gGate(); loadRep();
+  gGate(); loadRep(); statBump({});
 }
 async function bump(field){
   if (!me) return;
@@ -1156,7 +1264,7 @@ $("gSend").onclick = async () => {
       try { await authed("/galleryphotos/"+id,"PUT",gPhoto.full); } catch(err) { authed("/gallery/"+id,"DELETE").catch(()=>{}); throw err; }
     }
     try { localStorage.setItem("pociagi-author",o.a); } catch(e){}
-    gallery[id] = o; catEnsure(id,o); if (me) bump("photos"); toast("Zdjęcie dodane do galerii");
+    gallery[id] = o; catEnsure(id,o); if (me) { bump("photos"); statBump({p:1}); } toast("Zdjęcie dodane do galerii");
     ["gM","gN","gD"].forEach(i => $(i).value = ""); gReset(); gMsg(""); tab("gal"); renderGallery(); map.flyTo([o.lat,o.lng],Math.max(map.getZoom(),12));
   } catch(e){ toast("Nie udało się zapisać zdjęcia."); gValidate(); }
 };
@@ -1202,23 +1310,23 @@ function setMode(m){
   $("map").style.visibility = showMap ? "visible" : "hidden";
   side.style.display = showMap ? "" : "none"; $("mc").style.display = showMap ? "" : "none";
   document.querySelectorAll(".tabs button").forEach(b => b.style.display = b.dataset.m===m ? "" : "none");
-  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); LT.addTo(map); LST.addTo(map); LTR.addTo(map); $("ttl").innerHTML = "Pociągi <em>live</em>"; tab("pkp"); drawTrains(); }
+  if (m==="live") { map.removeLayer(LG); map.removeLayer(LSP); LR.addTo(map); LT.addTo(map); LST.addTo(map); LTR.addTo(map); $("ttl").innerHTML = appNameHtml(); tab("pkp"); drawTrains(); }
   else if (m==="gal") { map.removeLayer(LR); map.removeLayer(LSP); LG.addTo(map); $("ttl").innerHTML = "Galeria <em>zdjęć</em>"; tab("gal"); loadGallery(); }
   else if (m==="spots") { map.removeLayer(LR); map.removeLayer(LG); LSP.addTo(map); $("ttl").innerHTML = "Miejscówki <em>foto</em>"; spUI(); tab("sp"); loadSpots(); }
   else { clearPick(); adminUI(); if (m==="news") newsLoad(); else if (m==="rk") rkLoad(); else if (m==="cat") catLoad(); else { accUI(); modLoad(); } }
   setTimeout(() => map.invalidateSize(), 60);
 }
 /* ---- pasek dolny: Menu (stałe) + do 4 wybranych pozycji ---- */
-const BUILD = "v28";
 const NAVALL = [...document.querySelectorAll("#nav button")].map(b => ({m:b.dataset.mode, h:b.innerHTML, l:b.textContent.trim()}));
+NAVALL.push({m:"soon", h:ICN("pin")+"Rozkład stacji", l:"Rozkład stacji"});
 const NAVMAX = 4, NAVDEF = ["live","gal","cat","acc"];
 let navPins = NAVDEF.slice(), mnuIsOpen = false, mnuView = "main";
 try { const v = JSON.parse(localStorage.getItem("navPins")||"null"); if (Array.isArray(v)) navPins = v.filter(x => NAVALL.some(a => a.m===x)).slice(0,NAVMAX); } catch(e){}
 const navSave = () => { try { localStorage.setItem("navPins", JSON.stringify(navPins)); } catch(e){} };
 function navBuild(){
   const nav = $("nav");
-  nav.innerHTML = navPins.map(m => { const a = NAVALL.find(x => x.m===m); return `<button data-mode="${m}" class="${!mnuIsOpen && m===mode?"on":""}">${a.h}</button>`; }).join("")
-    + `<button id="navMenu" class="${mnuIsOpen || !navPins.includes(mode)?"on":""}">${ICN("menu")}Menu</button>`;
+  nav.innerHTML = navPins.map(m => { const a = NAVALL.find(x => x.m===m); return `<button data-mode="${m}" class="${(m === "soon" ? mnuIsOpen && mnuView === "soon" : !mnuIsOpen && m === mode) ? "on" : ""}">${a.h}</button>`; }).join("")
+    + `<button id="navMenu" class="${(mnuIsOpen ? !(mnuView === "soon" && navPins.includes("soon")) : !navPins.includes(mode)) ? "on" : ""}">${ICN("menu")}Menu</button>`;
   nav.style.gridTemplateColumns = `repeat(${navPins.length+1},1fr)`;
 }
 /* motyw: jasny / ciemny / automatyczny (przełączamy reguły prefers-color-scheme: dark) */
@@ -1249,9 +1357,10 @@ const tile = (a,ic,l,extra) => `<button class="mt ${extra||""}" data-a="${a}">${
 function mnuDraw(){
   const el = $("mnuBody"), v = mnuView; let h = "";
   $("mnuBack").hidden = v === "main";
-  $("mnuTtl").textContent = {main:"Menu", cfg:"Konfiguracja menu", theme:"Motyw", about:"O aplikacji", inst:"Instalacja aplikacji"}[v];
+  $("mnuTtl").textContent = {main:"Menu", cfg:"Konfiguracja menu", theme:"Motyw", about:"O aplikacji", inst:"Instalacja aplikacji", soon:"Rozkład stacji"}[v];
   if (v === "main") {
-    h += `<h3>Skróty</h3><div class="mg">` + NAVALL.map(a => tile("go:"+a.m, a.h.replace(/<\/svg>.*$/s,"</svg>"), a.l, a.m===mode?"cur":"")).join("") + `</div>`;
+    h += `<h3>Skróty</h3><div class="mg">` + NAVALL.map(a => tile(a.m === "soon" ? "soon" : "go:"+a.m, a.h.replace(/<\/svg>.*$/s,"</svg>"), a.l, a.m===mode?"cur":"")).join("") + `</div>`;
+    if (wrYear()) h += `<h3>Podsumowanie</h3><div class="mg">${tile("wrapped",ICN("trophy"),"Wrapped " + wrYear())}</div>`;
     h += `<h3>Ustawienia</h3><div class="mg">${tile("cfg",ICN("menu"),"Konfiguracja Menu")}${tile("theme",ICN("sun"),"Motyw: " + ({auto:"auto",light:"jasny",dark:"ciemny"})[theme])}</div>`;
     h += `<h3>Aplikacja</h3><div class="mg">${tile("about",ICN("info"),"O aplikacji")}${tile("upd",ICN("refresh"),"Sprawdź aktualizację")}${tile("inst",ICN("phone"),"Instalacja aplikacji")}</div>`;
     const soc = [["instagram","insta","Instagram","#e1306c"],["tiktok","tiktok","TikTok","#111111"],["discord","discord","Discord","#5865f2"]].filter(x => /^https?:\/\//.test(SOCIAL[x[0]] || ""));
@@ -1263,23 +1372,143 @@ function mnuDraw(){
         + (on ? `<button class="mnb" data-a="up:${a.m}" ${i===0?"disabled":""} aria-label="W lewo">${ICN("up")}</button><button class="mnb" data-a="dn:${a.m}" ${i===navPins.length-1?"disabled":""} aria-label="W prawo">${ICN("down")}</button>` : "")
         + `<button class="mnb mnp ${on?"on":""}" data-a="pin:${a.m}" ${full?"disabled":""} aria-label="Przypnij">${ICN("pinf")}</button></div>`;
     }).join("") + `<div class="note">Pinezka dodaje lub zdejmuje pozycję z paska (maks. ${NAVMAX}). Strzałkami zmienisz kolejność.</div>`;
+  } else if (v === "soon") { h += soonHtml();
   } else if (v === "theme") {
     h += Object.entries(THEMES).map(([k,l]) => `<button class="mnr mrad ${k===theme?"on":""}" data-a="th:${k}"><span class="rd"></span>${l}</button>`).join("");
   } else if (v === "about") {
-    h += `<div class="mabout"><h2>Pociągi <em>live</em></h2><p>Wersja ${BUILD}</p><p>Mapa pociągów tworzona wspólnie z użytkownikami. Zgłoszenia, zdjęcia, katalog taboru i rankingi dodają użytkownicy.</p><p>Dane o pociągach: <b>PKP Polskie Linie Kolejowe S.A.</b> Dane mają charakter poglądowy, a pozycje pociągów są szacowane z rozkładu jazdy i ostatnich potwierdzeń.</p><p>Mapa: © współtwórcy OpenStreetMap, tory: OpenRailwayMap.</p></div>`;
+    h += `<div class="mabout"><h2>${appNameHtml()}</h2><p>Wersja ${BUILD}</p><p>Mapa pociągów tworzona wspólnie z użytkownikami. Zgłoszenia, zdjęcia, katalog taboru i rankingi dodają użytkownicy.</p><p>Dane o pociągach: <b>PKP Polskie Linie Kolejowe S.A.</b> Dane mają charakter poglądowy, a pozycje pociągów są szacowane z rozkładu jazdy i ostatnich potwierdzeń.</p><p>Mapa: © współtwórcy OpenStreetMap, tory: OpenRailwayMap.</p><p>Po zalogowaniu aplikacja zapisuje proste liczniki Twojej aktywności (zgłoszenia, potwierdzenia, opisy, zdjęcia, dni, przewoźnicy, stacje). Posłużą do rocznego podsumowania (Wrapped), które pojawi się w Menu od 1 grudnia 2027. Widzisz je tylko Ty.</p></div>`;
   } else if (v === "inst") {
     if (isStandalone()) h += `<div class="mabout"><p>Aplikacja jest już zainstalowana na ekranie głównym.</p></div>`;
     else if (pwaEv) h += `<div class="mabout"><p>Ikona na ekranie głównym i pełny ekran bez paska przeglądarki.</p><button class="go" data-a="doinst">Zainstaluj aplikację</button></div>`;
     else if (isIOS) h += `<div class="mabout"><p><b>iPhone / iPad (Safari)</b></p><ol><li>Otwórz tę stronę w <b>Safari</b> (nie w innej przeglądarce).</li><li>Dotknij ikony <b>Udostępnij</b> (kwadrat ze strzałką) na dolnym pasku.</li><li>Przewiń w dół i wybierz <b>„Do ekranu początkowego”</b>.</li><li>Dotknij <b>Dodaj</b>. Ikona pojawi się na ekranie głównym.</li></ol></div>`;
     else h += `<div class="mabout"><p>W przeglądarce otwórz menu (trzy kropki) i wybierz <b>„Zainstaluj aplikację”</b> albo <b>„Dodaj do ekranu głównego”</b>.</p><p><b>iPhone / iPad:</b> w Safari dotknij Udostępnij, a potem „Do ekranu początkowego”.</p></div>`;
   }
-  el.innerHTML = h;
+  el.innerHTML = h; if (v === "soon") soonInit();
 }
+
+let soonQ = "", soonStn = null;
+function soonHtml(){ return `<div class="rkbar"><label class="rksf">${ICN("search")}<input id="soonQ" type="search" placeholder="Szukaj stacji, np. Kutno" value="${esc(soonQ)}" autocomplete="off"></label></div><div id="soonBody"></div>`; }
+async function soonInit(){
+  await ensureRoutes(); idxStn();
+  const q = $("soonQ"); if (!q) return;
+  q.oninput = e => { soonQ = e.target.value; soonStn = null; soonDraw(); };
+  soonDraw();
+}
+function soonDraw(){
+  const el = $("soonBody"); if (!el) return;
+  if (!ROUTES) { el.innerHTML = `<div class="empty">Dane PKP nie są teraz dostępne.<br>Spróbuj za chwilę.</div>`; return; }
+  const now = nowS();
+  if (!soonStn) {
+    const q = norm(soonQ), st = ROUTES.st || {}, cnt = {};
+    for (const id in byStn || {}) cnt[id] = byStn[id].length;
+    let ids = Object.keys(st).filter(id => !q || norm(st[id][0]).includes(q));
+    ids.sort((a,b) => (cnt[b]||0)-(cnt[a]||0) || st[a][0].localeCompare(st[b][0]));
+    el.innerHTML = `<div class="rkh" style="border:0;padding:6px 2px">${q ? "Wyniki" : "Największe węzły"}</div>` + (ids.length ? ids.slice(0,25).map(id => `<button class="soonst" data-a="ss:${esc(id)}"><b>${esc(st[id][0])}</b><small>${cnt[id]||0} pociągów</small>${ICN("chev")}</button>`).join("") : `<div class="empty">Nie znaleziono takiej stacji.</div>`);
+    return;
+  }
+  const list = [];
+  for (const [tid,i] of (byStn && byStn[soonStn]) || []) {
+    const r = ROUTES.r[tid], s = r[i], arr = s[1] != null ? s[1] : s[2]; if (arr == null || arr < now-60 || arr > now+3600) continue;
+    const plan = s[3] != null ? s[3] : s[4], M = ROUTES.m && ROUTES.m[tid] || [], tt = TRmap[tid];
+    list.push({tid, arr, late: plan != null ? Math.round((arr-plan)/60) : 0, fr: stName(r[0][0]), to: stName(r[r.length-1][0]), end: i === r.length-1, start: i === 0,
+      n: tt ? tt.n : (M[0] || "?"), c: tt ? tt.c : (M[1] || ""), k: tt ? tt.k : (M[3] || ""), nm: tt ? tt.nm : (M[2] || ""), pl: platTxt(s[6],s[7]), inf: infos(tid)[0]});
+  }
+  list.sort((a,b) => a.arr-b.arr);
+  const nm = (ROUTES.st[soonStn] || [])[0] || stName(soonStn);
+  el.innerHTML = `<button class="soonback" data-a="sx">${ICN("back")}Inna stacja</button><button class="soonback" data-a="sb:${esc(soonStn)}" style="float:right">Tablica odjazdów</button><h3 style="margin:10px 0 2px">${esc(nm)}</h3><div class="rkh" style="border:0;padding:2px 2px 8px">Najbliższa godzina · ${list.length} pociągów</div>`
+    + (list.length ? list.map(x => {
+      const mins = Math.round((x.arr-now)/60), kd = kindOf(x.c);
+      const who = x.inf ? `<div class="soonin">${ICN("user")}<b>${esc(x.inf.m || "?")}${x.inf.n ? " " + esc(x.inf.n) : ""}</b> · ${statusOf(x.inf)[0]}</div>` : "";
+      return `<div class="soonr" data-a="sg:${esc(x.tid)}">${icBadge(brandKey(x.k,x.c),kd)}<div class="soonb"><div class="pk1"><b>${esc(x.n)}</b>${x.c ? `<span class="pkcat">${esc(x.c)}</span>` : ""}${x.nm ? `<span class="pknm">„${esc(x.nm)}”</span>` : ""}</div><div class="pk2">${x.start ? "rusza stąd" : "z: " + esc(x.fr)} › ${x.end ? "kończy bieg" : "do: " + esc(x.to)}</div><div class="pk3">${x.pl ? `<b style="color:var(--text)">${x.pl}</b>` : "peron nieznany"}</div>${who}</div><div class="soont"><b>${hhmm(x.arr)}</b>${x.late >= 1 ? `<em>+${x.late} min</em>` : `<small>w czasie</small>`}<small>${mins <= 0 ? "teraz" : "za " + mins + " min"}</small></div></div>`;
+    }).join("") : `<div class="empty">Brak pociągów w najbliższej godzinie.</div>`);
+}
+setInterval(() => { if (mnuIsOpen && mnuView === "soon" && soonStn) soonDraw(); }, 30000);
+
+/* ---- Wrapped (podsumowanie roku z zapisanych liczników). Widoczne od 1 grudnia 2027; test: dopisz ?wrapped do adresu ---- */
+const WR_FORCE = /[?&]wrapped(=|&|$)/.test(location.search);
+function wrYear(){
+  const d = new Date(), y = d.getFullYear(), m = d.getMonth();
+  if (WR_FORCE) return y;
+  if (y >= 2027 && m === 11) return y;
+  if (y >= 2028 && m === 0) return y-1;
+  return 0;
+}
+const WR_YR = new Date().getFullYear();
+let WR = [];
+const wrBd = (c,t,fg) => `<i style="background:${c};${fg ? "color:"+fg : ""}">${esc(t)}</i>`;
+const WR_CN = {IC:"Intercity",EIC:"Intercity",EIP:"Intercity",TLK:"Twoje Linie Kolejowe",KD:"Koleje Dolnośląskie",KW:"Koleje Wielkopolskie",PR:"POLREGIO",RJ:"RegioJet",KS:"Koleje Śląskie",KM:"Koleje Mazowieckie","KMŁ":"Koleje Małopolskie","ŁKA":"Łódzka Kolej Aklomeracyjna",SKMT:"SKM Trójmiasto",WKD:"WKD",PKPC:"PKP Cargo"};
+const WR_MN = ["styczeń","luty","marzec","kwiecień","maj","czerwiec","lipiec","sierpień","wrzesień","październik","listopad","grudzień"];
+const WR_MN2 = ["Styczeń","Luty","Marzec","Kwiecień","Maj","Czerwiec","Lipiec","Sierpień","Wrzesień","Październik","Listopad","Grudzień"];
+const dniTxt = n => n === 1 ? "dzień" : "dni";
+async function wrOpen(){
+  if (!DB_URL) return toast("Podsumowanie działa po podłączeniu bazy.");
+  if (!me) return toast("Zaloguj się, aby zobaczyć swoje podsumowanie.");
+  const yr = wrYear() || WR_YR, ys = String(yr);
+  let all; try { all = (await (await authed(`/ustats/${me.uid}`,"GET")).json()) || {}; } catch(e){ return toast("Nie udało się pobrać podsumowania."); }
+  const tot = {r:0,c:0,d:0,p:0,v:0}, car = {}, st = {}, mon = {}, days = new Set();
+  for (const per in all) {
+    if (per.slice(0,4) !== ys) continue; const x = all[per], mo = +per.slice(4,6);
+    for (const k in tot) tot[k] += +x[k] || 0;
+    mon[mo] = (+x.r||0) + (+x.c||0) + (+x.d||0) + (+x.p||0);
+    for (const k in (x.car || {})) car[k] = (car[k] || 0) + x.car[k];
+    for (const k in (x.st || {})) st[k] = (st[k] || 0) + x.st[k];
+    for (const dd in (x.days || {})) days.add(Math.floor(Date.UTC(yr, mo-1, +dd)/864e5));
+  }
+  const total = tot.r + tot.c + tot.d + tot.p;
+  if (total < 1) return toast("W tym roku nie ma jeszcze danych do podsumowania.");
+  let streak = 0; { const a = [...days].sort((x,y) => x-y); let run = 0, prev = null; for (const v of a) { run = prev !== null && v === prev+1 ? run+1 : 1; prev = v; if (run > streak) streak = run; } }
+  let bm = 0; for (const m in mon) if (mon[m] > (mon[bm] || 0)) bm = +m;
+  const S = [];
+  S.push({c:"l1", h:`<div class="wt">${esc(APP_NAME)}</div><div class="wh" style="font-size:22cqw">Twój rok na torach</div><div class="wb" style="font-size:36cqw">${yr}</div><p>Zobacz, jak wyglądała Twoja aktywność w tym roku. Dotknij prawej strony ekranu, żeby iść dalej.</p><div class="wf">Wrapped ${yr}</div>`});
+  S.push({c:"l2", h:`<div class="wt">Twoja aktywność w tym roku</div><div class="wh">Zaliczyłeś</div><div class="wb" data-n="${total}">0</div><div class="wh" style="margin-top:0">pociągów</div><p>Zgłoszenia, potwierdzenia, opisy i zdjęcia razem.</p><div>${tot.r ? `<span class="wp">${tot.r} zgłoszeń</span>` : ""}${tot.c ? `<span class="wp">${tot.c} potwierdzeń</span>` : ""}${tot.d ? `<span class="wp">${tot.d} opisów</span>` : ""}${tot.p ? `<span class="wp">${tot.p} zdjęć</span>` : ""}</div><div class="wf">Wrapped ${yr}</div>`});
+  const ck = Object.keys(car).sort((a,b) => car[b]-car[a]), csum = ck.reduce((a,k) => a + car[k], 0);
+  if (ck.length && csum) {
+    const top = ck.slice(0,4), mx = car[top[0]]; let shown = 0;
+    const rows = top.map(k => { const pc = Math.round(car[k]/csum*100); shown += pc; const col = carCol(k); return `<div class="wr">${wrBd(col, carTxt(k), fgOf(col))}${pc}%<span class="wn">${esc(WR_CN[k] || "")}</span></div><div class="wbar" style="width:${Math.max(6, Math.round(car[k]/mx*80))}%"></div>`; }).join("");
+    S.push({c:"l5", h:`<div class="wt">Twoi przewoźnicy</div><div class="wh">${esc(WR_CN[top[0]] || carTxt(top[0]))}</div>${rows}${ck.length > 4 && shown < 100 ? `<p style="font-size:4.4cqw;opacity:.85">Pozostali przewoźnicy: ${100-shown}%</p>` : ""}<div class="wf">Wrapped ${yr}</div>`});
+  }
+  S.push({c:"l4", h:`<div class="wt">Twoje rekordy</div><div class="wh">Najgorętszy miesiąc</div><div class="wh" style="font-size:20cqw;margin-top:6cqw">${bm ? WR_MN2[bm-1] : "–"}</div>${bm ? `<p>${mon[bm]} akcji w jednym miesiącu.</p>` : ""}<div class="wr" style="margin-top:7cqw">${wrBd("#0b0b14", streak + " " + dniTxt(streak))}Najdłuższa seria z rzędu</div><div class="wf">Wrapped ${yr}</div>`});
+  const sk = Object.keys(st).sort((a,b) => st[b]-st[a])[0];
+  if (sk) { try { await ensureRoutes(); } catch(e){} const nm = stName(sk); if (nm && nm.charAt(0) !== "#") S.push({c:"l7", h:`<div class="wt">Twoje miejsce</div><div class="wh">Stacja roku</div><div class="wh" style="font-size:${nm.length > 12 ? 14 : 22}cqw;margin-top:3cqw">${esc(nm)}</div><p>Tu miałeś najwięcej aktywności (${st[sk]}).</p><div class="wf">Wrapped ${yr}</div>`}); }
+  try {
+    const rk = (await (await fetch(api("/rank/y" + yr))).json()) || {}, arr = Object.entries(rk).map(([u,x]) => ({u, rep:+x.rep||0, r:+x.r||0})).sort((a,b) => b.rep-a.rep || b.r-a.r);
+    const pos = arr.findIndex(x => x.u === me.uid) + 1;
+    if (pos) {
+      const n = arr.length, beat = n > 1 ? Math.round((n-pos)/n*100) : 0, mine = arr[pos-1];
+      S.push({c:"l3", h:`<div class="wt">Twoje miejsce w roku</div><div class="wh">${pos <= 3 ? "Na podium" : "Ranking roku"}</div><div class="wb" data-n="${pos}" data-p="#">#${pos}</div><p>w rankingu rocznym${n > 1 ? `. Wyprzedziłeś <b>${beat}%</b> użytkowników` : ""}${pos <= 3 ? " 🏆" : ""}.</p><div><span class="wp">${mine.rep} reputacji</span></div><div class="wf">Wrapped ${yr}</div>`});
+    }
+  } catch(e){}
+  S.push({c:"l6", h:`<div class="wt">To by było na tyle</div><div class="wh">Do zobaczenia na torach</div><p>${total} pociągów${streak ? " · seria " + streak + " " + dniTxt(streak) : ""}. Rok ${yr+1} już się zaczyna, a Twoje liczby liczą się od nowa.</p><button class="wgo" data-wa="again">Jeszcze raz</button><button class="wgo g" data-wa="close" style="color:#0b0b14;background:rgba(0,0,0,.12)">Zamknij</button><div class="wf">${esc(APP_NAME)} · Wrapped ${yr}</div>`});
+  WR = S; wrI = 0; wrOn = true; $("wrp").style.display = "block"; $("wrp").classList.remove("pz"); wrDraw();
+}
+let wrI = 0, wrT = 0, wrHold = 0, wrOn = false;
+function wrDraw(){
+  const col = document.querySelector("#wrp .col"), sl = WR[wrI], last = wrI === WR.length-1;
+  col.className = "col " + sl.c;
+  col.innerHTML = `<div class="bars">${WR.map((_,i) => `<b class="${i < wrI ? "d" : i === wrI ? (last ? "d" : "n") : ""}"><i></i></b>`).join("")}</div><button class="wx" data-wa="close" aria-label="Zamknij">✕</button><div class="ws">${sl.h}</div>`;
+  const cur = col.querySelector(".bars b.n i"); if (cur) cur.addEventListener("animationend", () => wrGo(1));
+  const n = col.querySelector("[data-n]"); if (n) { const to = +n.dataset.n, pre = n.dataset.p || "", t0 = performance.now(); (function f(t){ const k = Math.min(1,(t-t0)/900); n.textContent = pre + Math.round(to*(1-Math.pow(1-k,3))); if (k < 1 && wrOn) requestAnimationFrame(f); })(t0); }
+}
+function wrGo(d){ const j = wrI + d; if (j < 0) return; if (j >= WR.length) return; wrI = j; wrDraw(); }
+function wrClose(){ wrOn = false; $("wrp").style.display = "none"; }
+(() => {
+  const el = $("wrp");
+  el.addEventListener("pointerdown", e => { if (e.target.closest("button")) return; wrHold = Date.now(); el.classList.add("pz"); });
+  el.addEventListener("pointerup", e => {
+    const b = e.target.closest("button[data-wa]");
+    if (b) { if (b.dataset.wa === "close") wrClose(); else { wrI = 0; wrDraw(); } return; }
+    if (!wrHold) return; const held = Date.now() - wrHold; wrHold = 0; el.classList.remove("pz");
+    if (held < 300) { const r = el.querySelector(".col").getBoundingClientRect(); wrGo(e.clientX < r.left + r.width*0.3 ? -1 : 1); }
+  });
+  el.addEventListener("pointercancel", () => { wrHold = 0; el.classList.remove("pz"); });
+  document.addEventListener("keydown", e => { if (!wrOn) return; if (e.key === "ArrowRight" || e.key === " ") wrGo(1); else if (e.key === "ArrowLeft") wrGo(-1); else if (e.key === "Escape") wrClose(); });
+})();
 function mnuOpen(v){ mnuView = v || "main"; mnuIsOpen = true; mnuDraw(); $("mnu").style.display = "block"; $("mnuBody").scrollTop = 0; navBuild(); }
 function mnuClose(){ mnuIsOpen = false; $("mnu").style.display = "none"; navBuild(); }
 $("nav").onclick = e => {
   const b = e.target.closest("button"); if (!b) return;
   if (b.id === "navMenu") { mnuIsOpen ? mnuClose() : mnuOpen(); return; }
+  if (b.dataset.mode === "soon") { if (mnuIsOpen && mnuView === "soon") mnuClose(); else mnuOpen("soon"); return; }
   if (b.dataset.mode) { mnuClose(); setMode(b.dataset.mode); }
 };
 $("mnuBack").onclick = () => { mnuView = "main"; mnuDraw(); };
@@ -1287,7 +1516,12 @@ $("mnu").onclick = e => {
   const b = e.target.closest("[data-a]"); if (!b || b.disabled) return;
   const [a, x] = b.dataset.a.split(":");
   if (a === "go") { mnuClose(); setMode(x); return; }
-  if (["cfg","theme","about","inst"].includes(a)) { mnuView = a; mnuDraw(); $("mnu").scrollTop = 0; return; }
+  if (["cfg","theme","about","inst","soon"].includes(a)) { mnuView = a; mnuDraw(); $("mnu").scrollTop = 0; return; }
+  if (a === "ss") { soonStn = x; soonDraw(); return; }
+  if (a === "wrapped") { mnuClose(); wrOpen(); return; }
+  if (a === "sx") { soonStn = null; soonDraw(); return; }
+  if (a === "sb") { stnBoard = true; try { localStorage.setItem("stnBoard","1"); } catch(e){} mnuClose(); openStation(x, stName(x)); return; }
+  if (a === "sg") { mnuClose(); openTrain(x); return; }
   if (a === "upd") { checkUpd(); return; }
   if (a === "doinst") { $("pwaBtn").click(); mnuDraw(); return; }
   if (a === "th") { theme = x; try { localStorage.setItem("theme", theme); } catch(e){} applyTheme(); mnuDraw(); return; }
@@ -1689,15 +1923,46 @@ const posOf = (t,now) => {
 };
 const passT = t => F.types.has(kindOf(t.c)) && (!PF.car.size || PF.car.has(brandKey(t.k,t.c) || "—")) && (!F.q || (t.n+" "+t.nm+" "+t.c+" "+t.fr+" "+t.to).toLowerCase().includes(F.q));
 const trLabel = t => t.n + (t.dl >= 6 ? " +"+t.dl : "");
+/* grupowanie pociągów: przy oddaleniu bliskie pociągi zlewają się w jedną kropkę z liczbą */
+const CLU_OFF = 10; /* od tego zoomu pociągi nie są grupowane; im niższy zoom, tym mocniejsze grupowanie */
+let clm = [];
+function clusterTrains(items, z, keep){
+  if (z >= CLU_OFF) return items.map(x => [x]);
+  const cs = z <= 5 ? 72 : z <= 7 ? 48 : 32, scale = 256*Math.pow(2,z), cells = new Map(), out = [];
+  for (const x of items) {
+    if (x.id === keep) { out.push([x]); continue; }
+    const lat = Math.max(-85, Math.min(85, x.p[0])), sn = Math.sin(lat*Math.PI/180);
+    const px = (x.p[1]+180)/360*scale, py = (0.5 - Math.log((1+sn)/(1-sn))/(4*Math.PI))*scale;
+    const key = Math.floor(px/cs) + "_" + Math.floor(py/cs);
+    let g = cells.get(key); if (!g) { g = []; cells.set(key,g); out.push(g); } g.push(x);
+  }
+  return out;
+}
+function addCluster(g, z){
+  const n = g.length; let la = 0, ln = 0; g.forEach(x => { la += x.p[0]; ln += x.p[1]; }); la /= n; ln /= n;
+  const k0 = g[0].k, same = !!k0 && g.every(x => x.k === k0), col = same ? carCol(k0) : "#1a73e8", fg = fgOf(col);
+  const sz = 34 + Math.min(20, Math.round(Math.log2(n)*6));
+  const m = L.marker([la,ln],{icon:L.divIcon({className:"",iconSize:[0,0],html:`<div class="clu" style="--c:${col};--fg:${fg};width:${sz}px;height:${sz}px" title="${n} pociągów w tym obszarze">${n}</div>`}),zIndexOffset:500}).addTo(LT);
+  const pts = g.map(x => x.p);
+  m.on("click", () => {
+    const bb = L.latLngBounds(pts);
+    if (bb.getSouthWest().distanceTo(bb.getNorthEast()) < 300) map.setView([la,ln], Math.min(15, z+2));
+    else map.fitBounds(bb.pad(.35), {maxZoom:14});
+  });
+  clm.push(m);
+}
 function drawTrains(){
   const now = nowS(), z = map.getZoom(), perm = z >= 11, b = map.getBounds().pad(.2), want = new Set();
   let nd = 0, nl = 0;
-  for (const t of TR) {
-    if (!passT(t)) continue;
-    const p = posOf(t,now); if (!p) continue;
+  const items = [];
+  for (const t of TR) { if (!passT(t)) continue; const p = posOf(t,now); if (!p || !b.contains(p)) continue; items.push({t, id:t.id, p, k:brandKey(t.k,t.c)}); }
+  for (const m of clm) LT.removeLayer(m); clm = [];
+  const singles = [];
+  for (const g of clusterTrains(items, z, focusTid)) { if (g.length === 1) singles.push(g[0]); else addCluster(g, z); }
+  for (const {t, p} of singles) {
     want.add(t.id);
     const col = markerCol(t), late = t.dl >= 6, txt = carTxt(brandKey(t.k,t.c)) || String(t.n||"").slice(0,3);
-    const asDiv = z >= 8 && b.contains(p) && nd < 250; if (asDiv) nd++;
+    const asDiv = nd < 250; if (asDiv) nd++;
     let o = tmk[t.id];
     if (o && o.div !== asDiv) { LT.removeLayer(o.m); o = null; delete tmk[t.id]; }
     if (!o) {
@@ -1819,13 +2084,14 @@ async function openTrain(id){
   if (!TR.length && PKP_BASE) await loadPkp();
   await ensureRoutes();
   if (!TRmap[id] && !(ROUTES && ROUTES.r && ROUTES.r[id])) { toast("Nie znaleziono pociągu (mógł już zakończyć bieg)"); return; }
+  if (!seenTr.has(id)) { seenTr.add(id); statBump({v:1, car:trCar(id)}); }
   focusTid = id; drawTracks(); curTv = id; $("tv").style.display = "block"; $("tv").scrollTop = 0;
   $("tvShare").dataset.share = "t:"+id;
   drawTvTop(); drawTvInfo(); drawTvPh(); loadTvPhotos(id); fillForm();
 }
 function closeTrain(){ $("tv").style.display = "none"; curTv = null; }
 $("tvBack").onclick = closeTrain;
-document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("stn").style.display === "block") $("stn").style.display = "none"; else if (curTv) closeTrain(); } });
+document.addEventListener("keydown", e => { if (e.key === "Escape") { if ($("stn").style.display === "block") stnClose(); else if (curTv) closeTrain(); } });
 $("tvMap").onclick = () => {
   const t = TRmap[curTv], p = t && posOf(t, nowS()); const fid = curTv; closeTrain(); setMode("live"); selectTrain(fid);
   if (p) { map.flyTo(p, Math.max(map.getZoom(), 11)); if (innerWidth < 900) $("side").classList.add("min"); } else toast("Brak szacowanej pozycji tego pociągu");
@@ -1904,7 +2170,7 @@ async function vote(tid, author, val){
     tvotes[tid] = tvotes[tid] || {}; tvotes[tid][author] = tvotes[tid][author] || {};
     if (nv === 0) delete tvotes[tid][author][me.uid]; else tvotes[tid][author][me.uid] = {v:nv, ts:x.ts};
     drawTvInfo(); drawTvTop(); renderPkp(true);
-    repAdj(author, nv-oldV);
+    repAdj(author, nv-oldV); if (nv) statBump({c:1, car:trCar(tid)});
   } catch(e){ toast("Nie udało się zapisać głosu."); }
 }
 
@@ -1929,7 +2195,7 @@ $("tvSend").onclick = async () => {
   try {
     await authed(`/tinfo/${curTv}/${me.uid}`,"PUT",x);
     (tinfo[curTv] = tinfo[curTv] || {})[me.uid] = x;
-    if (!had) bump("reports");
+    if (!had) { bump("reports"); statBump({d:1, car:trCar(curTv)}); }
     drawTvInfo(); drawTvTop(); renderPkp(true); $("tvFormD").open = false; toast(had ? "Opis zaktualizowany (potwierdzenia wyzerowane)" : "Opis dodany. Dzięki!");
   } catch(e){ toast("Nie udało się zapisać opisu."); }
   $("tvSend").disabled = false;
@@ -1961,35 +2227,128 @@ $("tvFile").onchange = async e => {
     if (score < TRAIN_MIN) return msg("Nie wykryto pociągu na zdjęciu.");
     const c = jpeg(toCanvas(img,900), 150000);
     await authed(`/tphotos/${curTv}/${me.uid}`,"PUT",{c, nm:me.name, ts:Date.now()});
-    (tvPhotos[curTv] = tvPhotos[curTv] || {})[me.uid] = {c}; drawTvPh(); msg("Zdjęcie dodane.");
+    (tvPhotos[curTv] = tvPhotos[curTv] || {})[me.uid] = {c}; drawTvPh(); msg("Zdjęcie dodane."); statBump({p:1, car:trCar(curTv)});
   } catch(err){ msg("Nie udało się dodać zdjęcia."); }
 };
 
+
+/* ---- statystyki aktywności (pod roczny Wrapped): liczniki widzi tylko właściciel konta ---- */
+const seenTr = new Set(), ST_PEND = {};
+let stTimer = 0;
+const trCar = tid => {
+  try {
+    const t = TRmap[tid], M = (ROUTES && ROUTES.m && ROUTES.m[tid]) || [];
+    const k = t ? brandKey(t.k, t.c) : brandKey(M[3] || "", M[1] || "");
+    return String(k || "").replace(/[.$#\[\]\/]/g, "").slice(0, 12);
+  } catch(e){ return ""; }
+};
+function statBump(o){
+  if (!me || !DB_URL) return;
+  const P = ST_PEND;
+  for (const k of ["r","c","d","p","v"]) if (o[k]) P[k] = (P[k] || 0) + o[k];
+  for (const [g,key] of [["car",o.car],["st",o.st]]) if (key) { P[g] = P[g] || {}; P[g][key] = (P[g][key] || 0) + 1; }
+  P.day = new Date().getDate();
+  clearTimeout(stTimer); stTimer = setTimeout(statFlush, 6000);
+}
+async function statFlush(){
+  if (!me || !DB_URL || !ST_PEND.day) return;
+  const P = JSON.parse(JSON.stringify(ST_PEND)); for (const k in ST_PEND) delete ST_PEND[k];
+  const d = new Date(), per = d.getFullYear() + pad2(d.getMonth()+1), path = `/ustats/${me.uid}/${per}`;
+  try {
+    const cur = (await (await authed(path,"GET")).json()) || {};
+    for (const k of ["r","c","d","p","v"]) if (P[k]) cur[k] = (cur[k] || 0) + P[k];
+    for (const g of ["car","st"]) if (P[g]) {
+      cur[g] = cur[g] || {}; for (const x in P[g]) cur[g][x] = (cur[g][x] || 0) + P[g][x];
+      const ks = Object.keys(cur[g]); if (ks.length > 60) { ks.sort((a,b) => cur[g][b]-cur[g][a]); for (const x of ks.slice(60)) delete cur[g][x]; }
+    }
+    cur.days = cur.days || {}; cur.days[P.day] = 1;
+    await authed(path,"PUT",cur);
+  } catch(e){
+    for (const k of ["r","c","d","p","v"]) if (P[k]) ST_PEND[k] = (ST_PEND[k] || 0) + P[k];
+    for (const g of ["car","st"]) if (P[g]) { ST_PEND[g] = ST_PEND[g] || {}; for (const x in P[g]) ST_PEND[g][x] = (ST_PEND[g][x] || 0) + P[g][x]; }
+    ST_PEND.day = P.day;
+  }
+}
+document.addEventListener("visibilitychange", () => { if (document.hidden) statFlush(); });
+
 /* ---- stacje: najbliższe odjazdy ---- */
+let stnBoard = (() => { try { return localStorage.getItem("stnBoard") === "1"; } catch(e){ return false; } })(), stnPage = 0, wakeL = null;
+const BK_TICK = (() => { let h = ""; for (let i = 0; i < 60; i++) { const a = i*6*Math.PI/180, r1 = i%5 ? 44 : 40; h += `<line x1="${(50+r1*Math.sin(a)).toFixed(1)}" y1="${(50-r1*Math.cos(a)).toFixed(1)}" x2="${(50+47*Math.sin(a)).toFixed(1)}" y2="${(50-47*Math.cos(a)).toFixed(1)}" stroke="#222" stroke-width="${i%5 ? 1 : 2}"/>`; } return h; })();
+function stnUI(){
+  const on = !!stnBoard;
+  $("stn").classList.toggle("brdm", on);
+  $("stnB").textContent = on ? "Lista" : "Tablica";
+  $("stnF").hidden = !on || !(document.documentElement.requestFullscreen || document.documentElement.webkitRequestFullscreen);
+  if (on) { try { if (navigator.wakeLock && !wakeL) navigator.wakeLock.request("screen").then(w => { wakeL = w; w.addEventListener("release", () => { wakeL = null; }); }).catch(() => {}); } catch(e){} }
+  else { try { wakeL && wakeL.release(); } catch(e){} wakeL = null; }
+}
 async function openStation(id, name){
-  stnShown = id; $("stn").style.display = "block"; $("stnN").textContent = name || stName(id);
-  $("stnL").innerHTML = `<div class="empty">Ładowanie…</div>`;
+  stnShown = id; stnPage = 0; $("stn").style.display = "block"; $("stnN").textContent = name || stName(id);
+  $("stnL").innerHTML = `<div class="empty">Ładowanie…</div>`; stnUI(); statBump({st:id});
   await ensureRoutes(); idxStn(); drawStn();
 }
-function drawStn(){
-  if (!stnShown) return;
+function stnClose(){
+  try { if (document.fullscreenElement) document.exitFullscreen(); else if (document.webkitFullscreenElement && document.webkitExitFullscreen) document.webkitExitFullscreen(); } catch(e){}
+  $("stn").style.display = "none"; stnShown = null;
+  try { wakeL && wakeL.release(); } catch(e){} wakeL = null;
+}
+function stnDeps(){
   const now = nowS(), list = [];
   for (const [tid,i] of (byStn && byStn[stnShown]) || []) {
     const r = ROUTES.r[tid], s = r[i]; if (i === r.length-1) continue;
     const dep = s[2] != null ? s[2] : s[1]; if (dep == null || dep < now-60 || dep > now+3*3600) continue;
     const plan = s[4] != null ? s[4] : s[3], M = ROUTES.m && ROUTES.m[tid] || [];
     const tt = TRmap[tid];
-    list.push({tid, dep, late: plan != null ? Math.round((dep-plan)/60) : 0, to: stName(r[r.length-1][0]), n: tt ? tt.n : (M[0] || "?"), c: tt ? tt.c : (M[1] || ""), nm: tt ? tt.nm : (M[2] || ""), conf: s[5], pl: platTxt(s[6],s[7])});
+    const mid = r.slice(i+1, r.length-1).map((q,ix) => [q[0], ix, (byStn[q[0]] || []).length]).sort((x,y) => y[2]-x[2]).slice(0,2).sort((x,y) => x[1]-y[1]).map(q => stName(q[0]));
+    const c = tt ? tt.c : (M[1] || ""), k = tt ? tt.k : (M[3] || "");
+    list.push({tid, dep, late: plan != null ? Math.round((dep-plan)/60) : 0, to: stName(r[r.length-1][0]), n: tt ? tt.n : (M[0] || "?"), c, k, nm: tt ? tt.nm : (M[2] || ""), conf: s[5], pl: platTxt(s[6],s[7]), pe: s[6] || "", tr: s[7] || "", via: mid});
   }
   list.sort((a,b) => a.dep-b.dep);
+  return list;
+}
+function brdClock(){
+  const h = $("bkH"), m = $("bkM"); if (!h || !m) return;
+  const d = new Date(), hh = (d.getHours()%12) + d.getMinutes()/60, mm = d.getMinutes() + d.getSeconds()/60;
+  h.setAttribute("transform", `rotate(${hh*30} 50 50)`); m.setAttribute("transform", `rotate(${mm*6} 50 50)`);
+}
+function drawBoard(list){
+  const PER = 9, pages = Math.max(1, Math.ceil(list.length/PER)); if (stnPage >= pages) stnPage = 0;
+  const rows = list.slice(stnPage*PER, stnPage*PER+PER), now = nowS();
+  const nm = $("stnN").textContent;
+  const row = x => {
+    const rem = x.late >= 1 ? `<div class="${x.late >= 20 ? "r" : "y"}">+${x.late} min</div>` : `<div>w czasie</div>`;
+    const key = brandKey(x.k, x.c), car = x.c || carTxt(key) || "";
+    return `<div class="brow" data-tid="${esc(x.tid)}"><div>${hhmm(x.dep)}</div><div>${esc(x.n)}</div><div>${esc(x.to)}</div><div class="bv">${esc(x.via.join(", "))}</div><div>${esc(x.pe || "")}</div><div class="bo">${esc(car)}</div>${rem}</div>`;
+  };
+  let g = "";
+  for (let i = 0; i < rows.length; i += 3) g += `<div class="bg">${rows.slice(i,i+3).map(row).join("")}</div>`;
+  $("stnL").innerHTML = `<div class="brd"><div class="bhd"><div class="bt">Odjazdy<i>Departures</i><small>${esc(nm)}</small></div><svg class="bclk" viewBox="0 0 100 100"><circle cx="50" cy="50" r="49" fill="#f2f2f2" stroke="#ccc" stroke-width="2"/>${BK_TICK}<line id="bkH" x1="50" y1="50" x2="50" y2="28" stroke="#222" stroke-width="3.5" stroke-linecap="round"/><line id="bkM" x1="50" y1="50" x2="50" y2="14" stroke="#222" stroke-width="2.5" stroke-linecap="round"/><circle cx="50" cy="50" r="3" fill="#222"/></svg></div>`
+    + `<div class="bch"><div>Czas<small>Time</small></div><div>Pociąg<small>Train</small></div><div>Do<small>Destination</small></div><div class="bv">Przez<small>via</small></div><div>Peron<small>Platform</small></div><div class="bo">Przew.<small>Operator</small></div><div>Uwagi<small>Remarks</small></div></div>`
+    + (rows.length ? g : `<div class="bem">Brak odjazdów w ciągu 3 godzin.</div>`)
+    + `<div class="bft"><span>Dane: PKP Polskie Linie Kolejowe S.A. · poglądowo, peron może ulec zmianie</span><span>${pages > 1 ? "strona " + (stnPage+1) + "/" + pages : ""}</span></div></div>`;
+  brdClock();
+}
+function drawStn(){
+  if (!stnShown) return;
+  const list = stnDeps(), now = nowS();
+  if (stnBoard) { drawBoard(list); return; }
   $("stnL").innerHTML = (list.length ? list.slice(0,60).map(x => {
     const mins = Math.round((x.dep-now)/60), k = kindOf(x.c);
     return `<div class="dep" data-tid="${esc(x.tid)}"><div class="tm">${hhmm(x.dep)}${x.late >= 1 ? `<em>+${x.late} min</em>` : ""}</div><div class="inn"><b>${esc(x.n)}</b> ${x.c?`<span class="pkcat">${esc(x.c)}</span>`:`<span class="pkkt">${KLAB[k]}</span>`}<small>${x.nm ? "„"+esc(x.nm)+"” · " : ""}do: ${esc(x.to)}${x.pl ? " · <b style=\"font-weight:700;color:var(--text)\">"+x.pl+"</b>" : ""}</small></div><div class="eta">${mins <= 0 ? "teraz" : "za "+mins+" min"}</div></div>`;
   }).join("") : `<div class="empty">Brak odjazdów w ciągu 3 godzin.</div>`) + `<div class="pksrc">Źródło danych: PKP Polskie Linie Kolejowe S.A. Godziny z uwzględnieniem aktualnych opóźnień. Peron i tor są planowe i mogą ulec zmianie. Dane poglądowe.</div>`;
 }
-$("stnL").onclick = e => { const r = e.target.closest(".dep"); if (r) { $("stn").style.display = "none"; openTrain(r.dataset.tid); } };
-$("stnX").onclick = $("stnBk").onclick = () => { $("stn").style.display = "none"; stnShown = null; };
+$("stnB").onclick = () => { stnBoard = !stnBoard; try { localStorage.setItem("stnBoard", stnBoard ? "1" : "0"); } catch(e){} stnPage = 0; stnUI(); drawStn(); };
+$("stnF").onclick = () => {
+  const el = $("stn");
+  if (document.fullscreenElement || document.webkitFullscreenElement) { (document.exitFullscreen || document.webkitExitFullscreen).call(document); return; }
+  const f = el.requestFullscreen || el.webkitRequestFullscreen; if (f) { try { const p = f.call(el); p && p.catch && p.catch(() => toast("Pełny ekran niedostępny")); } catch(e){ toast("Pełny ekran niedostępny"); } }
+};
+$("stnL").onclick = e => { const r = e.target.closest(".dep,.brow"); if (r) { stnClose(); openTrain(r.dataset.tid); } };
+$("stnX").onclick = $("stnBk").onclick = stnClose;
 setInterval(() => { if ($("stn").style.display === "block") drawStn(); }, 30000);
+setInterval(() => { if ($("stn").style.display === "block" && stnBoard) { stnPage++; drawStn(); } }, 10000);
+setInterval(() => { if ($("stn").style.display === "block" && stnBoard) brdClock(); }, 1000);
+document.addEventListener("visibilitychange", () => { if (!document.hidden && $("stn").style.display === "block") stnUI(); });
 
 /* ---- reputacja i rankingi ---- */
 const periods = () => { const d = new Date(); return ["all","y"+d.getFullYear(),"m"+d.getFullYear()+pad2(d.getMonth()+1)]; };
@@ -2017,24 +2376,43 @@ async function profRep(uid){
   $("proRep").textContent = "–";
   try { const j = await (await fetch(api("/rank/all/"+uid))).json(); $("proRep").textContent = (j && j.rep) || 0; } catch(e){}
 }
-let rkPer = "m", rkMet = "rep", rkData = {};
+let rkPer = "m", rkMet = "r", rkData = {}, rkQ = "";
 const rkKey = () => { const d = new Date(); return rkPer === "all" ? "all" : rkPer === "y" ? "y"+d.getFullYear() : "m"+d.getFullYear()+pad2(d.getMonth()+1); };
 async function rkLoad(){
   const d = new Date();
-  $("rkSub").textContent = rkPer === "all" ? "OD POCZĄTKU" : rkPer === "y" ? "ROK "+d.getFullYear() : d.toLocaleDateString("pl-PL",{month:"long",year:"numeric"}).toUpperCase();
-  if (!DB_URL) { $("rkList").innerHTML = `<div class="empty">Rankingi działają po podłączeniu bazy Firebase.</div>`; return; }
+  const per = rkPer === "all" ? "Cały czas" : rkPer === "y" ? "Rok " + d.getFullYear() : d.toLocaleDateString("pl-PL",{month:"long",year:"numeric"});
+  $("rkSub").innerHTML = `<b>${esc(per)}</b> · Miejsce w tabeli zależy od liczby zgłoszeń w wybranym okresie. Reputacja zostaje.`;
+  if (!DB_URL) { $("rkPod").innerHTML = ""; $("rkList").innerHTML = `<div class="empty">Rankingi działają po podłączeniu bazy Firebase.</div>`; return; }
   $("rkList").innerHTML = `<div class="empty">Ładowanie…</div>`;
   try { const r = await fetch(api("/rank/"+rkKey())); rkData = r.ok ? ((await r.json()) || {}) : {}; } catch(e){ rkData = {}; }
   rkDraw();
 }
+const RKC = ["#f9ab00","#9aa0a6","#c77d3a"];
 async function rkDraw(){
-  const rows = Object.entries(rkData).map(([uid,x]) => ({uid, n:x.n||"", v:+x[rkMet]||0})).filter(x => x.v !== 0).sort((a,b) => b.v-a.v).slice(0,100);
-  await Promise.all(rows.filter(x => !x.n).map(async x => { const p = await getProfile(x.uid); x.n = p ? p.name : "Użytkownik"; }));
-  for (const x of rows) x.p = await getProfile(x.uid);
-  $("rkList").innerHTML = rows.length ? rows.map((x,i) => `<div class="rkr ${me&&me.uid===x.uid?"me":""}" data-u="${esc(x.uid)}"><span class="pos">${i+1}</span><div class="av">${avHtml(x.p || {name:x.n})}</div><b>${esc(x.n)}</b><span class="v ${x.v<0?"neg":""}">${x.v}</span></div>`).join("")
-    : `<div class="empty">Na razie nikogo tu nie ma.<br>${rkMet==="rep"?"Reputację zdobywasz, gdy inni potwierdzają Twoje opisy pociągów.":"Dodaj pierwsze zgłoszenie!"}</div>`;
+  const all = Object.entries(rkData).map(([uid,x]) => ({uid, n:x.n||"", r:+x.r||0, rep:+x.rep||0}));
+  const rows = all.filter(x => x.r !== 0 || x.rep !== 0).sort((a,b) => (b[rkMet]-a[rkMet]) || (b.r-a.r) || (b.rep-a.rep)).slice(0,100);
+  await Promise.all(rows.map(async x => { x.p = await getProfile(x.uid); x.name = (x.p && x.p.name) || x.n || "Użytkownik"; }));
+  rows.forEach((x,i) => x.pos = i+1);
+  const q = rkQ.trim().toLowerCase();
+  const main = x => rkMet === "r" ? x.r : x.rep, mlab = rkMet === "r" ? "zgł." : "rep", slab = x => rkMet === "r" ? x.rep + " rep" : x.r + " zgł.";
+  const me_ = x => me && me.uid === x.uid ? "me" : "";
+  let pod = "";
+  if (!q && rows.length) {
+    const top = [rows[1], rows[0], rows[2]].filter(Boolean);
+    pod = `<div class="pod"><div class="podh"><span>PODIUM LIDERÓW</span><span>Według ${rkMet === "r" ? "liczby zgłoszeń" : "reputacji"}</span></div><div class="pcols">` + top.map(x => {
+      const c = RKC[x.pos-1];
+      return `<div class="pcol p${x.pos} ${me_(x)}" data-u="${esc(x.uid)}" style="--rc:${c}"><div class="pav"><span class="pavi">${avHtml(x.p || {name:x.name})}</span><span class="pbd">${x.pos === 1 ? ICN("trophy") : x.pos}</span></div><div class="pn">${esc(x.name)}</div><div class="pbk"><b>${main(x)}</b><small>${rkMet === "r" ? "zgłoszeń" : "reputacji"}</small><small class="pbs">${rkMet === "r" ? x.rep + " rep" : x.r + " zgł."}</small></div></div>`;
+    }).join("") + `</div></div>`;
+  }
+  $("rkPod").innerHTML = pod;
+  const list = q ? rows.filter(x => x.name.toLowerCase().includes(q)) : rows.slice(3);
+  $("rkList").innerHTML = rows.length
+    ? `<div class="rkbox"><div class="rkh"><span>${q ? "Wyniki wyszukiwania" : "Pozostali w zestawieniu"}</span><span>${list.length} z ${all.length}</span></div>` + (list.length ? list.map(x => `<div class="rkr2 ${me_(x)}" data-u="${esc(x.uid)}"><span class="rpos">#${x.pos}</span><div class="av">${avHtml(x.p || {name:x.name})}</div><div class="rkn"><b>${esc(x.name)}</b><small>${slab(x)}</small></div><div class="rkv"><b class="${main(x)<0?"neg":""}">${main(x)}</b><small>${mlab}</small></div></div>`).join("") : `<div class="empty" style="padding:18px">${q ? "Nikogo takiego nie ma w zestawieniu." : "To wszyscy na razie."}</div>`) + `</div>`
+    : `<div class="empty">Na razie nikogo tu nie ma.<br>Dodaj pierwsze zgłoszenie!</div>`;
 }
-$("rkList").onclick = e => { const r = e.target.closest(".rkr"); if (r) openProfile(r.dataset.u); };
+$("rkList").onclick = e => { const r = e.target.closest("[data-u]"); if (r) openProfile(r.dataset.u); };
+$("rkPod").onclick = e => { const r = e.target.closest("[data-u]"); if (r) openProfile(r.dataset.u); };
+$("rkQ").oninput = e => { rkQ = e.target.value; rkDraw(); };
 $("rkPer").onclick = e => { const b = e.target.closest("button"); if (!b) return; rkPer = b.dataset.p; [...$("rkPer").children].forEach(x => x.classList.toggle("on", x === b)); rkLoad(); };
 $("rkMet").onclick = e => { const b = e.target.closest("button"); if (!b) return; rkMet = b.dataset.k; [...$("rkMet").children].forEach(x => x.classList.toggle("on", x === b)); rkDraw(); };
 
